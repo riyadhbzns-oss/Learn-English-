@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعلّم الإنجليزية</title>
+<meta name="description" content="An Arabic-English vocabulary trainer for 700 common English words with pictures of household tools, nature, electronics, sports, school and daily routines, where each learner registers a name, flips talking flashcards, and takes configurable tests of 1 to 100 words mixing any chosen picture, listening, meaning, fill-in-the-blank, sentence, spelling, matching or true-or-false modes with star ratings. Learners see their own results; the owner sees an admin panel of every learner and attempt. Soft periwinkle and pale yellow, right-to-left, like a classroom quiz app with a teacher dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8ff,#121527);--hd:light-dark(#e4eaff,#1b2040);--ink:light-dark(#252b4a,#eceffc);--mut:light-dark(#6b7396,#a8aecd);--blue:light-dark(#5b74f0,#6f86f5);--blue2:light-dark(#eef1ff,#20264a);--yel:light-dark(#ffd88a,#f3c96b);--star:light-dark(#f2a900,#f3c96b);--line:light-dark(#dde3f7,#2c3358);--ok:light-dark(#2f9e6a,#5fd39b);--okb:light-dark(#e6f6ee,#173528);--bad:light-dark(#e0596a,#ff8592);--badb:light-dark(#fdecee,#3b1d24);--card:light-dark(#ffffff,#181d36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+button:focus-visible,[tabindex]:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.en{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--hd);padding:20px 0 6px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.1;font-weight:800;color:var(--blue)}
+.who{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.who b{color:var(--ink)}
+.who button{min-height:36px;padding:0 10px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut);margin:12px 0 8px}
+.bar{flex:1;height:10px;background:var(--card);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yel),var(--blue));border-radius:99px;transition:width .4s}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-top:4px}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;padding:0 18px;background:transparent;font-weight:500;border-radius:12px 12px 0 0;color:var(--mut)}
+nav button[aria-selected=true]{background:var(--bg);color:var(--blue);font-weight:700}
+nav button[hidden]{display:none}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>تعلّم الإنجليزية</h1>
+      <div class="who" id="who"></div>
+    </div>
+    <div class="prog"><span id="pt">حفظت 0 من 700</span><div class="bar"><i id="pb"></i></div></div>
+    <nav id="nav" role="tablist">
+      <button role="tab" data-v="home">الرئيسية</button>
+      <button role="tab" data-v="test">الاختبار</button>
+      <button role="tab" data-v="learn">الحفظ</button>
+      <button role="tab" data-v="mine">نتائجي</button>
+      <button role="tab" data-v="admin" hidden>لوحة المسؤول</button>
+    </nav>
+  </div>
+</header>
+
+<style>
+main{padding:20px 0 40px}
+.card,.q,.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;box-shadow:0 6px 24px light-dark(rgba(91,116,240,.10),rgba(0,0,0,.25))}
+.q,.panel{padding:22px 18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:0 14px;background:var(--card);font-size:14px;border-radius:99px;min-height:38px;border:1px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.chip small{opacity:.75}
+.card{padding:22px 20px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;position:relative;cursor:pointer;user-select:none}
+.card.flip{border-color:var(--blue)}
+.num{position:absolute;top:12px;inset-inline-start:16px;font-size:13px;color:var(--mut)}
+.kn{position:absolute;top:12px;inset-inline-end:16px;font-size:13px;color:var(--ok);font-weight:700}
+.big{font-size:clamp(40px,11vw,64px);font-weight:800;line-height:1.05;color:var(--blue)}
+.big2{font-size:30px;font-weight:800;color:var(--blue);margin:2px 0}
+.mean{font-size:clamp(22px,5.5vw,30px);font-weight:700}
+.pic{font-size:clamp(84px,24vw,130px);line-height:1.1;text-align:center;margin:4px 0 12px}
+.pic.sm{font-size:64px;margin:0}
+.ex{font-size:18px;background:var(--blue2);padding:10px 14px;border-radius:12px;max-width:100%}
+.ex b,.blank,.qs b{color:var(--blue);background:light-dark(#fff4dc,#3a3218);padding:0 4px;border-radius:4px}
+.tap{font-size:14px;color:var(--mut)}
+.say{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--blue2);border-radius:50%;color:var(--blue);flex:none}
+.say svg{width:22px;height:22px}
+.say.lg{width:96px;height:96px;background:var(--blue);color:#fff}
+.say.lg svg{width:44px;height:44px}
+.say.on{animation:pulse .6s}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.row3 .btn{line-height:1.3;padding:6px 8px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.btn{background:var(--blue2);font-weight:500;padding:0 10px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.y{background:var(--ok);color:#fff}.btn.n{background:var(--bad);color:#fff}
+.btn.p{background:var(--blue);color:#fff;font-weight:700;padding:0 22px}
+.btn.wide{width:100%;min-height:54px;font-size:18px}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px;color:var(--mut);gap:8px;flex-wrap:wrap}
+.lnk{color:var(--blue);text-decoration:underline;min-height:44px;padding:0 4px}
+.qh{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);margin-bottom:10px;align-items:center}
+.qh .lnk{min-height:32px;font-size:13px}
+.qbar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:16px}.qbar i{display:block;height:100%;background:var(--yel);transition:width .3s}
+.qp{font-size:15px;color:var(--mut);margin:0 0 6px;text-align:center}
+.qw{display:flex;align-items:center;gap:12px;justify-content:center;margin:6px 0 16px;text-align:center}
+.qs{font-size:clamp(19px,5vw,24px);text-align:center;margin:8px 0 16px;line-height:1.5}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{background:var(--blue2);border:2px solid transparent;padding:10px;font-size:17px;font-weight:500;min-height:58px;line-height:1.35}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px;border-radius:14px}
+.fb.ok{background:var(--okb)}.fb.bad{background:var(--badb)}
+.fb h3{margin:0 0 4px;font-size:18px}.fb.ok h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb p{margin:4px 0}
+.cd{height:5px;background:rgba(127,127,127,.2);border-radius:9px;overflow:hidden;margin-top:12px}
+.cd i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;animation:cd 7s linear forwards}
+@keyframes cd{to{transform:scaleX(0)}}
+.nx{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mut);flex-wrap:wrap}
+.hint{font-size:15px;color:var(--mut);text-align:center;margin:-6px 0 14px}
+.empty{text-align:center;padding:40px 10px;color:var(--mut)}
+.mg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mc{display:flex;flex-direction:column;gap:10px}
+.mi{background:var(--blue2);border:2px solid transparent;min-height:60px;padding:8px;font-size:16px;font-weight:500;line-height:1.3}
+.mi.en{font-size:19px;font-weight:700}
+.mi.sel{border-color:var(--blue);background:var(--card)}
+.mi.dn{background:var(--okb);color:var(--ok);opacity:.55}
+.mi.bad{border-color:var(--bad);background:var(--badb);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.slots{display:flex;gap:6px;justify-content:center;direction:ltr;flex-wrap:wrap;margin:14px 0}
+.slot{width:38px;height:48px;border-bottom:3px solid var(--line);font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.slots.ok .slot{color:var(--ok);border-color:var(--ok)}.slots.bad .slot{color:var(--bad);border-color:var(--bad)}
+.tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:ltr}
+.tile{width:48px;height:52px;background:var(--blue2);font-size:22px;font-weight:700;border:2px solid var(--line)}
+.tile.used{visibility:hidden}
+.tfw{text-align:center;margin:10px 0 4px}
+.tfm{text-align:center;font-size:clamp(22px,6vw,30px);font-weight:700;margin:6px 0 18px}
+.tfb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tfb button{min-height:72px;font-size:22px;font-weight:700;color:#fff}
+.tfb button:disabled{opacity:.5}
+/* panel */
+.panel h2{margin:0 0 4px;font-size:24px}
+.panel .lead{margin:0 0 18px;color:var(--mut)}
+.fld{margin:0 0 20px}
+.fld>label,.fld>.lb{display:block;font-weight:700;margin-bottom:8px}
+select,input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mode{background:var(--blue2);border:2px solid transparent;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;min-height:72px}
+.mode b{font-size:16px}.mode small{font-size:12px;color:var(--mut);line-height:1.3}
+.mode[aria-pressed=true]{border-color:var(--blue);background:var(--card)}
+.mode[aria-pressed=true] b{color:var(--blue)}
+.cnt{display:flex;align-items:center;gap:12px}
+.cnt input{flex:1;accent-color:var(--blue);height:44px}
+.cnt output{font-size:28px;font-weight:800;color:var(--blue);min-width:2.2em;text-align:center}
+.step{width:44px;height:44px;background:var(--blue2);font-size:22px;font-weight:700;flex:none}
+.pre{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pre button{min-height:36px;padding:0 12px;background:var(--blue2);font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lv-easy[aria-pressed=true]{border-color:var(--ok)}.lv-easy[aria-pressed=true] b{color:var(--ok)}
+.lv-hard[aria-pressed=true]{border-color:var(--bad)}.lv-hard[aria-pressed=true] b{color:var(--bad)}
+.vrow{display:flex;gap:8px}.vrow select{flex:1}.vrow .btn{flex:none;padding:0 14px}
+.pre button[aria-pressed=true]{background:var(--blue);color:#fff}
+.row2.one{grid-template-columns:minmax(0,1fr)}
+.qt{color:var(--bad);font-weight:800}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cat{background:var(--blue2);border:2px solid transparent;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;min-height:92px;justify-content:center}
+.cat .ci{font-size:26px;line-height:1.1}.cat b{font-size:14px;line-height:1.25}.cat small{font-size:12px;color:var(--mut)}
+.cat[aria-pressed=true]{border-color:var(--blue);background:var(--card)}.cat[aria-pressed=true] b{color:var(--blue)}
+.cat:disabled{opacity:.45;cursor:default}
+.sub2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;background:var(--bg);border-radius:14px;padding:8px 12px;font-weight:500}
+.cnt.sm output{font-size:22px;min-width:1.6em}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:-6px 0 14px}
+.steps span{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--blue2);color:var(--mut)}
+.steps span.on{background:var(--blue);color:#fff;font-weight:700}.steps span.dn{color:var(--ok);background:var(--okb)}
+.lcard{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 4px}
+.tr{margin:0;color:var(--mut);font-size:17px}
+.repc{text-align:center;margin-top:14px;font-size:18px;color:var(--mut)}.repc b{font-size:34px;color:var(--blue)}
+.dots{display:flex;gap:6px;justify-content:center;margin:8px 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--blue)}.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}
+@media(max-width:600px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:400px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.exit{margin-top:14px;text-align:center}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--mut);width:100%;min-height:50px}
+.btn.ghost:hover{border-color:var(--bad);color:var(--bad)}
+.revs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.rev{background:var(--blue2);border:2px solid transparent;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:0;min-height:62px;justify-content:center;text-align:center}
+.rev b{font-size:14px;line-height:1.25}.rev small{font-size:12px;color:var(--mut)}
+.rev[aria-pressed=true]{border-color:var(--blue);background:var(--card)}.rev[aria-pressed=true] b{color:var(--blue)}
+.rev:disabled{opacity:.45;cursor:default}
+@media(max-width:480px){.revs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cp{white-space:pre-wrap;text-align:start;background:var(--bg);padding:10px;border-radius:12px;font:inherit;font-size:14px;user-select:all}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.tog input{width:22px;height:22px;accent-color:var(--blue)}
+/* results */
+.stars{font-size:38px;color:var(--star);letter-spacing:4px;line-height:1}
+.stars span{color:var(--line)}
+.sm-stars{color:var(--star);letter-spacing:1px;white-space:nowrap}
+.score{font-size:64px;font-weight:800;color:var(--blue);line-height:1}
+.res{text-align:center}
+.wl{list-style:none;padding:0;margin:16px 0;text-align:start}
+.wl li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.kpi b{display:block;font-size:28px;color:var(--blue);line-height:1.1}
+.kpi span{font-size:13px;color:var(--mut)}
+h2.sec{font-size:20px;margin:6px 0 10px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:10px;text-align:start;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:500;background:var(--blue2)}
+td .lnk{min-height:32px;padding:0;font-weight:700;text-align:start}
+.det td{background:var(--bg)}
+@media(max-width:600px){.stack td.dl{padding-inline-start:10px}.stack td.dl::before{display:none}}
+.miss{font-size:13px;color:var(--mut)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--blue2);font-size:13px}
+.hero{background:var(--blue);color:#fff;border-radius:22px;padding:22px 20px;margin-bottom:14px}
+.hero h2{margin:0;font-size:clamp(26px,6vw,34px);line-height:1.15}.hero p{margin:4px 0 0;opacity:.9}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.act{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;text-align:start;display:flex;flex-direction:column;gap:2px;min-height:92px;justify-content:center}
+.act b{font-size:18px;color:var(--blue)}.act span{font-size:13px;color:var(--mut)}
+.act.main{background:var(--blue);border-color:var(--blue)}.act.main b,.act.main span{color:#fff}
+.act:disabled{opacity:.5;cursor:default}
+.warn{background:light-dark(#fff4dc,#3a3218);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.row3{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.opts{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<main class="wrap">
+  <div id="stage" aria-live="polite"><div class="empty">جارٍ التحميل…</div></div>
+  <p style="text-align:center;margin-top:30px"><button class="lnk" id="alink" style="font-size:13px;color:var(--mut)">دخول المسؤول</button></p>
+</main>
+
+<script>
+{
+const RAW=`Able|قادر|She is able to swim well.
+Above|فوق|The lamp is above the table.
+Afraid|خائف|My little brother is afraid of dogs.
+Again|مرة أخرى|Please say that again.
+Age|عمر|What is your age?
+Agree|يوافق|I agree with you.
+All|كل، جميع|All the students passed the test.
+Also|أيضاً|I like tea, and I also like coffee.
+Am|أكون (للمتكلم)|I am a student.
+And|واو العطف|I have a cat and a dog.
+Answer|إجابة، يجيب|Please answer the question.
+Appear|يظهر، يبدو|Stars appear at night.
+Are|يكون (للجمع)|They are my friends.
+As|مثل، كأن|He is as tall as his father.
+Baby|رضيع، صغير|The baby is sleeping.
+Bad|سيئ، رديء|The weather is bad today.
+Banana|موزة|I eat a banana every morning.
+Bar|شريط، قطعة مستطيلة|I bought a bar of chocolate.
+Bat|مضرب، خفاش|He hit the ball with a bat.
+Bear|يحمل، يتحمل، تلد|I can't bear this noise.
+Beauty|جمال، وسامة|The beauty of the sea is amazing.
+Before|قبل، أمام|Wash your hands before you eat.
+Behind|خلف، وراء|The cat is behind the door.
+Best|الأحسن، أفضل ما يكون|She is my best friend.
+Between|بين، وسط|The bank is between the school and the park.
+Bird|طائر|A bird is singing in the tree.
+Blood|دم|Blood is red.
+Board|لوح خشبي، سبورة|The teacher wrote on the board.
+Body|جسم|Exercise is good for your body.
+Book|كتاب، يحجز غرفة|I want to book a room at the hotel.
+Bother|يزعج|Please don't bother me now.
+Boy|ولد، صبي|The boy is playing football.
+Break|يكسر|Be careful, don't break the glass.
+Bring|يحضر|Please bring me some water.
+Brown|بني|He has brown eyes.
+Burn|يحترق، يشتعل، يحرق|Don't burn your hand on the stove.
+But|لكن، غير، سوى|I am tired, but I am happy.
+About|تقريباً، حول|It is about five o'clock.
+Add|يضيف|Add some sugar to the tea.
+After|بعد|We play after school.
+Against|ضد|They played against a strong team.
+Ago|منذ|I met him two years ago.
+Air|هواء|We need fresh air.
+Allow|يسمح|My father doesn't allow me to stay out late.
+Always|دائماً|She always smiles.
+Among|بين، وسط|He sat among his friends.
+Anger|غضب، يغضب|He could not hide his anger.
+Any|أي، أيما|Do you have any questions?
+Apple|تفاحة|An apple a day is good for you.
+Arrive|يصل|The train will arrive at six.
+Ask|يسأل، يطلب|Can I ask you a question?
+Back|خلف، ظهر|My back is in pain.
+Ball|كرة|The children kicked the ball.
+Bank|بنك، ضفة|I keep my money in the bank.
+Base|أساس، قاعدة|The base of the lamp is heavy.
+Be|يكون، يصبح|I want to be a doctor.
+Beat|يضرب، يهزم، يتغلب|Our team will beat them.
+Bed|سرير، فراش|I go to bed at ten.
+Begin|يبدأ|The class will begin soon.
+Believe|يؤمن، يصدق|I believe what you said.
+Better|أحسن، أفضل من|This phone is better than that one.
+Big|كبير|They live in a big house.
+Black|أسود|She has a black cat.
+Blue|أزرق|The sky is blue.
+Boat|قارب، زورق، مركب|We went fishing in a small boat.
+Bone|عظم|The dog is eating a bone.
+Both|كلا، كلاهما|Both of my sisters are teachers.
+Box|صندوق|Put the toys in the box.
+Bread|خبز|I bought fresh bread.
+Breathe|يتنفس|Breathe slowly and relax.
+Brother|أخ|My brother is older than me.
+Build|يبني|They want to build a new school.
+Busy|مشغول|I am busy today.
+By|بجانب، بواسطة|I go to work by car.
+Buy|يشتري|I want to buy a new bag.
+Can|يستطيع، يقدر، علبة|I can speak English.
+Car|سيارة|My father has a white car.
+Care|يعتني، يهتم|Nurses care for sick people.
+Case|حقيبة، علبة، حالة|Put your glasses in the case.
+Catch|يمسك، يقبض على|Try to catch the ball!
+Center|مركز، وسط، محور|The shop is in the center of the city.
+Change|يغير، يبدل، يصرف|I want to change my phone.
+Cheat|غشاش، يغش، يحتال|Never cheat in an exam.
+Child|طفل|The child is drawing a picture.
+Circle|حلقة، دائرة، يدور|Draw a circle on the paper.
+Class|درجة، طبقة، فصل|There are thirty students in my class.
+Clear|واضح، صافٍ|The water is clear.
+Close|يغلق، يقفل|Please close the window.
+Cold|بارد، زكام|It is cold today.
+Come|يأتي، يجيء|Come here, please.
+Compare|يقارن|Compare your answers with your friend.
+Cook|يطبخ|My mother likes to cook rice.
+Copy|ينسخ، نسخة|Copy the words into your notebook.
+Corner|زاوية|The shop is on the corner.
+Cost|ثمن، كلفة، يكلّف|How much does this shirt cost?
+Country|بلد، وطن|Oman is a beautiful country.
+Cow|بقرة|The cow gives us milk.
+Crime|جريمة|Stealing is a crime.
+Cry|يصيح، يبكي|Babies cry when they are hungry.
+Cut|يقص، يقطع|Cut the bread with a knife.
+Danger|خطر|Danger! Do not enter.
+Day|يوم|Have a nice day.
+Deep|عميق|The sea is very deep.
+Degree|درجة، شهادة|She has a degree in science.
+Depend|يتوقف على، يعتمد على|You can depend on me.
+Describe|يصف|Describe your house.
+Design|تصميم، يصمم|I like the design of this dress.
+Dictionary|قاموس|Look up the word in the dictionary.
+Different|مختلف|We are twins, but we are different.
+Direct|مباشر، يوجه|Is there a direct flight to London?
+Divide|يقسم|Divide the cake into eight pieces.
+Doctor|دكتور، طبيب|You should see a doctor.
+Door|باب، مدخل|Open the door, please.
+Doubt|شك، يشك، يرتاب|I have no doubt about it.
+Draw|يسحب، يرسم|Can you draw a horse?
+Call|نداء، ينادي، يتصل|I will call you tonight.
+Capital|عاصمة، رأس المال|Muscat is the capital of Oman.
+Card|بطاقة، ورقة لعب|I sent her a birthday card.
+Carry|يحمل|Can you carry this bag?
+Cat|قطة|The cat is drinking milk.
+Cause|سبب، يسبب|Smoking can cause illness.
+Chance|فرصة|Give me another chance.
+Charge|يشحن، يتهم|I need to charge my phone.
+Chicken|دجاجة|We had chicken for dinner.
+Choose|يختار|Choose the correct answer.
+City|مدينة|Dubai is a big city.
+Clean|نظيف، ينظف|Keep your room clean.
+Clock|ساعة حائط|The clock on the wall is slow.
+Cloud|سحابة|There is a dark cloud in the sky.
+Color|لون، يلون|What color is your car?
+Company|شركة، رفقة|He works for a big company.
+Complete|يكمل، كامل|Complete the sentence.
+Cool|معتدل البرودة، بارد|The evening is cool.
+Corn|ذرة|We eat corn in summer.
+Correct|يصحح، صحيح|Your answer is correct.
+Count|يعد، يحصي|Can you count to ten in English?
+Cover|غطاء، يغطي|Cover the food, please.
+Create|يصنع، يخلق|Artists create beautiful things.
+Cross|صليب، يعبر|Look both ways before you cross the road.
+Cup|فنجان، كوب|Would you like a cup of tea?
+Dance|رقصة، يرقص|They dance at weddings.
+Dark|داكن، قاتم، مظلم|It gets dark at seven.
+Decide|يقرر|I can't decide what to wear.
+Defeat|يهزم، هزيمة|They tried to defeat the other team.
+Delay|يؤجل، تأخير|The flight had a two-hour delay.
+Deposit|يودع، عربون|I want to deposit money in my account.
+Desert|صحراء|Camels live in the desert.
+Develop|يطور|We need to develop our skills.
+Die|يموت|Plants die without water.
+Difficult|صعب|This exercise is difficult.
+Discuss|يناقش|Let's discuss the plan.
+Do|يفعل، يعمل|I do my homework every day.
+Dog|كلب|The dog is barking.
+Double|مزدوج، مضاعف|I want a double room.
+Down|تحت، أسفل|Sit down, please.
+Dream|حلم، يحلم|I had a strange dream last night.
+Drink|مشروب، يشرب|Drink a lot of water.
+Dry|جاف، يجف|The clothes are dry now.
+Ear|أذن|She whispered in my ear.
+East|شرق|The sun rises in the east.
+Eat|يأكل|We eat lunch at one o'clock.
+Eight|ثمانية|I wake up at eight.
+Empty|فارغ، يفرغ|The bottle is empty.
+Enemy|خصم، عدو|The soldiers saw the enemy.
+Equal|يساوي، مساوٍ|Two plus two is equal to four.
+Evening|مساء|Good evening, everyone.
+Eye|عين|She has something in her eye.
+Fall|الخريف، يسقط|Be careful, don't fall!
+Far|بعيد|My school is not far from my house.
+Fat|سمين|The cat is very fat.
+Fill|يملأ، يحشو|Fill the glass with water.
+Find|يجد|I can't find my keys.
+Finish|ينهي|I will finish my work soon.
+First|أول|This is my first visit to Salalah.
+Fit|يلائم، مناسب لـ|These shoes fit me well.
+Fix|يصلح|Can you fix my bike?
+Fly|ذبابة، يطير|Birds can fly.
+Foot|قدم|I hurt my foot.
+Fork|شوكة|Eat with a fork.
+Free|حر، يحرر، مجاني|The museum is free on Fridays.
+Future|مستقبل|What are your plans for the future?
+Give|يعطي|Give me your hand.
+Gold|ذهب|She wears a gold ring.
+Grey|رمادي|My grandfather has grey hair.
+Green|أخضر|The grass is green.
+Hair|شعر|She has long hair.
+Happy|سعيد|I am happy to see you.
+Hat|قبعة|Wear a hat in the sun.
+He|هو|He is my uncle.
+Hear|يسمع|Can you hear me?
+Here|هنا|Wait for me here.
+Hole|ثقب، حفرة|There is a hole in my sock.
+Hope|أمل، يأمل|I hope you feel better soon.
+Hospital|مستشفى|She works in a hospital.
+Hotel|فندق|We stayed in a nice hotel.
+House|بيت، منزل|Their house has a garden.
+Hurt|يؤلم، يجرح|Did you hurt yourself?
+Drive|يقود، يسوق|Can you drive a car?
+During|أثناء، خلال|Don't talk during the lesson.
+Early|مبكر|I get up early.
+Easy|سهل|English is easy if you practice.
+Egg|بيضة|I had an egg for breakfast.
+Either|أي من، إحداهما|You can take either bus.
+End|نهاية، ينهي|This is the end of the story.
+Enough|كافٍ، يكفي|We have enough food.
+Even|حتى|Even children know that.
+Explain|يشرح|Can you explain this word?
+Face|وجه، يواجه|Wash your face.
+False|زائف، خاطئ|Is this sentence true or false?
+Farm|مزرعة|My uncle has a farm.
+Female|أنثى|The female lion hunts for food.
+Final|نهائي|This is the final exam.
+Finger|إصبع|I cut my finger.
+Fire|نار|Don't play with fire.
+Fish|سمكة|We had fish for lunch.
+Five|خمسة|I have five cousins.
+Flag|راية، علم|The flag of Oman is red, white and green.
+Food|طعام|The food is delicious.
+Forget|ينسى|Don't forget your book.
+Four|أربعة|A cat has four legs.
+Full|ممتلئ|The bus is full.
+Girl|فتاة|The girl is reading a story.
+Go|يذهب|I go to school by bus.
+Good|جيد|Good morning!
+Great|عظيم، رائع|That's a great idea.
+Gun|بندقية، مسدس|The police officer has a gun.
+Hand|يد|Raise your hand.
+Hard|صعب، صلب|The test was hard.
+Have|يملك|I have two sisters.
+Head|رأس|Put the cap on your head.
+Heart|قلب|Exercise keeps your heart healthy.
+High|عالٍ|The mountain is very high.
+Home|بيت، منزل|I am going home.
+Horse|حصان|He rides a horse.
+Hot|حار|The tea is too hot.
+Hour|ساعة (60 دقيقة)|The lesson lasts one hour.
+How|كيف، كم|How are you?
+I|أنا|I love my family.
+Ice|ثلج|Put some ice in my drink.
+Important|مهم|Sleep is important for health.
+Island|جزيرة|Masirah is an island in Oman.
+Job|عمل، شغل، وظيفة|She found a new job.
+Key|مفتاح|I lost my key.
+Kind|لطيف، نوع|My teacher is very kind.
+Knife|سكين|Be careful with the knife.
+Lady|سيدة|The old lady sat on the bench.
+Language|لغة|Arabic is my first language.
+Learn|يتعلم|I want to learn English.
+Left|يسار|Turn left at the corner.
+Less|أقل|Eat less sugar.
+Line|خط|Draw a straight line.
+Listen|يصغي، ينصت|Listen to the teacher.
+Live|يعيش، يقيم، يسكن|I live in Muscat.
+Look|ينظر، يراقب|Look at the board.
+Loud|عالٍ، مرتفع (صوت)|The music is too loud.
+Low|منخفض|The table is very low.
+Male|ذكر|The male bird has bright feathers.
+Many|كثير، العديد|I have many friends.
+May|ربما، يجوز|It may rain tomorrow.
+Moon|قمر|The moon is bright tonight.
+Most|أكثر، معظم|Most students like sports.
+Mouth|فم|Open your mouth, please.
+Must|يجب، يتوجب|You must wear a seatbelt.
+Narrow|ضيق، يضيق|The street is very narrow.
+Necessary|ضروري|Water is necessary for life.
+Need|حاجة، يحتاج|I need your help.
+New|جديد|I have a new phone.
+Nine|تسعة|The shop opens at nine.
+Noon|الظهر، منتصف النهار|We have lunch at noon.
+North|شمال|Musandam is in the north of Oman.
+Nothing|لا شيء|There is nothing in the box.
+Number|رقم، عدد|What is your phone number?
+Oil|زيت، نفط|Fry the eggs in oil.
+One|واحد|I have one brother.
+Open|يفتح|Open your books.
+Or|أو|Tea or coffee?
+Other|آخر، غير، خلاف|Where is the other shoe?
+Past|ماضٍ|Forget the past.
+Pen|قلم|Can I borrow your pen?
+Ill|مريض|He is ill, so he stayed at home.
+Is|يكون (للمفرد)|She is a nurse.
+It|ضمير مفرد لغير العاقل|It is raining.
+Join|يربط، يصل، يلتحق بـ|Do you want to join our team?
+Kill|يقتل|Smoking can kill you.
+Knee|ركبة|I fell and hurt my knee.
+Know|يعرف|I know the answer.
+Land|أرض، يهبط|The plane will land soon.
+Last|آخر، الأخير|This is the last page.
+Leave|يغادر|We leave at seven.
+Leg|ساق|He broke his leg.
+Like|مثل، يحب|I like ice cream.
+Lip|شفة|She bit her lip.
+Little|قليل، صغير|I speak a little English.
+Long|طويل|It was a long day.
+Lose|يخسر، يضيع|Don't lose your ticket.
+Love|حب، يحب|I love my mother.
+Make|يعمل، يصنع|Let's make a cake.
+Man|رجل|That man is a pilot.
+Marry|يتزوج|He wants to marry her.
+Mix|مزيج، يمزج، يخلط|Mix the flour with milk.
+Morning|صباح|I drink coffee in the morning.
+Mother|أم|My mother is a teacher.
+Much|كثير (لغير المعدود)|How much is this?
+Nail|ظفر، مسمار|Hit the nail with a hammer.
+Near|قريب، يقترب|The mosque is near my house.
+Neck|رقبة|The giraffe has a long neck.
+Net|شبكة|The fisherman threw his net.
+Night|ليل|I study at night.
+No|لا|No, thank you.
+Normal|عادي، طبيعي|It is normal to feel nervous.
+Nose|أنف|I have a cold and my nose is red.
+Now|الآن|I am busy now.
+Office|مكتب|My father is in his office.
+Old|كبير في السن، قديم|My grandmother is old.
+Only|فقط، مجرد|I have only ten riyals.
+Opposite|عكس، مقابل|The bank is opposite the school.
+Orange|برتقال، برتقالي|I drink orange juice.
+Pass|يمر، يتجاوز، ينجح|I hope I pass the exam.
+Pay|يدفع|I will pay by card.
+Pencil|قلم رصاص|Write your name with a pencil.
+Father|أب|My father works in a bank.
+Sister|أخت|My sister is ten years old.
+Son|ابن|Their son is a pilot.
+Daughter|ابنة|She has one daughter.
+Family|عائلة|We are a big family.
+Friend|صديق|Ali is my best friend.
+Teacher|معلم|Our teacher is very kind.
+Student|طالب|He is a good student.
+People|ناس، أشخاص|Many people live in this city.
+Woman|امرأة|That woman is a doctor.
+Husband|زوج|Her husband is a teacher.
+Wife|زوجة|His wife is from Sur.
+Uncle|عم، خال|My uncle lives in Nizwa.
+Aunt|عمة، خالة|My aunt makes delicious food.
+Neighbor|جار|Our neighbor is very friendly.
+Room|غرفة|My room is small but clean.
+Kitchen|مطبخ|My mother is in the kitchen.
+Window|نافذة|Open the window, please.
+Table|طاولة|The keys are on the table.
+Chair|كرسي|Sit on the chair.
+Wall|جدار|There is a picture on the wall.
+Floor|أرضية، طابق|The floor is wet.
+Garden|حديقة|We have a small garden.
+Bathroom|حمام|The bathroom is upstairs.
+Phone|هاتف|My phone is on the desk.
+Computer|حاسوب|I use the computer for homework.
+Bag|شنطة|My bag is heavy.
+Shirt|قميص|This shirt is too big.
+Shoes|حذاء|I need new shoes.
+Dress|فستان|She bought a red dress.
+Glass|كأس، زجاج|Can I have a glass of water?
+Plate|صحن|Put the rice on the plate.
+Bottle|زجاجة|Bring a bottle of water.
+Money|مال، نقود|I don't have much money.
+Gift|هدية|Thank you for the gift.
+Picture|صورة|Look at this picture.
+Light|ضوء، خفيف|Turn on the light.
+Street|شارع|I live on this street.
+Market|سوق|We buy vegetables at the market.
+School|مدرسة|I walk to school.
+Water|ماء|Drink more water.
+Milk|حليب|I drink milk every morning.
+Tea|شاي|Would you like some tea?
+Coffee|قهوة|Omani coffee is famous.
+Rice|أرز|We eat rice with fish.
+Meat|لحم|I don't eat much meat.
+Sugar|سكر|Add a little sugar.
+Salt|ملح|Pass me the salt, please.
+Fruit|فاكهة|Eat fruit every day.
+Vegetable|خضار|A carrot is a vegetable.
+Cake|كعكة|We made a cake for her birthday.
+Breakfast|فطور|I eat breakfast at seven.
+Lunch|غداء|What's for lunch?
+Dinner|عشاء|We have dinner at eight.
+Hungry|جائع|I am hungry.
+Thirsty|عطشان|I am thirsty, I need water.
+Sun|شمس|The sun is very hot today.
+Star|نجمة|I can see a bright star.
+Sky|سماء|The sky is clear tonight.
+Rain|مطر|I like the sound of rain.
+Wind|رياح|The wind is strong today.
+Snow|ثلج (يتساقط)|Children love playing in the snow.
+Sea|بحر|We swim in the sea.
+River|نهر|The river is very long.
+Mountain|جبل|Jebel Shams is a high mountain.
+Tree|شجرة|The bird is in the tree.
+Flower|زهرة|She gave me a flower.
+Grass|عشب|The grass is green.
+Rock|صخرة|He sat on a big rock.
+Sand|رمل|The sand is hot in summer.
+Summer|صيف|It is very hot in summer.
+Winter|شتاء|Winter in Oman is nice.
+Weather|طقس|How is the weather today?
+Animal|حيوان|The camel is a strong animal.
+Camel|جمل|The camel lives in the desert.
+Lion|أسد|The lion is the king of the jungle.
+Sheep|خروف|The farmer has many sheep.
+Goat|ماعز|The goat is eating grass.
+Monkey|قرد|The monkey is climbing the tree.
+Elephant|فيل|An elephant is very big.
+Read|يقرأ|I read a book every week.
+Write|يكتب|Write your name here.
+Speak|يتكلم|Do you speak English?
+Say|يقول|What did you say?
+Tell|يخبر|Tell me the truth.
+Sleep|ينام|I sleep eight hours.
+Walk|يمشي|I walk to the mosque.
+Run|يركض|He can run very fast.
+Swim|يسبح|I can swim.
+Jump|يقفز|The cat can jump high.
+Sit|يجلس|Please sit here.
+Stand|يقف|Stand up, please.
+Play|يلعب|The kids play in the park.
+Watch|يشاهد، ساعة يد|I watch TV at night.
+See|يرى|I can see the sea.
+Think|يفكر|I think you are right.
+Understand|يفهم|Do you understand the lesson?
+Remember|يتذكر|I remember your name.
+Help|يساعد، مساعدة|Can you help me?
+Wait|ينتظر|Wait for me, please.
+Send|يرسل|I will send you a message.
+Get|يحصل على|Where can I get a taxi?
+Take|يأخذ|Take an umbrella with you.
+Put|يضع|Put the book on the table.
+Show|يُري، يعرض|Show me your ticket.
+Sell|يبيع|They sell fresh fish.
+Wash|يغسل|Wash your hands.
+Try|يحاول، يجرب|Try one more time.
+Use|يستخدم|Can I use your phone?
+Want|يريد|I want some water.
+Start|يبدأ، بداية|The match will start at five.
+Stop|يتوقف، يوقف|Stop the car!
+Win|يفوز|I hope we win the match.
+Travel|يسافر|I want to travel to Japan.
+Visit|يزور|We visit my grandmother on Friday.
+Smile|يبتسم، ابتسامة|She has a beautiful smile.
+Laugh|يضحك|The joke made me laugh.
+Study|يدرس|I study English every day.
+Work|يعمل، عمل|My father goes to work early.
+Feel|يشعر|I feel tired.
+Small|صغير|This room is small.
+Short|قصير|My sister is short.
+Tall|طويل القامة|He is very tall.
+Beautiful|جميل|What a beautiful garden!
+Ugly|قبيح|The old building is ugly.
+Fast|سريع|This car is very fast.
+Slow|بطيء|The turtle is slow.
+Strong|قوي|He is very strong.
+Weak|ضعيف|I feel weak today.
+Rich|غني|He is a rich man.
+Poor|فقير|They help poor families.
+Young|صغير السن، شاب|My mother looks young.
+Cheap|رخيص|This bag is cheap.
+Expensive|غالٍ|Gold is expensive.
+Heavy|ثقيل|This box is heavy.
+Wet|مبلل|My shoes are wet.
+Sad|حزين|Why are you sad?
+Angry|غاضب|My teacher was angry.
+Tired|متعب|I am tired after work.
+Sick|مريض|She is sick today.
+Quiet|هادئ|The library is quiet.
+Dirty|متسخ|My hands are dirty.
+Safe|آمن|This place is safe.
+Funny|مضحك|He told a funny story.
+Bored|يشعر بالملل|I am bored at home.
+Ready|جاهز|Are you ready?
+Sure|متأكد|Are you sure?
+True|صحيح، حقيقي|Is it true?
+Wrong|خطأ، خاطئ|Your answer is wrong.
+Same|نفس، مماثل|We are in the same class.
+Right|يمين، صحيح|Turn right at the corner.
+Red|أحمر|I like red roses.
+White|أبيض|Snow is white.
+Yellow|أصفر|Bananas are yellow.
+Pink|وردي|She has a pink bag.
+Purple|بنفسجي|Grapes can be purple.
+Clever|ذكي|She is a clever girl.
+Lazy|كسول|Don't be lazy.
+Polite|مؤدب|Be polite to others.
+Famous|مشهور|He is a famous player.
+Time|وقت|What time is it?
+Today|اليوم|Today is Saturday.
+Tomorrow|غداً|See you tomorrow.
+Yesterday|أمس|I was sick yesterday.
+Week|أسبوع|I go to the gym three times a week.
+Month|شهر|Ramadan is a holy month.
+Year|سنة، عام|Happy New Year!
+Weekend|عطلة نهاية الأسبوع|What are you doing this weekend?
+Minute|دقيقة|Wait a minute.
+Soon|قريباً|The bus will come soon.
+Late|متأخر|Don't be late.
+Never|أبداً|I never drink soda.
+Sometimes|أحياناً|I sometimes walk to school.
+Usually|عادةً|I usually wake up early.
+Airport|مطار|We arrived at the airport.
+Mosque|مسجد|We pray in the mosque.
+Library|مكتبة|I borrow books from the library.
+Restaurant|مطعم|Let's eat at a restaurant.
+Park|حديقة عامة، يركن|Children play in the park.
+Beach|شاطئ|We went to the beach.
+Bus|حافلة|I take the bus to work.
+Train|قطار|The train is fast.
+Plane|طائرة|The plane is in the sky.
+Ticket|تذكرة|I bought a ticket.
+Road|طريق|The road is busy.
+Ten|عشرة|I have ten fingers.
+Hundred|مئة|There are a hundred students.
+Two|اثنان|I have two cats.
+Three|ثلاثة|She has three children.
+Six|ستة|The shop closes at six.
+Seven|سبعة|There are seven days in a week.
+Question|سؤال|I have a question.
+Idea|فكرة|That's a good idea.
+Problem|مشكلة|There is a problem with my car.
+Story|قصة|Grandma told us a story.
+Song|أغنية|I like this song.
+Game|لعبة|Let's play a game.
+Letter|رسالة، حرف|I wrote a letter to my friend.
+World|العالم|I want to travel around the world.
+Thank|يشكر|I want to thank you.
+Spoon|ملعقة|Eat the soup with a spoon.
+Bowl|وعاء، زبدية|I had a bowl of soup.
+Pan|مقلاة|Fry the eggs in a pan.
+Kettle|غلاية|Put the kettle on for tea.
+Fridge|ثلاجة|The milk is in the fridge.
+Oven|فرن|The bread is in the oven.
+Sofa|أريكة|We sat on the sofa.
+Lamp|مصباح، أباجورة|Turn off the lamp.
+Mirror|مرآة|She looked in the mirror.
+Broom|مكنسة|Sweep the floor with a broom.
+Bucket|دلو|Fill the bucket with water.
+Soap|صابون|Wash your hands with soap.
+Towel|منشفة|Dry your face with a towel.
+Toothbrush|فرشاة أسنان|I need a new toothbrush.
+Scissors|مقص|Cut the paper with scissors.
+Hammer|مطرقة|He used a hammer.
+Screwdriver|مفك براغي|Pass me the screwdriver.
+Ladder|سُلّم متنقل|He climbed the ladder.
+Candle|شمعة|Light the candle.
+Basket|سلة|Put the fruit in the basket.
+Pillow|وسادة|My pillow is soft.
+Blanket|بطانية|It's cold, give me a blanket.
+Curtain|ستارة|Close the curtain.
+Carpet|سجادة|The carpet is red.
+Umbrella|مظلة|Take an umbrella, it's raining.
+Needle|إبرة|She sews with a needle.
+Thread|خيط|I need a needle and thread.
+Plug|قابس، يوصل بالكهرباء|Pull out the plug.
+Lock|قفل، يقفل|Lock the door at night.
+Shower|دش، يستحم|I take a shower every morning.
+Toilet|مرحاض|Where is the toilet?
+Sink|حوض المغسلة|Put the dishes in the sink.
+Jar|برطمان، مرطبان|Open the jar of honey.
+Sponge|إسفنجة|Clean the table with a sponge.
+Trash|قمامة|Take out the trash.
+Fan|مروحة|Turn on the fan.
+Shelf|رف|The books are on the shelf.
+Rope|حبل|Tie it with a rope.
+Roof|سقف، سطح|The cat is on the roof.
+Stairs|درج، سلالم|Go up the stairs.
+Lake|بحيرة|We swam in the lake.
+Forest|غابة|Many animals live in the forest.
+Leaf|ورقة شجر|A leaf fell from the tree.
+Wave|موجة، يلوّح|Wave goodbye to your friends.
+Volcano|بركان|The volcano is active.
+Rainbow|قوس قزح|Look at the rainbow!
+Lightning|برق|I saw lightning in the sky.
+Storm|عاصفة|The storm was strong.
+Fog|ضباب|Drive slowly in the fog.
+Planet|كوكب|Earth is our planet.
+Sunrise|شروق الشمس|We woke up early to see the sunrise.
+Cactus|صبار|A cactus grows in the desert.
+Mushroom|فطر|I like mushroom soup.
+Palm|نخلة، كف اليد|There is a palm tree in our garden.
+Field|حقل، مجال|The farmer works in the field.
+Wood|خشب|The table is made of wood.
+Spring|الربيع، نبع|Flowers grow in spring.
+Tiger|نمر|The tiger is a big cat.
+Wolf|ذئب|The wolf lives in the forest.
+Fox|ثعلب|The fox is clever.
+Rabbit|أرنب|The rabbit eats carrots.
+Mouse|فأر، فأرة الحاسوب|A mouse is in the kitchen.
+Snake|ثعبان|Be careful, there's a snake!
+Frog|ضفدع|The frog can jump.
+Turtle|سلحفاة|The turtle swims in the sea.
+Duck|بطة|The duck is in the lake.
+Owl|بومة|The owl sleeps in the day.
+Eagle|نسر|The eagle flies high.
+Shark|قرش|The shark has sharp teeth.
+Whale|حوت|The whale is very big.
+Dolphin|دلفين|The dolphin is smart.
+Butterfly|فراشة|A butterfly is on the flower.
+Bee|نحلة|The bee makes honey.
+Ant|نملة|An ant is very small.
+Spider|عنكبوت|There is a spider on the wall.
+Deer|غزال|The deer runs fast.
+Zebra|حمار وحشي|A zebra has black and white stripes.
+Giraffe|زرافة|The giraffe has a long neck.
+Parrot|ببغاء|The parrot can talk.
+Crab|سلطعون، سرطان البحر|I found a crab on the beach.
+Television|تلفاز|We watch television after dinner.
+Laptop|حاسوب محمول|My laptop is new.
+Keyboard|لوحة مفاتيح|Type on the keyboard.
+Screen|شاشة|The screen is too bright.
+Camera|كاميرا|Take a photo with the camera.
+Battery|بطارية|My phone battery is low.
+Internet|الإنترنت|The internet is slow today.
+Robot|روبوت|The robot can clean the floor.
+Printer|طابعة|The printer is out of paper.
+Headphones|سماعات رأس|I listen to music with headphones.
+Radio|مذياع، راديو|My father listens to the radio.
+Microphone|ميكروفون|Speak into the microphone.
+Video|فيديو|Watch this video.
+Message|رسالة نصية|I got a message from Ali.
+Email|بريد إلكتروني|Send me an email.
+Password|كلمة المرور|Don't share your password.
+Button|زر|Press the red button.
+Satellite|قمر صناعي|The satellite moves around the Earth.
+Charger|شاحن|Where is my phone charger?
+Tablet|جهاز لوحي، قرص دواء|I read books on my tablet.
+Football|كرة القدم|We play football on Friday.
+Basketball|كرة السلة|He is tall, so he plays basketball.
+Tennis|تنس|She plays tennis well.
+Team|فريق|Our team won the match.
+Player|لاعب|He is a good player.
+Coach|مدرب|The coach is very strict.
+Goal|هدف|He scored a goal.
+Medal|ميدالية|She won a gold medal.
+Race|سباق|He won the race.
+Bicycle|دراجة هوائية|I ride my bicycle to school.
+Gym|نادٍ رياضي|I go to the gym every day.
+Stadium|ملعب، استاد|The stadium is full.
+Score|نتيجة المباراة، يسجّل|What is the score?
+Boxing|ملاكمة|Boxing is a hard sport.
+Golf|غولف|My uncle plays golf.
+Chess|شطرنج|Do you play chess?
+Fishing|صيد السمك|We go fishing at the weekend.
+Climb|يتسلق|Can you climb that tree?
+Kick|يركل|Kick the ball hard.
+Throw|يرمي|Throw the ball to me.
+Classroom|فصل دراسي|Our classroom is big.
+Lesson|درس|The lesson starts at eight.
+Homework|واجب منزلي|I finished my homework.
+Exam|امتحان|I have an exam tomorrow.
+Notebook|دفتر|Write it in your notebook.
+Eraser|ممحاة|Can I borrow your eraser?
+Ruler|مسطرة|Draw a line with a ruler.
+Calculator|آلة حاسبة|Use a calculator for this.
+Map|خريطة|Look at the map.
+Science|علوم|I love science.
+Math|رياضيات|Math is my favorite subject.
+History|تاريخ|We study the history of Oman.
+Art|فن، رسم|We have art on Monday.
+Music|موسيقى|I listen to music every day.
+Desk|طاولة دراسة|My desk is near the window.
+Backpack|حقيبة ظهر|My backpack is heavy.
+Paper|ورق|Write on this paper.
+Paint|يدهن، يلوّن، طلاء|Let's paint the wall.
+Grade|درجة الامتحان، صف دراسي|I got a good grade.
+Uniform|زي موحد|We wear a uniform at school.
+Wake|يستيقظ|I wake up at six.
+Brush|يفرّش، فرشاة|Brush your teeth twice a day.
+Pray|يصلي|We pray five times a day.
+Shop|يتسوق، متجر|Let's shop at the mall.
+Rest|يرتاح، راحة|You need to rest.
+Relax|يسترخي|Sit down and relax.
+Exercise|تمرين، يتمرن|Exercise is good for you.
+Iron|يكوي، حديد|I iron my clothes.
+Sweep|يكنس|Sweep the floor, please.
+Hug|عناق، يعانق|Give me a hug.
+Bake|يخبز|My sister likes to bake cookies.
+Tidy|يرتّب، مرتّب|Tidy your room.
+Shave|يحلق|He has to shave every morning.
+Nap|قيلولة|I take a nap after lunch.
+Chat|يدردش، محادثة|We chat on the phone.
+Feed|يطعم|Feed the cat, please.
+Return|يعود، يرجع|I will return at five.
+Order|يطلب، طلب|Let's order pizza.
+Fold|يطوي|Fold your clothes.
+Hang|يعلّق|Hang your coat here.
+Arm|ذراع|He broke his arm.
+Shoulder|كتف|My shoulder is in pain.
+Tooth|سن، ضرس|I have a bad tooth.
+Tongue|لسان|Show me your tongue.
+Brain|دماغ، مخ|The brain controls the body.
+Stomach|معدة، بطن|My stomach hurts.
+Skin|جلد، بشرة|Use sunscreen to protect your skin.
+Thumb|إبهام|I hurt my thumb.
+Beard|لحية|My grandfather has a white beard.
+Glasses|نظارة|I wear glasses to read.
+Jacket|سترة، جاكيت|Wear your jacket, it's cold.
+Socks|جوارب|My socks are wet.
+Gloves|قفازات|Wear gloves in the kitchen.
+Scarf|وشاح|She wears a warm scarf.
+Ring|خاتم، يرن|He gave her a ring.
+Belt|حزام|This belt is too long.
+Cap|قبعة كاب|He wears a cap.
+Boots|حذاء طويل|Wear boots in the rain.
+Pocket|جيب|The key is in my pocket.
+Wallet|محفظة|I lost my wallet.`;
+const EMS=`Afraid:😨
+Anger:😡
+Apple:🍎
+Baby:👶
+Ball:🏐
+Banana:🍌
+Bank:🏦
+Bat:🦇
+Bed:🛏️
+Bird:🐦
+Black:⚫
+Blood:🩸
+Blue:🔵
+Boat:⛵
+Bone:🦴
+Book:📕
+Box:📦
+Boy:👦
+Bread:🍞
+Brown:🟤
+Build:🏗️
+Call:📞
+Car:🚗
+Card:🃏
+Cat:🐱
+Chicken:🐔
+Child:🧒
+Circle:⭕
+City:🏙️
+Clean:✨
+Clock:🕰️
+Close:🔒
+Cloud:☁️
+Cold:🥶
+Cook:🧑‍🍳
+Corn:🌽
+Cow:🐄
+Cry:😭
+Dance:💃
+Danger:⚠️
+Desert:🏜️
+Doctor:🧑‍⚕️
+Dog:🐶
+Door:🚪
+Dream:💭
+Drink:🥤
+Drive:🚘
+Ear:👂
+Eat:🍽️
+Egg:🥚
+Eight:8️⃣
+Eye:👁️
+Fall:🍂
+Farm:🚜
+Finger:☝️
+Fire:🔥
+Fish:🐟
+Five:5️⃣
+Fix:🔧
+Flag:🚩
+Fly:🪰
+Foot:🦶
+Fork:🍴
+Four:4️⃣
+Girl:👧
+Gold:🥇
+Green:🟢
+Hair:💇
+Hand:✋
+Happy:😄
+Hat:🎩
+Heart:❤️
+Horse:🐴
+Hospital:🏥
+Hot:🥵
+Hotel:🏨
+Hour:⌛
+House:🏠
+Home:🏡
+Ice:🧊
+Ill:🤧
+Island:🏝️
+Key:🔑
+Knife:🔪
+Lady:👒
+Leg:🦵
+Lip:💋
+Look:🔍
+Loud:📢
+Love:💕
+Man:👨
+Moon:🌙
+Mother:👩‍👧
+Mouth:👄
+Nail:💅
+Net:🕸️
+Night:🌃
+Nine:9️⃣
+North:🧭
+Nose:👃
+Number:🔢
+Office:🏢
+Oil:🛢️
+Old:👴
+One:1️⃣
+Open:🔓
+Orange:🍊
+Pay:💳
+Pen:🖊️
+Pencil:✏️
+Father:👨‍👧
+Family:👨‍👩‍👧
+Friend:🤝
+Teacher:🧑‍🏫
+Student:🧑‍🎓
+People:👥
+Woman:👩
+Neighbor:🏘️
+Window:🪟
+Chair:🪑
+Wall:🧱
+Garden:🌷
+Bathroom:🛁
+Phone:📱
+Computer:🖥️
+Bag:👜
+Shirt:👕
+Shoes:👟
+Dress:👗
+Bottle:🍾
+Money:💵
+Gift:🎁
+Picture:🖼️
+Light:💡
+Street:🛣️
+Market:🛒
+School:🏫
+Water:💧
+Milk:🥛
+Tea:🍵
+Coffee:☕
+Rice:🍚
+Meat:🥩
+Salt:🧂
+Fruit:🍓
+Vegetable:🥦
+Cake:🎂
+Breakfast:🥞
+Lunch:🥪
+Dinner:🍲
+Hungry:😋
+Sun:☀️
+Star:⭐
+Sky:🌌
+Rain:🌧️
+Wind:💨
+Snow:❄️
+Sea:🌊
+River:🏞️
+Mountain:⛰️
+Tree:🌳
+Flower:🌸
+Grass:🌱
+Rock:🪨
+Summer:🌞
+Winter:⛄
+Weather:🌦️
+Animal:🐾
+Camel:🐫
+Lion:🦁
+Sheep:🐑
+Goat:🐐
+Monkey:🐒
+Elephant:🐘
+Read:📖
+Write:✍️
+Speak:🗣️
+Sleep:😴
+Walk:🚶
+Run:🏃
+Swim:🏊
+Stand:🧍
+Play:🎮
+Watch:⌚
+See:👀
+Think:🤔
+Help:🆘
+Wait:⏳
+Send:📨
+Sell:🏷️
+Wash:🫧
+Start:🏁
+Stop:🛑
+Win:🏆
+Travel:🧳
+Smile:🙂
+Laugh:😂
+Study:📚
+Work:💼
+Beautiful:🌺
+Fast:🐆
+Slow:🐌
+Strong:💪
+Rich:💰
+Expensive:💎
+Wet:💦
+Sad:😢
+Angry:😠
+Tired:😫
+Sick:🤒
+Quiet:🤫
+Funny:🤡
+Bored:🥱
+True:✅
+Wrong:❌
+Red:🔴
+White:⚪
+Yellow:🟡
+Pink:🩷
+Purple:🟣
+Lazy:🦥
+Famous:🌟
+Week:📅
+Month:🗓️
+Minute:⏱️
+Airport:🛫
+Mosque:🕌
+Park:🎡
+Beach:🏖️
+Bus:🚌
+Train:🚆
+Plane:✈️
+Ticket:🎫
+Ten:🔟
+Hundred:💯
+Two:2️⃣
+Three:3️⃣
+Six:6️⃣
+Seven:7️⃣
+Question:❓
+Song:🎵
+Game:🎲
+Letter:✉️
+World:🌍
+Thank:🙏
+Time:🕒
+Spoon:🥄
+Bowl:🥣
+Kettle:🫖
+Sofa:🛋️
+Lamp:🪔
+Mirror:🪞
+Broom:🧹
+Bucket:🪣
+Soap:🧼
+Toothbrush:🪥
+Scissors:✂️
+Hammer:🔨
+Screwdriver:🪛
+Ladder:🪜
+Candle:🕯️
+Basket:🧺
+Umbrella:☂️
+Needle:🪡
+Thread:🧵
+Plug:🔌
+Lock:🔐
+Shower:🚿
+Toilet:🚽
+Jar:🫙
+Sponge:🧽
+Trash:🗑️
+Rope:🪢
+Pan:🍳
+Forest:🌲
+Leaf:🍃
+Wave:👋
+Volcano:🌋
+Rainbow:🌈
+Lightning:⚡
+Storm:⛈️
+Fog:🌫️
+Planet:🪐
+Sunrise:🌅
+Cactus:🌵
+Mushroom:🍄
+Palm:🌴
+Field:🌾
+Wood:🪵
+Spring:🌼
+Tiger:🐯
+Wolf:🐺
+Fox:🦊
+Rabbit:🐰
+Mouse:🐭
+Snake:🐍
+Frog:🐸
+Turtle:🐢
+Duck:🦆
+Owl:🦉
+Eagle:🦅
+Shark:🦈
+Whale:🐋
+Dolphin:🐬
+Butterfly:🦋
+Bee:🐝
+Ant:🐜
+Spider:🕷️
+Deer:🦌
+Zebra:🦓
+Giraffe:🦒
+Parrot:🦜
+Crab:🦀
+Television:📺
+Laptop:💻
+Keyboard:⌨️
+Camera:📷
+Battery:🔋
+Internet:🌐
+Robot:🤖
+Printer:🖨️
+Headphones:🎧
+Radio:📻
+Microphone:🎤
+Video:📹
+Message:💬
+Email:📧
+Button:🔘
+Satellite:🛰️
+Football:⚽
+Basketball:🏀
+Tennis:🎾
+Medal:🏅
+Race:🏎️
+Bicycle:🚲
+Stadium:🏟️
+Boxing:🥊
+Golf:⛳
+Chess:♟️
+Fishing:🎣
+Climb:🧗
+Gym:🏋️
+Goal:🥅
+Homework:📝
+Notebook:📓
+Ruler:📏
+Calculator:🧮
+Map:🗺️
+Science:🔬
+Math:➗
+History:📜
+Art:🎨
+Music:🎼
+Backpack:🎒
+Paper:📄
+Paint:🖌️
+Wake:⏰
+Pray:🤲
+Shop:🛍️
+Relax:🧘
+Exercise:🤸
+Bake:🧁
+Shave:🪒
+Nap:💤
+Hug:🤗
+Rest:🛌
+Return:🔙
+Tooth:🦷
+Tongue:👅
+Brain:🧠
+Thumb:👍
+Beard:🧔
+Glasses:👓
+Jacket:🧥
+Socks:🧦
+Gloves:🧤
+Scarf:🧣
+Ring:💍
+Cap:🧢
+Boots:🥾
+Wallet:👛`;
+
+/* ---------- data ---------- */
+const W=RAW.trim().split('\n').map((l,i)=>{const[w,m,e]=l.split('|');return{n:i+1,w,m,e}});
+const EM={};EMS.trim().split('\n').forEach(l=>{const i=l.indexOf(':');EM[l.slice(0,i)]=l.slice(i+1)});
+const toks=m=>m.replace(/\(.*?\)/g,'').split('،').map(s=>s.trim()).filter(Boolean);
+W.forEach(x=>{x.t=toks(x.m);x.p=EM[x.w]||''});
+const TOTAL=W.length,GN=Math.ceil(TOTAL/40);
+const G=[...Array(GN)].map((_,g)=>W.slice(g*40,g*40+40));
+const THEME=['','','','','','','','','البيت والناس','الطعام والطبيعة','أفعال يومية','الصفات والألوان','الوقت والأماكن','أدوات المنزل','الطبيعة والحيوانات','الإلكترونيات والرياضة','المدرسة والروتين اليومي','الجسم والملابس'];
+const gLabel=id=>id=='all'?'كل الكلمات':id=='mis'?'أخطائي':(()=>{const i=+id.slice(1);return `${i*40+1}–${i*40+G[i].length}`+(THEME[i]?' '+THEME[i]:'')})();
+const $=s=>document.querySelector(s);
+const st=$('#stage');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const re=w=>new RegExp('\\b'+w+'\\b','gi');
+const hl=x=>x.e.replace(re(x.w),m=>'<b>'+m+'</b>');
+const blank=x=>x.e.replace(re(x.w),'<span class="blank">_____</span>');
+const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+const fmtD=t=>{try{return new Date(t).toLocaleString('ar-OM',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return new Date(t).toLocaleString()}};
+
+/* ---------- speech ---------- */
+const canSay='speechSynthesis' in window;
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const sayBtn=(t,c='')=>canSay?`<button class="say ${c}" data-say="${esc(t)}" aria-label="استمع">${spk}</button>`:'';
+let TTS=null,DV=[];
+const CV=[['buttery','ناعم'],['airy','خفيف'],['glassy','صافٍ'],['rounded','دافئ']];
+const GOOD=/Google US English|Google UK English|Samantha|Ava|Allison|Aria|Jenny|Guy|Natural|Neural|Enhanced|Premium|Daniel|Karen|Moira|Serena/i;
+function loadDV(){try{DV=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>(GOOD.test(b.name)-GOOD.test(a.name))||(/en[-_]US/i.test(b.lang)-/en[-_]US/i.test(a.lang)))}catch(e){DV=[]}
+  if(typeof R!=='undefined'&&S.view=='test'&&!R&&$('#vs'))fillVoices()}
+const SIX=[['Fred','رجل · أمريكي'],['Kathy','امرأة · أمريكية'],['Tessa','امرأة · جنوب أفريقية'],['Samantha','امرأة · أمريكية'],['Daniel','رجل · بريطاني'],['Karen','امرأة · أسترالية']];
+function findV(n){const m=DV.filter(d=>d.name==n||d.name.startsWith(n+' ')||d.name.startsWith(n+'('));return m.find(d=>/Premium|Enhanced/i.test(d.name))||m[0]||null}
+function curDV(){const want=(S.voice||'').startsWith('n:')?S.voice.slice(2):'Samantha';return findV(want)||findV('Samantha')||SIX.map(([n])=>findV(n)).find(Boolean)||DV[0]||null}
+function say(...ts){
+  if(!('speechSynthesis' in window))return;
+  const dv=curDV(),rt=+S.rate||.9;
+  try{speechSynthesis.cancel();ts.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang=dv?dv.lang:'en-US';if(dv)u.voice=dv;u.rate=rt;speechSynthesis.speak(u)})}catch(e){}
+}
+
+
+/* ---------- local state ---------- */
+let S={k:{},x:{},g:'g0',view:'test',name:'',h:[],cfg:{g:'g0',modes:['mean','pic','spell'],n:20,auto:true}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('v320')||'{}'))}catch(e){}
+if(typeof S.g!=='string')S.g='g0';
+if(!S.cfg||typeof S.cfg!=='object')S.cfg={g:'g0',modes:['mean','pic','spell'],n:20,auto:true};
+if(!Array.isArray(S.h))S.h=[];
+const save=()=>{try{localStorage.setItem('v320',JSON.stringify(S))}catch(e){}};
+if(!S.seen||typeof S.seen!=='object')S.seen={};
+Object.keys(S.k).concat(Object.keys(S.x)).forEach(n=>{if(!S.seen[n])S.seen[n]=1});
+const RF=[['all','كل الكلمات'],['new','الجديدة','لم تحفظها بعد'],['known','ما حفظته'],['seen','ما مارسته'],['mis','أخطائي']];
+const rfOk={all:()=>true,new:x=>!S.k[x.n],known:x=>!!S.k[x.n],seen:x=>!!S.seen[x.n],mis:x=>!!S.x[x.n]};
+const applyF=(p,f)=>p.filter(rfOk[f]||rfOk.all);
+const rfCount=f=>W.filter(rfOk[f]||rfOk.all).length;
+const seen=x=>{S.seen[x.n]=Date.now()};
+const poolOf=g=>g[0]=='g'?(G[+g.slice(1)]||G[0]):g=='all'?W:W.filter(x=>S.x[x.n]);
+const right=x=>{delete S.x[x.n]};
+const miss=x=>{S.x[x.n]=1;delete S.k[x.n]};
+function pickItems(p,k){return p.map(x=>({x,r:(S.k[x.n]?1:0)+(S.x[x.n]?-1:0)+Math.random()*1.2})).sort((a,b)=>a.r-b.r).slice(0,k).map(o=>o.x)}
+function distract(x,k){return shuf(W.filter(y=>y.n!==x.n&&!y.t.some(t=>x.t.includes(t)))).slice(0,k)}
+function prog(){const k=Object.keys(S.k).length;$('#pt').textContent=`حفظت ${k} من ${TOTAL}`;$('#pb').style.width=(k/TOTAL*100)+'%'}
+
+/* ---------- shared data (standalone: Google Sheets) ---------- */
+const ENDPOINT=''.startsWith('https://')?'':'';
+let uid=null,OWNER=false,ONLINE=!!ENDPOINT,ME=null,AKEY='';
+if(!S.uid){S.uid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);save()}
+uid=S.uid;
+try{AKEY=localStorage.getItem('v320k')||''}catch(e){}
+OWNER=!!AKEY;
+async function post(o){
+  if(!ENDPOINT)return false;
+  try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o)}),15000);return r.ok}catch(e){return false}
+}
+async function connect(){ME=S.name?{name:S.name}:null}
+async function register(name){S.name=name;save();ME={name};post({type:'join',uid,name,at:Date.now()})}
+async function saveAttempt(a){
+  S.h.unshift(a);S.h=S.h.slice(0,300);save();
+  return await post(Object.assign({type:'attempt',uid,name:S.name},a));
+}
+async function fetchRows(key){
+  const r=await timeout(fetch(ENDPOINT+'?action=list&key='+encodeURIComponent(key)),20000);
+  const j=await r.json();if(!j||!j.ok)throw new Error('key');return Array.isArray(j.rows)?j.rows:[];
+}
+async function loadAttempts(id){return (AD.rows||[]).filter(r=>r.uid==id&&r.type=='attempt').sort((a,b)=>b.at-a.at)}
+
+/* ---------- views ---------- */
+let AT=null;
+let QT=null;
+function stopQT(){clearInterval(QT);QT=null}
+function stopTimers(){clearTimeout(AT);AT=null;stopQT();if(typeof stopLT=='function')stopLT()}
+function header(){
+  $('#who').innerHTML=S.name?`مرحباً، <b>${esc(S.name)}</b> <button data-a="rename">تغيير الاسم</button>`:'';
+  document.querySelector('[data-v=admin]').hidden=!OWNER;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==S.view));
+  prog();
+}
+function go(v){stopTimers();LS=null;if(!S.name)return regView();if(v=='admin'&&!OWNER){S.view='admin';header();return adminLogin()}S.view=v;save();header();
+  (({home,test:panel,learn,mine,admin})[v]||home)();window.scrollTo({top:0})}
+
+/* register */
+function regView(){
+  stopTimers();header();
+  st.innerHTML=`<div class="panel" style="max-width:520px;margin:0 auto">
+   <h2>أهلاً بك</h2><p class="lead">اكتب اسمك لتبدأ. تُحسب لك كل تجربة وتقييمها، وتظهر لك نتائجك الخاصة فقط.</p>
+   <form id="rf"><div class="fld"><label for="nm">الاسم</label><input type="text" id="nm" maxlength="40" autocomplete="name" placeholder="مثال: أحمد سالم" value="${esc(S.name)}"></div>
+   <button class="btn p wide" type="submit">ابدأ</button></form>
+   <p class="note">اسمك ونتائجك تُرسل إلى صاحب التطبيق، وتقدّمك في الحفظ يُحفظ على جهازك.</p></div>`;
+  const f=$('#rf'),i=$('#nm');i.focus();
+  f.addEventListener('submit',async e=>{e.preventDefault();const v=i.value.trim().replace(/\s+/g,' ');if(v.length<2){i.setCustomValidity('اكتب اسماً من حرفين على الأقل');i.reportValidity();return}
+    i.setCustomValidity('');f.querySelector('button').disabled=true;await register(v);go('home')});
+  i.addEventListener('input',()=>i.setCustomValidity(''));
+}
+
+/* home */
+function home(){
+  const h=S.h,k=Object.keys(S.k).length,m=Object.keys(S.x).length,n=h.length,avg=n?Math.round(h.reduce((s,a)=>s+(+a.pct||0),0)/n):0,last=h[0];
+  st.innerHTML=``+`<div class="hero"><h2>أهلاً ${esc(S.name)}</h2><p>ماذا تريد أن تفعل اليوم؟</p></div>
+  <div class="kpis"><div class="kpi"><b>${k}</b><span>كلمة محفوظة من ${TOTAL}</span></div><div class="kpi"><b>${n}</b><span>اختبار</span></div><div class="kpi"><b>${avg}%</b><span>متوسط درجاتك</span></div><div class="kpi"><b>${m}</b><span>كلمة في أخطائي</span></div></div>
+  <div class="acts">
+   <button class="act main" data-a="panel"><b>ابدأ اختباراً</b><span>اختر الأنواع وعدد الكلمات</span></button>
+   <button class="act" data-a="learn"><b>الحفظ</b><span>تكرار وجمل وتهجئة حسب اختيارك</span></button>
+   <button class="act" data-a="mine"><b>نتائجي</b><span>سجل اختباراتك وتقييمك</span></button>
+   <button class="act" data-a="mistlearn" ${m?'':'disabled'}><b>راجع أخطائي</b><span>${m?m+' كلمة تحتاج مراجعة':'لا توجد أخطاء بعد'}</span></button>
+  </div>
+  ${last?`<h2 class="sec" style="margin-top:22px">آخر اختبار</h2>${histTable([last])}`:''}`;
+}
+
+/* learn (memorize) */
+const CATS={"cats": [["people", "الأسرة والناس", "👨‍👩‍👧"], ["home", "المنزل وأدواته", "🏠"], ["food", "الطعام والشراب", "🍎"], ["nature", "الطبيعة والطقس", "🌳"], ["animals", "الحيوانات", "🐾"], ["body", "الجسم والصحة", "🧍"], ["clothes", "الملابس", "👕"], ["tech", "الإلكترونيات والتقنية", "💻"], ["sports", "الرياضة والألعاب", "⚽"], ["school", "المدرسة والتعلّم", "📚"], ["daily", "الممارسات اليومية", "☀️"], ["places", "الأماكن والمواصلات", "🗺️"], ["time", "الوقت والأرقام", "🕒"], ["adj", "الألوان والصفات", "🎨"], ["verbs", "أفعال شائعة", "🏃"], ["basic", "كلمات أساسية", "🔤"]], "map": {"Baby": "people", "Boy": "people", "Brother": "people", "Child": "people", "Girl": "people", "Lady": "people", "Man": "people", "Mother": "people", "Female": "people", "Male": "people", "Enemy": "people", "Doctor": "people", "Father": "people", "Sister": "people", "Son": "people", "Daughter": "people", "Family": "people", "Friend": "people", "Teacher": "people", "Student": "people", "People": "people", "Woman": "people", "Husband": "people", "Wife": "people", "Uncle": "people", "Aunt": "people", "Neighbor": "people", "Player": "people", "Coach": "people", "Marry": "people", "Company": "people", "Bed": "home", "Box": "home", "Door": "home", "Key": "home", "Knife": "home", "Fork": "home", "Cup": "home", "Clock": "home", "House": "home", "Home": "home", "Hole": "home", "Room": "home", "Kitchen": "home", "Window": "home", "Table": "home", "Chair": "home", "Wall": "home", "Floor": "home", "Garden": "home", "Bathroom": "home", "Bag": "home", "Glass": "home", "Plate": "home", "Bottle": "home", "Picture": "home", "Light": "home", "Spoon": "home", "Bowl": "home", "Pan": "home", "Kettle": "home", "Fridge": "home", "Oven": "home", "Sofa": "home", "Lamp": "home", "Mirror": "home", "Broom": "home", "Bucket": "home", "Soap": "home", "Towel": "home", "Toothbrush": "home", "Scissors": "home", "Hammer": "home", "Screwdriver": "home", "Ladder": "home", "Candle": "home", "Basket": "home", "Pillow": "home", "Blanket": "home", "Curtain": "home", "Carpet": "home", "Umbrella": "home", "Needle": "home", "Thread": "home", "Plug": "home", "Lock": "home", "Shower": "home", "Toilet": "home", "Sink": "home", "Jar": "home", "Sponge": "home", "Trash": "home", "Fan": "home", "Shelf": "home", "Rope": "home", "Roof": "home", "Stairs": "home", "Nail": "home", "Case": "home", "Cover": "home", "Corner": "home", "Gift": "home", "Money": "home", "Bar": "home", "Board": "home", "Apple": "food", "Banana": "food", "Bread": "food", "Chicken": "food", "Corn": "food", "Egg": "food", "Food": "food", "Oil": "food", "Orange": "food", "Drink": "food", "Eat": "food", "Water": "food", "Milk": "food", "Tea": "food", "Coffee": "food", "Rice": "food", "Meat": "food", "Sugar": "food", "Salt": "food", "Fruit": "food", "Vegetable": "food", "Cake": "food", "Breakfast": "food", "Lunch": "food", "Dinner": "food", "Hungry": "food", "Thirsty": "food", "Cook": "food", "Bake": "food", "Air": "nature", "Cloud": "nature", "Cold": "nature", "Desert": "nature", "Fire": "nature", "Ice": "nature", "Island": "nature", "Land": "nature", "Moon": "nature", "Sun": "nature", "Star": "nature", "Sky": "nature", "Rain": "nature", "Wind": "nature", "Snow": "nature", "Sea": "nature", "River": "nature", "Mountain": "nature", "Tree": "nature", "Flower": "nature", "Grass": "nature", "Rock": "nature", "Sand": "nature", "Summer": "nature", "Winter": "nature", "Weather": "nature", "Lake": "nature", "Forest": "nature", "Leaf": "nature", "Wave": "nature", "Volcano": "nature", "Rainbow": "nature", "Lightning": "nature", "Storm": "nature", "Fog": "nature", "Planet": "nature", "Sunrise": "nature", "Cactus": "nature", "Mushroom": "nature", "Palm": "nature", "Field": "nature", "Wood": "nature", "Spring": "nature", "Fall": "nature", "Gold": "nature", "Farm": "nature", "Cool": "nature", "Hot": "nature", "Dry": "nature", "Bat": "animals", "Bird": "animals", "Cat": "animals", "Cow": "animals", "Dog": "animals", "Fish": "animals", "Horse": "animals", "Animal": "animals", "Camel": "animals", "Lion": "animals", "Sheep": "animals", "Goat": "animals", "Monkey": "animals", "Elephant": "animals", "Tiger": "animals", "Wolf": "animals", "Fox": "animals", "Rabbit": "animals", "Mouse": "animals", "Snake": "animals", "Frog": "animals", "Turtle": "animals", "Duck": "animals", "Owl": "animals", "Eagle": "animals", "Shark": "animals", "Whale": "animals", "Dolphin": "animals", "Butterfly": "animals", "Bee": "animals", "Ant": "animals", "Spider": "animals", "Deer": "animals", "Zebra": "animals", "Giraffe": "animals", "Parrot": "animals", "Crab": "animals", "Fly": "animals", "Blood": "body", "Body": "body", "Bone": "body", "Ear": "body", "Eye": "body", "Face": "body", "Finger": "body", "Foot": "body", "Hair": "body", "Hand": "body", "Head": "body", "Heart": "body", "Knee": "body", "Leg": "body", "Lip": "body", "Mouth": "body", "Neck": "body", "Nose": "body", "Back": "body", "Hospital": "body", "Ill": "body", "Sick": "body", "Hurt": "body", "Breathe": "body", "Arm": "body", "Shoulder": "body", "Tooth": "body", "Tongue": "body", "Brain": "body", "Stomach": "body", "Skin": "body", "Thumb": "body", "Beard": "body", "Die": "body", "Tired": "body", "Hat": "clothes", "Shirt": "clothes", "Shoes": "clothes", "Dress": "clothes", "Watch": "clothes", "Glasses": "clothes", "Jacket": "clothes", "Socks": "clothes", "Gloves": "clothes", "Scarf": "clothes", "Ring": "clothes", "Belt": "clothes", "Cap": "clothes", "Boots": "clothes", "Pocket": "clothes", "Wallet": "clothes", "Uniform": "clothes", "Iron": "clothes", "Phone": "tech", "Computer": "tech", "Television": "tech", "Laptop": "tech", "Keyboard": "tech", "Screen": "tech", "Camera": "tech", "Battery": "tech", "Internet": "tech", "Robot": "tech", "Printer": "tech", "Headphones": "tech", "Radio": "tech", "Microphone": "tech", "Video": "tech", "Message": "tech", "Email": "tech", "Password": "tech", "Button": "tech", "Satellite": "tech", "Charger": "tech", "Tablet": "tech", "Charge": "tech", "Net": "tech", "Copy": "tech", "Ball": "sports", "Game": "sports", "Football": "sports", "Basketball": "sports", "Tennis": "sports", "Team": "sports", "Goal": "sports", "Medal": "sports", "Race": "sports", "Bicycle": "sports", "Gym": "sports", "Stadium": "sports", "Score": "sports", "Boxing": "sports", "Golf": "sports", "Chess": "sports", "Fishing": "sports", "Climb": "sports", "Kick": "sports", "Throw": "sports", "Win": "sports", "Beat": "sports", "Defeat": "sports", "Catch": "sports", "Dance": "sports", "Swim": "sports", "Run": "sports", "Jump": "sports", "Play": "sports", "Card": "sports", "Fit": "sports", "Flag": "sports", "Book": "school", "Class": "school", "Dictionary": "school", "Pen": "school", "Pencil": "school", "Language": "school", "Learn": "school", "Answer": "school", "Ask": "school", "Question": "school", "Explain": "school", "Read": "school", "Write": "school", "Study": "school", "Library": "school", "School": "school", "Classroom": "school", "Lesson": "school", "Homework": "school", "Exam": "school", "Notebook": "school", "Eraser": "school", "Ruler": "school", "Calculator": "school", "Map": "school", "Science": "school", "Math": "school", "History": "school", "Art": "school", "Music": "school", "Desk": "school", "Backpack": "school", "Paper": "school", "Paint": "school", "Grade": "school", "Degree": "school", "Line": "school", "Circle": "school", "Draw": "school", "Count": "school", "Correct": "school", "Number": "school", "Letter": "school", "Story": "school", "Song": "school", "Idea": "school", "Problem": "school", "Describe": "school", "Discuss": "school", "Design": "school", "Color": "school", "Wake": "daily", "Brush": "daily", "Pray": "daily", "Shop": "daily", "Rest": "daily", "Relax": "daily", "Exercise": "daily", "Sweep": "daily", "Hug": "daily", "Tidy": "daily", "Shave": "daily", "Nap": "daily", "Chat": "daily", "Feed": "daily", "Return": "daily", "Order": "daily", "Fold": "daily", "Hang": "daily", "Sleep": "daily", "Walk": "daily", "Wash": "daily", "Clean": "daily", "Drive": "daily", "Buy": "daily", "Pay": "daily", "Call": "daily", "Carry": "daily", "Fix": "daily", "Fill": "daily", "Cut": "daily", "Mix": "daily", "Work": "daily", "Job": "daily", "Visit": "daily", "Travel": "daily", "Wait": "daily", "Help": "daily", "Send": "daily", "Sell": "daily", "Smile": "daily", "Laugh": "daily", "Cry": "daily", "Listen": "daily", "Look": "daily", "See": "daily", "Hear": "daily", "Speak": "daily", "Say": "daily", "Tell": "daily", "Sit": "daily", "Stand": "daily", "Arrive": "daily", "Leave": "daily", "Open": "daily", "Close": "daily", "Bank": "places", "City": "places", "Country": "places", "Capital": "places", "Hotel": "places", "Office": "places", "Street": "places", "Market": "places", "Airport": "places", "Mosque": "places", "Restaurant": "places", "Park": "places", "Beach": "places", "Bus": "places", "Train": "places", "Plane": "places", "Ticket": "places", "Road": "places", "Car": "places", "Boat": "places", "World": "places", "North": "places", "East": "places", "Left": "places", "Right": "places", "Center": "places", "Near": "places", "Far": "places", "Opposite": "places", "Above": "places", "Behind": "places", "Between": "places", "Among": "places", "Down": "places", "Here": "places", "Base": "places", "Direct": "places", "Cross": "places", "Day": "time", "Evening": "time", "Morning": "time", "Night": "time", "Noon": "time", "Hour": "time", "Time": "time", "Today": "time", "Tomorrow": "time", "Yesterday": "time", "Week": "time", "Month": "time", "Year": "time", "Weekend": "time", "Minute": "time", "Soon": "time", "Late": "time", "Early": "time", "Never": "time", "Sometimes": "time", "Usually": "time", "Always": "time", "Ago": "time", "After": "time", "Before": "time", "During": "time", "Future": "time", "Past": "time", "Last": "time", "First": "time", "Final": "time", "End": "time", "Again": "time", "One": "time", "Two": "time", "Three": "time", "Four": "time", "Five": "time", "Six": "time", "Seven": "time", "Eight": "time", "Nine": "time", "Ten": "time", "Hundred": "time", "Age": "time", "Double": "time", "Black": "adj", "Blue": "adj", "Brown": "adj", "Green": "adj", "Grey": "adj", "Red": "adj", "White": "adj", "Yellow": "adj", "Pink": "adj", "Purple": "adj", "Big": "adj", "Small": "adj", "Short": "adj", "Tall": "adj", "Long": "adj", "Little": "adj", "Beautiful": "adj", "Ugly": "adj", "Fast": "adj", "Slow": "adj", "Strong": "adj", "Weak": "adj", "Rich": "adj", "Poor": "adj", "Young": "adj", "Old": "adj", "New": "adj", "Cheap": "adj", "Expensive": "adj", "Heavy": "adj", "Wet": "adj", "Sad": "adj", "Angry": "adj", "Happy": "adj", "Afraid": "adj", "Bored": "adj", "Quiet": "adj", "Dirty": "adj", "Safe": "adj", "Funny": "adj", "Ready": "adj", "Sure": "adj", "True": "adj", "Wrong": "adj", "Same": "adj", "Clever": "adj", "Lazy": "adj", "Polite": "adj", "Famous": "adj", "Good": "adj", "Bad": "adj", "Great": "adj", "Best": "adj", "Better": "adj", "Easy": "adj", "Hard": "adj", "Difficult": "adj", "Different": "adj", "Important": "adj", "Necessary": "adj", "Normal": "adj", "Kind": "adj", "Busy": "adj", "Free": "adj", "Full": "adj", "Empty": "adj", "Deep": "adj", "Narrow": "adj", "High": "adj", "Low": "adj", "Loud": "adj", "Dark": "adj", "Clear": "adj", "Fat": "adj", "Equal": "adj", "Able": "adj", "Beauty": "adj", "Anger": "adj", "Danger": "adj", "Crime": "adj", "Chance": "adj", "Cost": "adj", "Love": "adj", "Agree": "verbs", "Allow": "verbs", "Appear": "verbs", "Add": "verbs", "Believe": "verbs", "Begin": "verbs", "Bother": "verbs", "Break": "verbs", "Bring": "verbs", "Build": "verbs", "Burn": "verbs", "Care": "verbs", "Cause": "verbs", "Change": "verbs", "Cheat": "verbs", "Choose": "verbs", "Come": "verbs", "Compare": "verbs", "Complete": "verbs", "Create": "verbs", "Decide": "verbs", "Delay": "verbs", "Deposit": "verbs", "Depend": "verbs", "Develop": "verbs", "Divide": "verbs", "Do": "verbs", "Doubt": "verbs", "Dream": "verbs", "Find": "verbs", "Finish": "verbs", "Forget": "verbs", "Give": "verbs", "Go": "verbs", "Have": "verbs", "Hope": "verbs", "Join": "verbs", "Kill": "verbs", "Know": "verbs", "Like": "verbs", "Live": "verbs", "Lose": "verbs", "Make": "verbs", "Need": "verbs", "Pass": "verbs", "Put": "verbs", "Remember": "verbs", "Show": "verbs", "Start": "verbs", "Stop": "verbs", "Take": "verbs", "Think": "verbs", "Try": "verbs", "Understand": "verbs", "Use": "verbs", "Want": "verbs", "Feel": "verbs", "Get": "verbs", "All": "basic", "Also": "basic", "Am": "basic", "And": "basic", "Are": "basic", "As": "basic", "Be": "basic", "But": "basic", "About": "basic", "Against": "basic", "Any": "basic", "Both": "basic", "By": "basic", "Can": "basic", "Either": "basic", "Enough": "basic", "Even": "basic", "He": "basic", "How": "basic", "I": "basic", "Is": "basic", "It": "basic", "May": "basic", "Many": "basic", "Most": "basic", "Much": "basic", "Must": "basic", "No": "basic", "Nothing": "basic", "Now": "basic", "Only": "basic", "Or": "basic", "Other": "basic", "Less": "basic", "Bear": "verbs", "False": "adj", "Gun": "sports", "Thank": "daily"}};
+const CL=Object.fromEntries(CATS.cats.map(c=>[c[0],c]));
+W.forEach(x=>x.c=CATS.map[x.w]||'basic');
+if(!S.lc||typeof S.lc!=='object')S.lc={};
+S.lc=Object.assign({cats:['home'],n:10,opts:['rep','sent','spell'],rep:3,sents:3,rand:true,f:'all'},S.lc);
+if(S.lc.cats.includes('mis')){S.lc.cats=S.lc.cats.filter(c=>c!='mis');S.lc.f='mis';if(!S.lc.cats.length)S.lc.cats=CATS.cats.map(c=>c[0])}
+if(!rfOk[S.lc.f])S.lc.f='all';if(!rfOk[S.cfg.f])S.cfg.f='all';
+const LOPT=[['rep','تكرار الكلمة','تسمعها وتراها عدة مرات'],['sent','في جمل','جمل تتنقّل بينها واحدة تلو الأخرى'],['spell','التهجئة','ترتّب حروفها 5 مرات']];
+const poolCats=cs=>applyF(W.filter(x=>cs.includes(x.c)),S.lc.f);
+let LS=null,LT=null,SAMPLE=null,SC={},PEND={};
+try{SC=JSON.parse(localStorage.getItem('v320s')||'{}')}catch(e){SC={}}
+const saveSC=()=>{try{localStorage.setItem('v320s',JSON.stringify(SC))}catch(e){}};
+const hlS=(t,w)=>esc(t).replace(re(w),m=>'<b>'+m+'</b>');
+
+function learn(){stopTimers();LS=null;learnPanel()}
+function learnPanel(){
+  const c=S.lc,p=poolCats(c.cats),max=Math.min(100,p.length),mis=Object.keys(S.x).length;
+  const cnt=id=>W.filter(x=>x.c==id).length;
+  st.innerHTML=`<div class="panel">
+   <h2>لوحة الحفظ</h2><p class="lead">اختر أنواع الكلمات وطريقة الحفظ، ثم ابدأ.</p>
+   <div class="fld"><div class="qh" style="margin-bottom:8px"><span class="lb" style="margin:0;color:var(--ink);font-weight:700">أنواع الكلمات <small style="font-weight:400;color:var(--mut)">(اختر نوعاً أو أكثر)</small></span><button class="lnk" data-a="lcall">${c.cats.length>=CATS.cats.length?'إلغاء التحديد':'اختر الكل'}</button></div>
+    <div class="cats">${CATS.cats.map(([id,t,ic])=>`<button class="cat" data-cat="${id}" aria-pressed="${c.cats.includes(id)}"><span class="ci">${ic}</span><b>${t}</b><small>${cnt(id)} كلمة</small></button>`).join('')}</div></div>
+   <div class="fld"><span class="lb">مراجعة ما سبق <small style="font-weight:400;color:var(--mut)">(ما حفظته أو مارسته من قبل)</small></span>
+    ${['known','seen','mis'].includes(c.f)?`<p class="note" style="margin:0 0 8px">مراجعة شاملة: كلمات عشوائية من كل الأنواع، ${typeof R!=='undefined'&&st.dataset.p=='test'?'':''}وبكل الطرق معاً.</p>`:''}
+    <div class="revs">${RF.map(([id,t])=>`<button class="rev" data-lf="${id}" aria-pressed="${c.f==id}" ${id!='all'&&!rfCount(id)?'disabled':''}><b>${t}</b><small>${id=='all'?W.length:rfCount(id)} كلمة</small></button>`).join('')}</div></div>
+   <div class="fld"><label for="ln">عدد الكلمات</label>
+    ${max?`<div class="cnt"><button class="step" data-a="ldec" aria-label="أقل">−</button><input type="range" id="ln" min="1" max="${max}" value="${Math.min(Math.max(1,c.n),max)}"><button class="step" data-a="linc" aria-label="أكثر">+</button><output id="lo">${Math.min(Math.max(1,c.n),max)}</output></div>
+    <div class="pre">${[5,10,20,30,50,100].filter(v=>v<=max).map(v=>`<button data-lpre="${v}">${v}</button>`).join('')}</div>
+    <label class="tog"><input type="checkbox" id="lr" ${c.rand?'checked':''}> ترتيب عشوائي</label>
+    <p class="note">المتاح في الأنواع المختارة: ${p.length} كلمة.</p>`:`<p class="note">لا توجد كلمات تطابق اختيارك في الأنواع المحددة. <button class="lnk" data-a="lcallon">اختر كل الأنواع</button></p>`}
+   </div>
+   <div class="fld"><span class="lb">طريقة الحفظ <small style="font-weight:400;color:var(--mut)">(اختر طريقة أو أكثر)</small></span>
+    <div class="modes">${LOPT.map(([id,t,d])=>`<button class="mode" data-lo="${id}" aria-pressed="${c.opts.includes(id)}"><b>${c.opts.includes(id)?'✓ ':''}${t}</b><small>${d}</small></button>`).join('')}</div>
+    ${c.opts.includes('rep')?`<div class="sub2"><span>عدد مرات تكرار الكلمة</span><div class="cnt sm"><button class="step" data-a="rdec" aria-label="أقل">−</button><output>${c.rep}</output><button class="step" data-a="rinc" aria-label="أكثر">+</button></div></div>`:''}
+    ${c.opts.includes('sent')&&!SAMPLE?`<p class="note">في جمل: تظهر لكل كلمة جملتها مع الترجمة والنطق.</p>`:''}
+    ${c.opts.includes('sent')&&SAMPLE?`<div class="sub2"><span>عدد الجمل لكل كلمة</span><div class="cnt sm"><button class="step" data-a="sdec" aria-label="أقل">−</button><output>${c.sents}</output><button class="step" data-a="sinc" aria-label="أكثر">+</button></div></div>`:''}
+    ${c.opts.includes('spell')?`<p class="note">التهجئة: 5 مرات لكل كلمة، أول مرتين تنسخ الكلمة، ثم تكتبها من ذاكرتك.</p>`:''}
+   </div>
+   <button class="btn p wide" data-a="lstart" ${max?'':'disabled'}>ابدأ الحفظ</button></div>`;
+  const r=$('#ln');if(r)r.addEventListener('input',()=>{c.n=+r.value;$('#lo').textContent=r.value;save()});
+  const lr=$('#lr');if(lr)lr.addEventListener('change',()=>{c.rand=lr.checked;save()});
+}
+function startLearn(){
+  const c=S.lc,p=poolCats(c.cats),n=Math.min(Math.max(1,c.n),100,p.length);if(!n)return;
+  const words=c.rand?shuf(pickItems(p,n)):p.slice(0,n);
+  LS={words,i:0,cfg:{...c},steps:['rep','sent','spell'].filter(o=>c.opts.includes(o)),done:0};
+  if(LS.steps.includes('sent'))ensure(words.slice(0,3));
+  startWord();
+}
+function startWord(){
+  stopTimers();Object.assign(LS,{s:0,si:0,rk:0,sp:null,wait:false});
+  if(LS.steps.includes('sent'))ensure(LS.words.slice(LS.i,LS.i+3));
+  if(LS.steps[0]=='spell')lspellStart();
+  drawLearn();
+}
+/* sentences */
+const sentsFor=x=>[{en:x.e,ar:''}].concat(SC[x.n]||[]);
+function ensure(xs){
+  const k=LS?LS.cfg.sents:3;
+  const need=xs.filter(x=>sentsFor(x).length<k&&!PEND[x.n]);
+  if(!need.length||!SAMPLE)return Promise.resolve();
+  const items=need.map(x=>({word:x.w,meaning_ar:x.m,avoid:x.e,count:k-sentsFor(x).length}));
+  const prompt=`You write example sentences for Arabic-speaking beginners learning English.
+For each item, write exactly "count" new, different, simple English sentences (5 to 12 words, A1-A2 level) that use the exact word "word" (same spelling, as a whole word) in the meaning given in Arabic. Do not repeat the "avoid" sentence. Keep content friendly and suitable for all ages. Give a natural Arabic translation of each sentence.
+Return JSON only, in this shape: {"items":[{"word":"...","sentences":[{"en":"...","ar":"..."}]}]}
+Items: ${JSON.stringify(items)}`;
+  const pr=SAMPLE.json(prompt,{modelTier:'quick'}).then(res=>{
+    const arr=res&&Array.isArray(res.items)?res.items:[];
+    need.forEach(x=>{
+      const it=arr.find(i=>i&&typeof i.word=='string'&&i.word.toLowerCase()==x.w.toLowerCase());
+      const ss=(it&&Array.isArray(it.sentences)?it.sentences:[]).filter(s=>s&&typeof s.en=='string'&&s.en.length<220&&re(x.w).test(s.en)).map(s=>({en:s.en.trim(),ar:typeof s.ar=='string'?s.ar.trim().slice(0,300):''}));
+      const old=SC[x.n]||[];SC[x.n]=old.concat(ss.filter(s=>s.en!=x.e&&!old.some(o=>o.en==s.en))).slice(0,9);
+    });saveSC();
+  }).catch(()=>{}).finally(()=>{need.forEach(x=>delete PEND[x.n])});
+  need.forEach(x=>PEND[x.n]=pr);
+  return pr;
+}
+/* drawing */
+function learnHead(){
+  const N=LS.words.length,lab={rep:'تكرار',sent:'جمل',spell:'تهجئة',ok:'تقييم'};
+  const st2=LS.steps.concat(['ok']);
+  return `<div class="qh"><span>الكلمة ${LS.i+1} من ${N}</span><button class="lnk" data-a="lquit">إنهاء</button></div>
+  <div class="qbar"><i style="width:${LS.i/N*100}%"></i></div>
+  <div class="steps">${st2.map((s,j)=>`<span class="${j<LS.s?'dn':j==LS.s?'on':''}">${j<LS.s?'✓ ':''}${lab[s]}</span>`).join('')}</div>`;
+}
+function drawLearn(){
+  stopTimers();
+  if(LS.i>=LS.words.length)return learnDone();
+  const x=LS.words[LS.i],step=LS.steps[LS.s]||'ok';let body='';
+  if(step=='rep'){
+    const R2=LS.cfg.rep;
+    body=`<div class="lcard">${x.p?`<div class="pic sm">${x.p}</div>`:''}<div class="big en">${x.w}</div><div class="mean">${x.m}</div><div class="ex en">${hl(x)}</div></div>
+    <div class="repc"><b id="rk">${LS.rk}</b> / ${R2} <span>تكرار</span></div><div class="dots" id="rd">${Array.from({length:R2},(_,j)=>`<i class="${j<LS.rk?'on':''}"></i>`).join('')}</div>
+    <div class="row2"><button class="btn" data-a="lrep">أعد التكرار</button><button class="btn p" data-a="lnext">التالي</button></div>`;
+  }else if(step=='sent'){
+    const K=SAMPLE?LS.cfg.sents:1,L2=sentsFor(x),s=L2[LS.si];
+    if(LS.wait||!s){body=`<div class="lcard"><div class="big en">${x.w}</div><p class="qp">يجهّز Claude جملاً جديدة لهذه الكلمة…</p></div>`}
+    else body=`<div class="lcard"><p class="qp">جملة ${LS.si+1} من ${K}</p><div class="qs en">${hlS(s.en,x.w)}</div>${s.ar?`<p class="tr">${esc(s.ar)}</p>`:`<p class="tr">${x.p?x.p+' ':''}${x.m}</p>`}${sayBtn(s.en)}</div>
+
+    <div class="row2"><button class="btn" data-a="lsprev" ${LS.si?'':'disabled'}>الجملة السابقة</button><button class="btn p" data-a="lsnext">${LS.si+1<K?'الجملة التالية':'التالي'}</button></div>`;
+  }else if(step=='spell'){body=lspellHTML(x)}
+  else{
+    body=`<div class="lcard">${x.p?`<div class="pic sm">${x.p}</div>`:''}<div class="big en">${x.w}</div><div class="mean">${x.m}</div>${LS.sp?`<p class="qp">التهجئة: صحيح ${LS.sp.res.filter(Boolean).length} من 5</p>`:''}<p class="qp" style="margin-top:8px">هل حفظت هذه الكلمة؟</p></div>
+    <div class="row2"><button class="btn n" data-a="lno">أحتاج مراجعة</button><button class="btn y" data-a="lyes">حفظتها</button></div>`;
+  }
+  st.innerHTML=`<div class="q">${learnHead()}${body}</div><div class="exit"><button class="btn ghost" data-a="lexit">الخروج والعودة للوحة الحفظ</button></div>`;
+  if(step=='rep')runRep();
+  if(step=='sent'){const s=sentsFor(x)[LS.si];if(s&&!LS.wait)setTimeout(()=>say(s.en),150)}
+  if(step=='spell'&&LS.sp&&!LS.sp.said){LS.sp.said=1;setTimeout(()=>say(x.w),150)}
+}
+function runRep(){
+  const x=LS.words[LS.i],R2=LS.cfg.rep;LS.rk=0;
+  const tick=()=>{if(!LS||LS.steps[LS.s]!='rep')return stopLT();LS.rk++;say(x.w);const k=$('#rk');if(k)k.textContent=LS.rk;document.querySelectorAll('#rd i').forEach((d,j)=>d.classList.toggle('on',j<LS.rk));if(LS.rk>=R2)stopLT()};
+  stopLT();tick();if(R2>1)LT=setInterval(tick,1800);
+}
+function stopLT(){clearInterval(LT);LT=null}
+function lnext(){LS.s++;LS.si=0;if(LS.steps[LS.s]=='spell')lspellStart();drawLearn()}
+async function lsnext(){
+  const x=LS.words[LS.i],K=SAMPLE?LS.cfg.sents:1;
+  if(LS.si+1>=K)return lnext();
+  if(sentsFor(x)[LS.si+1]){LS.si++;return drawLearn()}
+  LS.wait=true;drawLearn();
+  await (PEND[x.n]||ensure([x]));
+  if(!LS||LS.words[LS.i]!==x)return;
+  LS.wait=false;
+  if(sentsFor(x)[LS.si+1]){LS.si++;drawLearn()}else lnext();
+}
+/* learn spelling: 5 rounds */
+function lspellStart(){LS.sp={r:0,res:[]};lspellRound()}
+function lspellRound(){const x=LS.words[LS.i],L2=x.w.toLowerCase().split('');let tl=shuf(L2.map(c=>({c})));for(let k=0;k<5&&L2.length>2&&tl.map(t=>t.c).join('')==L2.join('');k++)tl=shuf(tl);Object.assign(LS.sp,{L:L2,tiles:tl,used:[],a:0,ok:0,said:0})}
+function lspellHTML(x){
+  const p=LS.sp,typed=p.used.map(j=>p.tiles[j].c),show=p.r<2;
+  return `<p class="qp">التهجئة · المرة ${Math.min(p.r+1,5)} من 5</p>
+  <div class="dots">${[0,1,2,3,4].map(j=>`<i class="${j<p.res.length?(p.res[j]?'ok':'bad'):j==p.r?'on':''}"></i>`).join('')}</div>
+  ${x.p?`<div class="pic sm">${x.p}</div>`:''}
+  ${show?`<div class="big en">${x.w}</div><p class="qp">انسخ الكلمة بترتيب الحروف</p>`:`<div class="mean" style="text-align:center">${x.m}</div><p class="qp">اكتبها من ذاكرتك</p>`}
+  <div class="qw" style="margin:6px 0 0">${sayBtn(x.w)}</div>
+  <div class="slots${p.a?(p.ok?' ok':' bad'):''}">${p.L.map((c,i)=>`<span class="slot">${typed[i]||''}</span>`).join('')}</div>
+  ${p.a&&!p.ok?`<p class="qp">الصحيح: <b class="en">${x.w}</b></p>`:''}
+  <div class="tiles">${p.tiles.map((t,j)=>`<button class="tile${p.used.includes(j)?' used':''}" data-lt="${j}" ${p.a?'disabled':''}>${t.c}</button>`).join('')}</div>
+  <div class="row2 one"><button class="btn" data-a="lsback" ${p.a||!p.used.length?'disabled':''}>مسح حرف</button></div>`;
+}
+function lspellTap(j){
+  const p=LS.sp,x=LS.words[LS.i];if(p.a||p.used.includes(j))return;p.used.push(j);
+  if(p.used.length>=p.L.length){p.a=1;p.ok=p.used.map(k=>p.tiles[k].c).join('')==p.L.join('');p.res.push(p.ok);
+    drawLearn();AT=setTimeout(()=>{if(!LS||!LS.sp)return;LS.sp.r++;if(LS.sp.r>=5){LS.s++;drawLearn()}else{lspellRound();drawLearn()}},p.ok?1200:2200);return}
+  drawLearn();
+}
+function lmark(ok){
+  const x=LS.words[LS.i];seen(x);if(ok){S.k[x.n]=1;delete S.x[x.n];LS.done++}else miss(x);save();prog();
+  LS.i++;startWord();
+}
+function learnDone(){
+  const N=LS.words.length;
+  st.innerHTML=`<div class="q res"><div class="pic sm">🎉</div><h2 style="margin:6px 0">أنهيت جلسة الحفظ</h2>
+  <p style="color:var(--mut);margin:0">راجعت ${N} كلمة، وحفظت منها ${LS.done}.</p>
+  <ul class="wl">${LS.words.map(x=>`<li><span>${x.p?x.p+' ':''}<span class="en" style="font-weight:700">${x.w}</span></span><span>${x.m} ${S.k[x.n]?'<b style="color:var(--ok)">✓</b>':''}</span></li>`).join('')}</ul>
+  <div class="row3"><button class="btn p" data-a="lagain">جلسة جديدة</button><button class="btn" data-a="panel">اختبر نفسك</button><button class="btn" data-a="home">الصفحة الرئيسية</button></div></div>`;
+  LS=null;
+}
+
+/* control panel */
+const MODES=[['pic','صور','اختر الكلمة للصورة'],['listen','استماع','اسمع واختر المعنى'],['mean','المعنى','الكلمة ← معناها'],['fill','أكمل الفراغ','جملة ناقصة'],['sent','في جملة','معنى كلمة في سياق'],['spell','تهجئة','رتّب الحروف'],['tf','صح أو خطأ','قرار سريع'],['match','توصيل','وصّل الكلمة بمعناها']].filter(m=>canSay||m[0]!='listen');
+const TN={mean:'المعنى',fill:'أكمل الفراغ',sent:'في جملة',pic:'صور',listen:'استماع',spell:'تهجئة',tf:'صح أو خطأ',match:'توصيل'};
+const MN=Object.fromEntries(MODES.map(m=>[m[0],m[1]]));MN.mix='مختلط';
+const MIDS=MODES.map(m=>m[0]);
+const LV={easy:'مبتدئ',mid:'متوسط',hard:'مهاري'};
+{const c=S.cfg;if(!Array.isArray(c.modes))c.modes=c.mode&&c.mode!='mix'&&MIDS.includes(c.mode)?[c.mode]:MIDS.slice();c.modes=c.modes.filter(m=>MIDS.includes(m));if(!c.modes.length)c.modes=['mean'];delete c.mode;if(!LV[c.level])c.level='mid'}
+const modesLabel=a=>Array.isArray(a.modes)?(a.modes.length>=MIDS.length?'كل الأنواع':a.modes.map(m=>MN[m]||m).join('، ')):(MN[a.mode]||a.mode||'');
+const LVD={easy:['3 خيارات وتلميحات ظاهرة'],mid:['4 خيارات وتلميح عند الطلب'],hard:['6 خيارات، بلا تلميح، 15 ثانية']};
+const LVO={easy:2,mid:3,hard:5},LVM={easy:3,mid:5,hard:6};
+const lvl=()=>(R&&R.cfg.level)||S.cfg.level||'mid';
+function distractL(x,k,lv){if(lv!='hard')return distract(x,k);const g=Math.floor((x.n-1)/40),ok=y=>y.n!==x.n&&!y.t.some(t=>x.t.includes(t));
+  const near=shuf(G[g].filter(ok)),far=shuf(W.filter(y=>ok(y)&&Math.floor((y.n-1)/40)!=g));return near.concat(far).slice(0,k)}
+const onlyPic=c=>c.modes.length==1&&c.modes[0]=='pic';
+function avail(c){let p=applyF(poolOf(c.g),c.f);if(onlyPic(c))p=p.filter(x=>x.p);return p.length}
+function panel(){
+  const c=S.cfg;
+  const max=Math.min(100,avail(c));
+  const gs=G.map((g,i)=>'g'+i).concat(['all','mis']);
+  st.innerHTML=`<div class="panel">
+   <h2>لوحة الاختبار</h2><p class="lead">حدّد الكلمات ونوع الاختبار وعدد الأسئلة، ثم ابدأ.</p>
+   <div class="fld"><label for="cg">الكلمات</label><select id="cg">${gs.map(g=>`<option value="${g}"${c.g==g?' selected':''}>${gLabel(g)}${g=='mis'?` (${Object.keys(S.x).length})`:''}</option>`).join('')}</select></div>
+   <div class="fld"><span class="lb">مراجعة ما سبق <small style="font-weight:400;color:var(--mut)">(ما حفظته أو مارسته من قبل)</small></span>
+    ${['known','seen','mis'].includes(c.f)?`<p class="note" style="margin:0 0 8px">مراجعة شاملة: كلمات عشوائية من كل الأنواع، ${typeof R!=='undefined'&&st.dataset.p=='test'?'':''}وبكل الطرق معاً.</p>`:''}
+    <div class="revs">${RF.map(([id,t])=>`<button class="rev" data-tf2="${id}" aria-pressed="${c.f==id}" ${id!='all'&&!rfCount(id)?'disabled':''}><b>${t}</b><small>${id=='all'?W.length:rfCount(id)} كلمة</small></button>`).join('')}</div></div>
+   
+   <div class="fld"><div class="qh" style="margin-bottom:8px"><span class="lb" style="margin:0;color:var(--ink);font-weight:700">أنواع الاختبار <small style="font-weight:400;color:var(--mut)">(اختر نوعاً أو أكثر)</small></span><button class="lnk" data-a="allmodes">${c.modes.length==MIDS.length?'إلغاء التحديد':'اختر الكل'}</button></div><div class="modes">${MODES.map(([id,t,d])=>`<button class="mode" data-mode="${id}" aria-pressed="${c.modes.includes(id)}"><b>${c.modes.includes(id)?'✓ ':''}${t}</b><small>${d}</small></button>`).join('')}</div><p class="note">المختار: ${c.modes.length} ${c.modes.length>1?'أنواع، وتتوزّع الكلمات عليها عشوائياً في اختبار واحد.':'نوع.'}</p></div>
+   <div class="fld"><span class="lb">مستوى الصعوبة</span><div class="lvls">${Object.keys(LV).map(k=>`<button class="mode lv-${k}" data-lv="${k}" aria-pressed="${c.level==k}"><b>${c.level==k?'✓ ':''}${LV[k]}</b><small>${LVD[k][0]}</small></button>`).join('')}</div></div>
+   <div class="fld"><label for="cn">عدد الكلمات في الاختبار</label>
+    ${max?`<div class="cnt"><button class="step" data-a="dec" aria-label="أقل">−</button><input type="range" id="cn" min="1" max="${max}" value="${Math.min(Math.max(1,c.n),max)}"><button class="step" data-a="inc" aria-label="أكثر">+</button><output id="co">${Math.min(Math.max(1,c.n),max)}</output></div>
+    <div class="pre">${[5,10,20,30,50,100].filter(v=>v<=max).map(v=>`<button data-pre="${v}">${v}</button>`).join('')}</div>
+    <p class="note">بدون تكرار: كل كلمة تظهر مرة واحدة فقط. المتاح هنا ${max} كلمة${onlyPic(c)?' لها صور':''}.</p>`
+    :`<p class="note">${c.g=='mis'?'لا توجد أخطاء محفوظة بعد.':'لا توجد كلمات لها صور في هذه المجموعة، اختر مجموعة أخرى.'}</p>`}
+   </div>
+   <div class="fld"><label for="vs">صوت النطق</label>
+    <div class="vrow"><select id="vs"></select><button class="btn" data-a="vtest">جرّب الصوت</button></div>
+    <div class="pre" id="vr">${[['.75','بطيء'],['.9','عادي'],['1.1','سريع']].map(([v,t])=>`<button data-rate="${v}" aria-pressed="${String(S.rate||'.9')==v}">${t}</button>`).join('')}</div>
+    <p class="note" id="vn"></p></div>
+   <div class="fld"><label class="tog"><input type="checkbox" id="ca" ${c.auto!==false?'checked':''}> الانتقال التلقائي بعد إظهار الإجابة 7 ثوانٍ</label></div>
+   <button class="btn p wide" data-a="start" ${max?'':'disabled'}>ابدأ الاختبار</button>
+  </div>
+  ${S.h.length?`<h2 class="sec" style="margin-top:22px">آخر نتائجك</h2>${histTable(S.h.slice(0,3))}`:''}`;
+  const r=$('#cn');if(r)r.addEventListener('input',()=>{c.n=+r.value;$('#co').textContent=r.value;save()});
+  $('#cg').addEventListener('change',e=>{c.g=e.target.value;save();panel()});
+  $('#ca').addEventListener('change',e=>{c.auto=e.target.checked;save()});
+  fillVoices();$('#vs').addEventListener('change',e=>{S.voice=e.target.value;save();say('Hello! Let us learn English together.')});
+}
+
+function fillVoices(){
+  const sel=$('#vs');if(!sel)return;const cur=curDV(),any=SIX.some(([n])=>findV(n));
+  sel.innerHTML=SIX.map(([n,d])=>{const v=findV(n);return `<option value="n:${n}"${v&&cur===v?' selected':''}${v?'':' disabled'}>${n} (${d})${v?'':' · غير متوفر هنا'}</option>`}).join('');
+  const nt=$('#vn');if(nt)nt.textContent=any?'الأصوات غير المتوفرة على جهازك تظهر باهتة.':'هذه الأصوات موجودة في أجهزة آبل (آيفون، آيباد، ماك). على هذا الجهاز يُستخدم أقرب صوت إنجليزي متوفر.';
+}
+
+
+/* ---------- test runner ---------- */
+let R=null,LASTRES='';
+function startTest(){
+  const c=S.cfg,M=c.modes.filter(m=>MIDS.includes(m));let p=applyF(poolOf(c.g),c.f);if(onlyPic(c))p=p.filter(x=>x.p);
+  const n=Math.min(Math.max(1,c.n),100,p.length);if(!n||!M.length)return panel();
+  const items=pickItems(p,n);
+  const typeFor=x=>{const ts=M.filter(t=>t!='pic'||x.p);return ts.length?ts[Math.floor(Math.random()*ts.length)]:'mean'};
+  let asg=items.map(x=>({x,t:typeFor(x)}));
+  const others=M.filter(t=>t!='match');
+  if(M.includes('match')){
+    const mw=asg.filter(a=>a.t=='match').map(a=>a.x),ch=[];
+    for(const x of mw){let b=ch.find(k=>k.length<LVM[c.level||'mid']&&k.every(y=>!y.t.some(t=>x.t.includes(t))));if(!b){b=[];ch.push(b)}b.push(x)}
+    if(others.length){for(const k of ch.filter(k=>k.length<3))for(const x of k){const a=asg.find(a=>a.x===x);const ts=others.filter(t=>t!='pic'||x.p);a.t=ts.length?ts[Math.floor(Math.random()*ts.length)]:'mean'}}
+    const keep=others.length?ch.filter(k=>k.length>=3):ch,first=new Map();
+    keep.forEach(k=>first.set(k[0],k));
+    const inM=new Set(keep.flat());
+    var qs=[];asg.forEach(a=>{if(inM.has(a.x)){const k=first.get(a.x);if(k)qs.push({t:'match',it:k,L:shuf(k),R:shuf(k),sel:null,done:{},hit:{},bad:null})}else qs.push(mkQ(a.x,a.t=='match'?'mean':a.t,c.level))});
+  }else var qs=asg.map(a=>mkQ(a.x,a.t,c.level));
+  R={cfg:{...c,modes:M.slice()},qs,i:0,s:0,n,wrong:[],t0:Date.now()};
+  drawStep();
+}
+function mkQ(x,t,lv){
+  lv=lv||lvl();const q={x,t};
+  if(['mean','fill','sent','pic','listen'].includes(t))q.o=shuf([x,...distractL(x,LVO[lv],lv)]);
+  if(t=='tf'){q.truth=Math.random()<.5;q.shown=q.truth?x:distractL(x,1,lv)[0]}
+  if(t=='spell'){q.L=x.w.toLowerCase().split('');const base=q.L.map(c=>({c}));
+    if(lv=='hard'){const ab='abcdefghijklmnopqrstuvwxyz'.split('').filter(c=>!q.L.includes(c));shuf(ab).slice(0,3).forEach(c=>base.push({c,d:1}))}
+    let tl=shuf(base);for(let k=0;k<5&&q.L.length>2&&tl.filter(t=>!t.d).map(t=>t.c).join('')==q.L.join('');k++)tl=shuf(tl);q.tiles=tl;q.used=[];
+    if(lv=='easy'&&q.L.length>1){const j=tl.findIndex(t=>t.c==q.L[0]);if(j>=0)q.used=[j]}}
+  return q;
+}
+function headHTML(q){
+  const done=R.qs.slice(0,R.i).reduce((a,q)=>a+(q.t=='match'?q.it.length:1),0);
+  return `<div class="qh"><span>${TN[q.t]} · ${q.t=='match'?`شاشة ${R.i+1} من ${R.qs.length}`:`سؤال ${R.i+1} من ${R.qs.length}`}</span><span>${R.cfg.level=='hard'?'<b class="qt" id="qt"></b> · ':''}صح ${R.s} · <button class="lnk" data-a="quit">إنهاء</button></span></div><div class="qbar"><i style="width:${done/R.n*100}%"></i></div>`;
+}
+function drawStep(){
+  stopTimers();
+  if(R.i>=R.qs.length)return finish();
+  const q=R.qs[R.i],x=q.x;let body='';
+  if(q.o){
+    const ar=q.o.map(o=>`<button class="opt" data-o="${o.n}">${o.m}</button>`).join(''),en=q.o.map(o=>`<button class="opt en" data-o="${o.n}">${o.w}</button>`).join('');
+    let head,opts=ar;
+    if(q.t=='mean')head=`<p class="qp">ما معنى هذه الكلمة؟</p><div class="qw"><span class="big en">${x.w}</span>${sayBtn(x.w)}</div>`;
+    else if(q.t=='fill'){head=`<p class="qp">اختر الكلمة المناسبة لإكمال الجملة:</p><div class="qs en">${blank(x)}</div><p class="hint" id="hint">${lvl()=='easy'?'معناها: '+x.m:lvl()=='mid'?'<button class="lnk" data-a="hint">أظهر تلميحاً</button>':''}</p>`;opts=en}
+    else if(q.t=='sent')head=`<p class="qp">ما معنى الكلمة الملوّنة في الجملة؟</p><div class="qs en">${hl(x)}</div><div class="qw" style="margin-top:-8px">${sayBtn(x.e)}</div>`;
+    else if(q.t=='pic'){head=`<p class="qp">ما الكلمة الإنجليزية لهذه الصورة؟</p><div class="pic">${x.p}</div>`;opts=en}
+    else head=`<p class="qp">استمع للكلمة واختر معناها</p><div class="qw">${sayBtn(x.w,'lg')}</div>`;
+    body=`${head}<div class="opts">${opts}</div>`;
+  }else if(q.t=='tf'){
+    body=`<p class="qp">هل هذا المعنى صحيح؟</p><div class="tfw"><span class="big en">${x.w}</span></div><div class="tfm">${q.shown.m}</div>
+    <div class="tfb"><button style="background:var(--bad)" data-tf="0">خطأ</button><button style="background:var(--ok)" data-tf="1">صح</button></div>`;
+  }else if(q.t=='spell'){body=spellHTML(q)}
+  else{body=matchHTML(q)}
+  st.innerHTML=`<div class="q">${headHTML(q)}<div id="qb">${body}</div><div id="fb"></div></div><div class="exit"><button class="btn ghost" data-a="exit">الخروج والعودة للوحة الاختبار</button></div>`;
+  if(q.t=='listen'||q.t=='spell')setTimeout(()=>say(x.w),150);
+  if(q.t=='sent')setTimeout(()=>say(x.e),150);
+  if(R.cfg.level=='hard'){let left=q.t=='match'?40:15;const el=$('#qt');if(el)el.textContent=left+' ث';QT=setInterval(()=>{left--;const el=$('#qt');if(el)el.textContent=left+' ث';if(left<=0){stopQT();timeUp()}},1000)}
+}
+function feedback(ok,title,inner){
+  stopQT();
+  const last=R.i+1>=R.qs.length,auto=R.cfg.auto!==false;
+  const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=`<h3>${title}</h3>${inner}${auto?'<div class="cd"><i></i></div>':''}
+   <div class="nx"><span>${auto?`ينتقل تلقائياً بعد 7 ثوانٍ`:''}</span><button class="btn p" data-a="nextq">${last?'النتيجة':'التالي الآن'}</button></div>`;
+  fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(auto)AT=setTimeout(advance,7000);
+}
+function advance(){stopTimers();if(!R)return;R.i++;drawStep();const q=$('.q');if(q)q.scrollIntoView({block:'nearest'})}
+const wordLine=x=>`<p>${x.p?x.p+' ':''}<span class="en" style="font-weight:700">${x.w}</span> = ${x.m}</p><p class="en" style="color:var(--mut)">${hl(x)}</p>`;
+function score(q,ok){seen(q.x);if(ok){R.s++;right(q.x)}else{R.wrong.push(q.x);miss(q.x)}save();prog()}
+function answerMC(n){
+  const q=R.qs[R.i],x=q.x;if(q.a)return;q.a=1;const ok=n==x.n;q.late=n<0;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.o==x.n)b.classList.add('ok');else if(+b.dataset.o==n)b.classList.add('bad')});
+  score(q,ok);say(x.w,x.e);feedback(ok,ok?'إجابة صحيحة!':q.late?'انتهى الوقت':'ليست هي، انتبه لهذه',wordLine(x));
+}
+function answerTF(v){
+  const q=R.qs[R.i],x=q.x;if(q.a)return;q.a=1;const ok=v>=0&&(v==1)==q.truth;
+  document.querySelectorAll('[data-tf]').forEach(b=>b.disabled=true);
+  score(q,ok);say(x.w,x.e);
+  feedback(ok,ok?'إجابة صحيحة!':v<0?'انتهى الوقت':'إجابة خاطئة',`<p>${q.truth?'المعنى المعروض صحيح.':'المعنى المعروض خطأ، والصحيح:'}</p>${wordLine(x)}`);
+}
+function spellHTML(q){
+  const x=q.x,typed=q.used.map(j=>q.tiles[j].c);
+  return `<p class="qp">رتّب الحروف لتكتب الكلمة التي معناها:</p>${x.p?`<div class="pic sm">${x.p}</div>`:''}<div class="mean" style="text-align:center">${x.m}</div>
+  <div class="qw" style="margin:8px 0 0">${sayBtn(x.w)}</div>
+  <div class="slots${q.a?(q.ok?' ok':' bad'):''}">${q.L.map((c,i)=>`<span class="slot">${typed[i]||''}</span>`).join('')}</div>
+  <div class="tiles">${q.tiles.map((t,j)=>`<button class="tile${q.used.includes(j)?' used':''}" data-t="${j}" ${q.a?'disabled':''}>${t.c}</button>`).join('')}</div>
+  <div class="${lvl()=='hard'?'row2 one':'row2'}"><button class="btn" data-a="sback" ${q.a||!q.used.length?'disabled':''}>مسح حرف</button>${lvl()=='hard'?'':`<button class="btn" data-a="shint" ${q.a?'disabled':''}>ساعدني بحرف</button>`}</div>`;
+}
+function spellUpd(){
+  const q=R.qs[R.i];
+  if(q.used.length>=q.L.length&&!q.a){q.a=1;q.ok=q.used.map(j=>q.tiles[j].c).join('')==q.L.join('');score(q,q.ok);say(q.x.w,q.x.e);$('#qb').innerHTML=spellHTML(q);
+    feedback(q.ok,q.ok?'تهجئة صحيحة!':'الكتابة الصحيحة:',`<p class="en big2">${q.x.w}</p>${wordLine(q.x)}`);return}
+  $('#qb').innerHTML=spellHTML(q);
+}
+function timeUp(){
+  if(!R)return;const q=R.qs[R.i];if(q.a)return;
+  if(q.o)return answerMC(-1);
+  if(q.t=='tf')return answerTF(-1);
+  if(q.t=='spell'){q.a=1;q.ok=false;score(q,false);say(q.x.w,q.x.e);$('#qb').innerHTML=spellHTML(q);return feedback(false,'انتهى الوقت · الكتابة الصحيحة:',`<p class="en big2">${q.x.w}</p>${wordLine(q.x)}`)}
+  if(q.t=='match')return matchEnd(q,true);
+}
+function spellHint(){const q=R.qs[R.i];let k=0;while(k<q.used.length&&q.tiles[q.used[k]].c==q.L[k])k++;q.used=q.used.slice(0,k);
+  const j=q.tiles.findIndex((t,j)=>t.c==q.L[k]&&!q.used.includes(j));if(j>=0)q.used.push(j);spellUpd()}
+function matchHTML(q){
+  return `<p class="qp">اضغط على الكلمة الإنجليزية ثم على معناها</p>
+  <div class="mg"><div class="mc">${q.L.map(x=>`<button class="mi en${q.done[x.n]?' dn':''}${q.sel==x.n?' sel':''}" data-ml="${x.n}" ${q.done[x.n]?'disabled':''}>${x.w}</button>`).join('')}</div>
+  <div class="mc">${q.R.map(x=>`<button class="mi${q.done[x.n]?' dn':''}${q.bad==x.n?' bad':''}" data-mr="${x.n}" ${q.done[x.n]?'disabled':''}>${x.p?x.p+' ':''}${x.m}</button>`).join('')}</div></div>`;
+}
+function matchL(n){const q=R.qs[R.i];if(q.a)return;q.sel=n;q.bad=null;say(W[n-1].w);$('#qb').innerHTML=matchHTML(q)}
+function matchR(n){
+  const q=R.qs[R.i];if(q.a)return;
+  if(!q.sel){q.bad=n;$('#qb').innerHTML=matchHTML(q);return}
+  if(n==q.sel){q.done[n]=1;q.sel=null;q.bad=null}else{q.hit[q.sel]=1;q.bad=n}
+  $('#qb').innerHTML=matchHTML(q);
+  if(Object.keys(q.done).length==q.it.length)matchEnd(q);
+}
+function matchEnd(q,late){
+  {
+    q.a=1;if(late)q.it.forEach(x=>{if(!q.done[x.n])q.hit[x.n]=1});let c=0;q.it.forEach(x=>{seen(x);if(q.hit[x.n]){R.wrong.push(x);miss(x)}else{c++;right(x)}});R.s+=c;save();prog();
+    const bad=q.it.filter(x=>q.hit[x.n]);
+    if(late)$('#qb').innerHTML=matchHTML({...q,done:Object.fromEntries(q.it.map(x=>[x.n,1]))});
+    feedback(!bad.length,late?`انتهى الوقت · صحيح: ${c} من ${q.it.length}`:bad.length?`صحيح من أول مرة: ${c} من ${q.it.length}`:'رائع! كلها صحيحة من أول مرة',bad.length?`<p>راجع هذه:</p>${bad.map(x=>`<p>${x.p?x.p+' ':''}<span class="en" style="font-weight:700">${x.w}</span> = ${x.m}</p>`).join('')}`:'');
+  }
+}
+const stars=p=>p>=90?5:p>=75?4:p>=60?3:p>=40?2:1;
+const rate=p=>['','يحتاج مراجعة','مقبول','جيد','جيد جداً','ممتاز'][stars(p)];
+const starsHTML=p=>`${'★'.repeat(stars(p))}<span>${'★'.repeat(5-stars(p))}</span>`;
+async function finish(){
+  stopTimers();
+  const r=R;R=null;
+  const u=[...new Map(r.wrong.map(x=>[x.n,x])).values()];
+  const pct=Math.round(r.s/r.n*100);
+  const a={id:Date.now()+'-'+Math.random().toString(36).slice(2,6),at:Date.now(),level:r.cfg.level||'mid',modes:r.cfg.modes,mode:r.cfg.modes.length==1?r.cfg.modes[0]:'mix',group:gLabel(r.cfg.g),total:r.n,correct:r.s,pct,secs:Math.round((Date.now()-r.t0)/1000),wrong:u.map(x=>x.w+' = '+x.m).slice(0,50)};
+  st.innerHTML=`<div class="q res"><div class="stars" aria-label="${stars(pct)} من 5 نجوم">${starsHTML(pct)}</div>
+   <div class="score" style="margin-top:10px">${r.s}/${r.n}</div><h2 style="margin:8px 0 2px">${rate(pct)} · ${pct}%</h2>
+   <p style="color:var(--mut);margin:0">${esc(modesLabel(a))} · ${LV[a.level]||''} · ${esc(a.group)} · ${Math.floor(a.secs/60)}:${String(a.secs%60).padStart(2,'0')} دقيقة</p>
+   <p class="note" id="sv">جارٍ حفظ النتيجة…</p>
+   ${u.length?`<p style="color:var(--mut);margin:12px 0 0">أُضيفت هذه الكلمات إلى «أخطائي»:</p><ul class="wl">${u.map(x=>`<li><span>${x.p?x.p+' ':''}<span class="en" style="font-weight:700">${x.w}</span></span><span>${x.m}</span></li>`).join('')}</ul>`:''}
+   <div class="row3"><button class="btn p" data-a="again">الإعادة بنفس الإعدادات</button><button class="btn" data-a="panel">اختبار جديد</button><button class="btn" data-a="home">الصفحة الرئيسية</button></div>
+</div>`;
+  const ok=await saveAttempt(a);
+  if(!ok){const box=$('.res .row3');if(box){box.insertAdjacentHTML('beforebegin',`<div class="row2 one"><button class="btn y" data-a="copyres">نسخ النتيجة لإرسالها</button></div>`);LASTRES=`اختبار تعلّم الإنجليزية\nالاسم: ${S.name}\nالنتيجة: ${a.correct}/${a.total} (${a.pct}%) · ${rate(a.pct)}\nالأنواع: ${modesLabel(a)} · المستوى: ${LV[a.level]||''}\nالكلمات: ${a.group}\nالتاريخ: ${fmtD(a.at)}`}}
+  const sv=$('#sv');if(sv)sv.textContent=ok?'حُفظت النتيجة ✓':ONLINE?'تعذّر حفظ النتيجة في التطبيق، وحُفظت على هذا الجهاز.':'حُفظت النتيجة على هذا الجهاز فقط.';
+}
+
+/* ---------- my results ---------- */
+function histTable(h){
+  return `<table class="stack"><thead><tr><th>التاريخ</th><th>النوع</th><th>الكلمات</th><th>النتيجة</th><th>التقييم</th></tr></thead><tbody>${h.map(a=>`<tr><td>${fmtD(a.at)}</td><td>${esc(modesLabel(a))}${LV[a.level]?' · '+LV[a.level]:''}</td><td>${esc(a.group)}</td><td><b>${+a.correct}/${+a.total}</b> (${+a.pct}%)</td><td><span class="sm-stars">${'★'.repeat(stars(+a.pct))}</span> ${rate(+a.pct)}</td></tr>`).join('')}</tbody></table>`;
+}
+function kpis(h){const n=h.length,avg=n?Math.round(h.reduce((s,a)=>s+(+a.pct||0),0)/n):0,best=n?Math.max(...h.map(a=>+a.pct||0)):0,w=h.reduce((s,a)=>s+(+a.total||0),0);
+  return `<div class="kpis"><div class="kpi"><b>${n}</b><span>اختبار</span></div><div class="kpi"><b>${avg}%</b><span>متوسط الدرجة</span></div><div class="kpi"><b>${best}%</b><span>أفضل نتيجة</span></div><div class="kpi"><b>${w}</b><span>كلمة مختبرة</span></div></div>`}
+async function mine(){
+  let h=S.h,src='local';
+  st.innerHTML=`<div class="empty">جارٍ تحميل نتائجك…</div>`;
+  src='db';
+  if(S.view!='mine')return;
+  st.innerHTML=`<h2 class="sec">نتائج ${esc(S.name)}</h2>${src=='local'?'<div class="warn">تُعرض النتائج المحفوظة على هذا الجهاز.</div>':''}
+  ${h.length?kpis(h)+`<div class="scroll">${histTable(h)}</div>`:'<div class="empty">لم تُجرِ أي اختبار بعد. ابدأ من «الاختبار».</div>'}`;
+}
+
+/* ---------- admin ---------- */
+let AD={players:[],open:null,items:{}};
+async function admin(){
+  if(!OWNER)return adminLogin();
+  st.innerHTML=`<div class="empty">جارٍ تحميل المستخدمين…</div>`;
+  if(!ENDPOINT){st.innerHTML=`<div class="warn">لم يُربط التطبيق بجدول Google Sheets بعد.</div>`;return}
+  try{AD.rows=await fetchRows(AKEY)}
+  catch(e){if(String(e.message)=='key'){try{localStorage.removeItem('v320k')}catch(_){}OWNER=false;AKEY='';header();return adminLogin('كلمة المرور غير صحيحة.')}
+    st.innerHTML=`<div class="warn">تعذّر تحميل النتائج. تأكد من الاتصال وحاول مرة أخرى.</div><button class="btn p" data-a="reload">إعادة المحاولة</button>`;return}
+  const by={};
+  AD.rows.forEach(r=>{if(!r||!r.uid)return;const p=by[r.uid]||(by[r.uid]={id:r.uid,name:'',count:0,sum:0,best:0,last:0,joined:r.at||0});
+    if(r.name)p.name=String(r.name);p.last=Math.max(p.last,+r.at||0);
+    if(r.type=='attempt'){p.count++;p.sum+=+r.pct||0;p.best=Math.max(p.best,+r.pct||0)}});
+  AD.players=Object.values(by).sort((a,b)=>(b.last||0)-(a.last||0));AD.items={};
+  drawAdmin();
+}
+function adminLogin(msg){
+  st.innerHTML=`<div class="panel" style="max-width:520px;margin:0 auto"><h2>دخول المسؤول</h2><p class="lead">اكتب كلمة مرور لوحة المسؤول.</p>
+  ${msg?`<div class="warn">${msg}</div>`:''}
+  <form id="af"><div class="fld"><label for="ak">كلمة المرور</label><input type="text" id="ak" autocomplete="off" style="direction:ltr"></div><button class="btn p wide" type="submit">دخول</button></form></div>`;
+  $('#af').addEventListener('submit',async e=>{e.preventDefault();const k=$('#ak').value.trim();if(!k)return;
+    e.target.querySelector('button').disabled=true;
+    try{await fetchRows(k);AKEY=k;OWNER=true;try{localStorage.setItem('v320k',k)}catch(_){}S.view='admin';save();header();admin()}
+    catch(err){adminLogin(String(err.message)=='key'?'كلمة المرور غير صحيحة.':'تعذّر الاتصال. حاول مرة أخرى.')}});
+}
+function drawAdmin(){
+  if(S.view!='admin')return;
+  const P=AD.players,att=P.reduce((s,p)=>s+(+p.count||0),0),sum=P.reduce((s,p)=>s+(+p.sum||0),0);
+  const avg=p=>p.count?Math.round(p.sum/p.count):0;
+  st.innerHTML=`<div class="qh"><h2 class="sec" style="margin:0">لوحة المسؤول</h2><button class="btn" data-a="reload">تحديث</button></div>
+  <p class="note" style="margin:0 0 14px">تظهر لك وحدك. كل مستخدم يرى نتائجه فقط. النتائج كلها محفوظة أيضاً في جدول Google Sheets الخاص بك. <button class="lnk" data-a="alogout">خروج المسؤول</button></p>
+  <div class="kpis"><div class="kpi"><b>${P.length}</b><span>مستخدم مسجّل</span></div><div class="kpi"><b>${att}</b><span>تجربة</span></div><div class="kpi"><b>${att?Math.round(sum/att):0}%</b><span>متوسط الكل</span></div><div class="kpi"><b>${P.filter(p=>p.last&&Date.now()-p.last<864e5).length}</b><span>نشط اليوم</span></div></div>
+  ${P.length?`<table class="stack"><thead><tr><th>الاسم</th><th>التجارب</th><th>المتوسط</th><th>الأفضل</th><th>آخر نشاط</th></tr></thead><tbody>
+  ${P.map(p=>`<tr><td><button class="lnk" data-u="${esc(p.id)}" aria-expanded="${AD.open==p.id}">${esc(p.name||'بدون اسم')}</button></td><td>${+p.count||0}</td><td><span class="sm-stars">${'★'.repeat(stars(avg(p)))}</span> ${avg(p)}%</td><td>${+p.best||0}%</td><td>${p.last?fmtD(p.last):'—'}</td></tr>
+  ${AD.open==p.id?`<tr class="det"><td colspan="5" data-l="" class="dl">${AD.items[p.id]?(AD.items[p.id].length?AD.items[p.id].map(a=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${+a.correct}/${+a.total}</b> (${+a.pct}%) <span class="sm-stars">${'★'.repeat(stars(+a.pct))}</span> · ${esc(modesLabel(a))}${LV[a.level]?' · '+LV[a.level]:''} · ${esc(a.group)} · <span class="miss">${fmtD(a.at)}</span>${Array.isArray(a.wrong)&&a.wrong.length?`<div class="miss">أخطاء: <span class="en">${a.wrong.map(esc).join(' · ')}</span></div>`:''}</div>`).join(''):'<span class="miss">لا توجد تجارب بعد.</span>'):'<span class="miss">جارٍ التحميل…</span>'}</td></tr>`:''}`).join('')}
+  </tbody></table>`:'<div class="empty">لم يسجّل أحد بعد. شارك رابط التطبيق ليبدأ المستخدمون.</div>'}`;
+}
+async function openUser(id){
+  if(AD.open==id){AD.open=null;return drawAdmin()}
+  AD.open=id;
+  try{AD.items[id]=await loadAttempts(id)}catch(e){AD.items[id]=[]}
+  drawAdmin();
+}
+
+/* ---------- events ---------- */
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){if(R&&!confirmLeave())return;R=null;go(b.dataset.v)}});
+function confirmLeave(){return true}
+$('#alink').addEventListener('click',()=>{if(!S.name)return regView();stopTimers();R=null;LS=null;if(OWNER)go('admin');else{S.view='admin';header();adminLogin()}window.scrollTo({top:0})});
+$('#who').addEventListener('click',e=>{if(e.target.closest('[data-a=rename]')){R=null;LS=null;regView()}});
+st.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-say]');if(sb){e.stopPropagation();sb.classList.remove('on');void sb.offsetWidth;sb.classList.add('on');say(sb.dataset.say);return}
+  let b;
+  if(b=e.target.closest('[data-cat]')){const id=b.dataset.cat,L2=S.lc.cats,i=L2.indexOf(id);if(i>=0){if(L2.length>1)L2.splice(i,1)}else L2.push(id);save();return learnPanel()}
+  if(b=e.target.closest('[data-lo]')){const id=b.dataset.lo,L2=S.lc.opts,i=L2.indexOf(id);if(i>=0){if(L2.length>1)L2.splice(i,1)}else L2.push(id);save();return learnPanel()}
+  if(b=e.target.closest('[data-lf]')){const f=b.dataset.lf;S.lc.f=f;if(['known','seen','mis'].includes(f)){S.lc.cats=CATS.cats.map(c=>c[0]);S.lc.opts=['rep','sent','spell'];S.lc.rand=true}save();return learnPanel()}
+  if(b=e.target.closest('[data-tf2]')){const f=b.dataset.tf2;S.cfg.f=f;if(['known','seen','mis'].includes(f)){S.cfg.g='all';S.cfg.modes=MIDS.slice()}save();return panel()}
+  if(b=e.target.closest('[data-lpre]')){S.lc.n=+b.dataset.lpre;save();return learnPanel()}
+  if(LS&&(b=e.target.closest('[data-lt]')))return lspellTap(+b.dataset.lt);
+  if(b=e.target.closest('[data-mode]')){const m=b.dataset.mode,L=S.cfg.modes,i=L.indexOf(m);if(i>=0){if(L.length>1)L.splice(i,1)}else L.push(m);save();return panel()}
+  if(b=e.target.closest('[data-lv]')){S.cfg.level=b.dataset.lv;save();return panel()}
+  if(b=e.target.closest('[data-rate]')){S.rate=b.dataset.rate;save();document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x==b));say('This is my speed. Apple, banana, orange.');return}
+  if(b=e.target.closest('[data-pre]')){S.cfg.n=+b.dataset.pre;save();return panel()}
+  if(b=e.target.closest('[data-u]'))return openUser(b.dataset.u);
+  if(R){
+    if(b=e.target.closest('[data-o]'))return answerMC(+b.dataset.o);
+    if(b=e.target.closest('[data-tf]'))return answerTF(+b.dataset.tf);
+    if(b=e.target.closest('[data-ml]'))return matchL(+b.dataset.ml);
+    if(b=e.target.closest('[data-mr]'))return matchR(+b.dataset.mr);
+    if(b=e.target.closest('[data-t]')){const q=R.qs[R.i];if(!q.a){q.used.push(+b.dataset.t);spellUpd()}return}
+  }
+  const a=e.target.closest('[data-a]');
+  if(a){const v=a.dataset.a,lc=S.lc;
+    if(v=='lcall'){lc.cats=lc.cats.length>=CATS.cats.length?['home']:CATS.cats.map(c=>c[0]);save();learnPanel()}
+    else if(v=='ldec'||v=='linc'){const r=$('#ln');if(r){r.value=Math.min(+r.max,Math.max(1,+r.value+(v=='linc'?1:-1)));lc.n=+r.value;$('#lo').textContent=r.value;save()}}
+    else if(v=='rdec'||v=='rinc'){lc.rep=Math.min(10,Math.max(1,lc.rep+(v=='rinc'?1:-1)));save();learnPanel()}
+    else if(v=='sdec'||v=='sinc'){lc.sents=Math.min(10,Math.max(1,lc.sents+(v=='sinc'?1:-1)));save();learnPanel()}
+    else if(v=='lcallon'){lc.cats=CATS.cats.map(c=>c[0]);save();learnPanel()}
+    else if(v=='copyres'){const done=()=>{a.textContent='تم النسخ ✓ أرسلها لصاحب التطبيق'};try{navigator.clipboard.writeText(LASTRES).then(done,()=>{a.insertAdjacentHTML('afterend',`<pre class="cp">${esc(LASTRES)}</pre>`);a.textContent='انسخ النص التالي يدوياً'})}catch(e){a.insertAdjacentHTML('afterend',`<pre class="cp">${esc(LASTRES)}</pre>`)}}
+    else if(v=='lstart')startLearn();
+    else if(v=='lexit'){stopTimers();LS=null;learnPanel();window.scrollTo({top:0})}
+    else if(v=='exit'){stopTimers();R=null;panel();window.scrollTo({top:0})}
+    else if(v=='lagain')learn();
+    else if(v=='lquit'){if(a.dataset.c){stopTimers();LS=null;learnPanel()}else{a.dataset.c=1;a.textContent='اضغط للتأكيد'}}
+    else if(LS&&v=='lrep')runRep();
+    else if(LS&&v=='lnext')lnext();
+    else if(LS&&v=='lsnext')lsnext();
+    else if(LS&&v=='lsprev'){LS.si=Math.max(0,LS.si-1);drawLearn()}
+    else if(LS&&v=='lsback'){if(!LS.sp.a){LS.sp.used.pop();drawLearn()}}
+    else if(LS&&v=='lyes')lmark(true);
+    else if(LS&&v=='lno')lmark(false);
+    else if(v=='dec'||v=='inc'){const r=$('#cn');if(r){r.value=Math.min(+r.max,Math.max(1,+r.value+(v=='inc'?1:-1)));S.cfg.n=+r.value;$('#co').textContent=r.value;save()}}
+    else if(v=='vtest')say('Hello! Let us learn English together.','The cat is drinking milk.');
+    else if(v=='allmodes'){S.cfg.modes=S.cfg.modes.length==MIDS.length?['mean']:MIDS.slice();save();panel()}
+    else if(v=='start'){S.cfg.auto=$('#ca').checked;save();startTest()}
+    else if(v=='hint'&&R){$('#hint').textContent='معناها: '+R.qs[R.i].x.m}
+    else if(v=='nextq'&&R)advance();
+    else if(v=='sback'&&R){R.qs[R.i].used.pop();spellUpd()}
+    else if(v=='shint'&&R)spellHint();
+    else if(v=='quit'){if(a.dataset.c){stopTimers();R=null;panel()}else{a.dataset.c=1;a.textContent='اضغط للتأكيد'}}
+    else if(v=='again')startTest();
+    else if(v=='panel')go('test');
+    else if(v=='home')go('home');
+    else if(v=='learn')go('learn');
+    else if(v=='mine')go('mine');
+    else if(v=='mistlearn'){S.lc.f='mis';S.lc.cats=CATS.cats.map(c=>c[0]);save();go('learn')}
+    else if(v=='mist'){S.cfg.g='mis';save();startTest()}
+    else if(v=='reload')admin();
+    else if(v=='alogout'){try{localStorage.removeItem('v320k')}catch(_){}OWNER=false;AKEY='';go('home')}
+    else if(v=='alogin'){S.view='admin';header();adminLogin()}
+    return}
+});
+/* ---------- boot ---------- */
+if('speechSynthesis' in window){loadDV();try{speechSynthesis.onvoiceschanged=loadDV}catch(e){}}
+header();
+connect().finally(()=>{
+  header();
+  if(!S.name)return regView();
+  if(ONLINE&&ME&&ME.name!==S.name)S.name=ME.name;
+  go(S.view||'home');
+});
+}
+</script>
+</body>
+</html>
