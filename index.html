@@ -33,6 +33,10 @@ button:focus-visible,[tabindex]:focus-visible,select:focus-visible,input:focus-v
 
 <style>
 header{background:linear-gradient(135deg,var(--hd),var(--blue));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 6px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-6px 0 10px}
+.dev{min-height:32px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:500;letter-spacing:.2px}
+.dev:hover{background:rgba(255,255,255,.24)}
+.credit{font-size:12px;color:rgba(255,255,255,.8);font-weight:500}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 h1{margin:0;font-size:clamp(26px,6vw,38px);line-height:1.1;font-weight:800;color:#fff}
 .who{font-size:14px;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -49,6 +53,7 @@ nav button[hidden]{display:none}
 </style>
 <header>
   <div class="wrap">
+    <div class="topbar"><button id="alink" class="dev en">Developer Access</button><span class="credit en">Created by Riyadh</span></div>
     <div class="top">
       <h1>تعلّم الإنجليزية</h1>
       <div class="who" id="who"></div>
@@ -278,7 +283,6 @@ td .lnk{min-height:32px;padding:0;font-weight:700;text-align:start}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <main class="wrap">
   <div id="stage" aria-live="polite"><div class="empty">جارٍ التحميل…</div></div>
-  <p style="text-align:center;margin-top:30px"><button class="lnk" id="alink" style="font-size:13px;color:var(--mut)">دخول المسؤول</button></p>
 </main>
 
 <script>
