@@ -1372,8 +1372,8 @@ function distract(x,k){return shuf(W.filter(y=>y.n!==x.n&&!y.t.some(t=>x.t.inclu
 function prog(){const k=Object.keys(S.k).length;$('#pt').textContent=`حفظت ${k} من ${TOTAL}`;$('#pb').style.width=(k/TOTAL*100)+'%'}
 
 /* ---------- shared data (standalone: Google Sheets) ---------- */
-const ENDPOINT=''.startsWith('https://')?'':'';
-let uid=null,OWNER=false,ONLINE=!!ENDPOINT,ME=null,AKEY='';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzLlOcnH7FMcagVxHJVGlKiclUpwSRDxL7_fIG_b_jRAGENyt6DVB4QGbL7WAVPoDLx/exec'.startsWith('https://')?'https://script.google.com/macros/s/AKfycbzLlOcnH7FMcagVxHJVGlKiclUpwSRDxL7_fIG_b_jRAGENyt6DVB4QGbL7WAVPoDLx/exec':'';
+let SHEET_URL='',uid=null,OWNER=false,ONLINE=!!ENDPOINT,ME=null,AKEY='';
 if(!S.uid){S.uid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);save()}
 uid=S.uid;
 try{AKEY=localStorage.getItem('v320k')||''}catch(e){}
@@ -1390,7 +1390,7 @@ async function saveAttempt(a){
 }
 async function fetchRows(key){
   const r=await timeout(fetch(ENDPOINT+'?action=list&key='+encodeURIComponent(key)),20000);
-  const j=await r.json();if(!j||!j.ok)throw new Error('key');return Array.isArray(j.rows)?j.rows:[];
+  const j=await r.json();if(!j||!j.ok)throw new Error('key');if(typeof j.url=='string'&&j.url.startsWith('https://docs.google.com/'))SHEET_URL=j.url;return Array.isArray(j.rows)?j.rows:[];
 }
 async function loadAttempts(id){return (AD.rows||[]).filter(r=>r.uid==id&&r.type=='attempt').sort((a,b)=>b.at-a.at)}
 
@@ -1844,7 +1844,7 @@ function drawAdmin(){
   const P=AD.players,att=P.reduce((s,p)=>s+(+p.count||0),0),sum=P.reduce((s,p)=>s+(+p.sum||0),0);
   const avg=p=>p.count?Math.round(p.sum/p.count):0;
   st.innerHTML=`<div class="qh"><h2 class="sec" style="margin:0">لوحة المسؤول</h2><button class="btn" data-a="reload">تحديث</button></div>
-  <p class="note" style="margin:0 0 14px">تظهر لك وحدك. كل مستخدم يرى نتائجه فقط. النتائج كلها محفوظة أيضاً في جدول Google Sheets الخاص بك. <button class="lnk" data-a="alogout">خروج المسؤول</button></p>
+  <p class="note" style="margin:0 0 14px">تظهر لك وحدك. كل مستخدم يرى نتائجه فقط. النتائج كلها محفوظة أيضاً في جدول Google Sheets الخاص بك${SHEET_URL?` (<a class="lnk" href="${esc(SHEET_URL)}" target="_blank" rel="noopener">افتح الجدول</a>)`:''}. <button class="lnk" data-a="alogout">خروج المسؤول</button></p>
   <div class="kpis"><div class="kpi"><b>${P.length}</b><span>مستخدم مسجّل</span></div><div class="kpi"><b>${att}</b><span>تجربة</span></div><div class="kpi"><b>${att?Math.round(sum/att):0}%</b><span>متوسط الكل</span></div><div class="kpi"><b>${P.filter(p=>p.last&&Date.now()-p.last<864e5).length}</b><span>نشط اليوم</span></div></div>
   ${P.length?`<table class="stack"><thead><tr><th>الاسم</th><th>التجارب</th><th>المتوسط</th><th>الأفضل</th><th>آخر نشاط</th></tr></thead><tbody>
   ${P.map(p=>`<tr><td><button class="lnk" data-u="${esc(p.id)}" aria-expanded="${AD.open==p.id}">${esc(p.name||'بدون اسم')}</button></td><td>${+p.count||0}</td><td><span class="sm-stars">${'★'.repeat(stars(avg(p)))}</span> ${avg(p)}%</td><td>${+p.best||0}%</td><td>${p.last?fmtD(p.last):'—'}</td></tr>
