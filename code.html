@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>كود Apps Script</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7f6;color:#123}.top{position:sticky;top:0;background:#127C82;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+button{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:14px;padding:12px 20px;background:#F2B05E;color:#222}pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font-size:12px;background:#fff;margin:12px;padding:12px;border-radius:12px}p{margin:12px 16px;line-height:1.7}</style></head><body>
+<div class="top"><b>كود Apps Script (157 سطر)</b><button id="c">📋 نسخ الكود</button></div>
+<p>1) اضغط «نسخ الكود». 2) في Apps Script اضغط داخل الكود، ثم حدّد الكل واحذفه، والصق. 3) تأكد أن آخر سطر هو <code>}</code> بعد <code>function out_</code>. 4) غيّر كلمة المرور في السطر الأول ثم احفظ وانشر New version.</p>
+<pre id="k">const ADMIN_KEY = &#x27;CHANGE-ME-123&#x27;;
+
+function setup() {
+  Logger.log(&#x27;جدول النتائج: &#x27; + book_().getUrl());
+}
+
+function doPost(e) {
+  const d0 = JSON.parse(e.postData.contents || &#x27;{}&#x27;);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const d = d0;
+    const t = String(d.type || &#x27;&#x27;);
+    if (t === &#x27;sync&#x27;) {
+      const sh = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]);
+      const uid = c_(d.uid), data = String(d.data || &#x27;&#x27;).slice(0, 49000);
+      const ids = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues().map(r =&gt; String(r[0]));
+      const i = ids.indexOf(uid);
+      const row = [uid, c_(d.name), data, new Date()];
+      if (i &gt; 0) sh.getRange(i + 1, 1, 1, 4).setValues([row]); else sh.appendRow(row);
+      return out_({ ok: true });
+    }
+    if (t === &#x27;config&#x27;) {
+      if (String(d.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
+      PropertiesService.getScriptProperties().setProperty(&#x27;CFG&#x27;, JSON.stringify(d.cfg || {}).slice(0, 8500));
+      return out_({ ok: true });
+    }
+    if (t === &#x27;deluser&#x27;) {
+      if (String(d.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
+      const id = String(d.uid || &#x27;&#x27;);
+      if (!id) return out_({ ok: false });
+      const sh = results_(), v = sh.getDataRange().getValues();
+      for (let r = v.length - 1; r &gt;= 1; r--) {
+        if (String(v[r][2]) === id &amp;&amp; (d.mode === &#x27;delete&#x27; || v[r][1] === &#x27;attempt&#x27;)) sh.deleteRow(r + 1);
+      }
+      if (d.mode === &#x27;delete&#x27;) {
+        const ps = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]), pv = ps.getDataRange().getValues();
+        for (let r = pv.length - 1; r &gt;= 1; r--) if (String(pv[r][0]) === id) ps.deleteRow(r + 1);
+      }
+      return out_({ ok: true });
+    }
+    if (t === &#x27;msg&#x27; || t === &#x27;unmsg&#x27;) {
+      if (String(d.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
+      const sh = tab_(&#x27;الرسائل&#x27;, [&#x27;المعرّف&#x27;, &#x27;الرسالة&#x27;, &#x27;التاريخ&#x27;, &#x27;ts&#x27;]), v = sh.getDataRange().getValues();
+      for (let r = v.length - 1; r &gt;= 1; r--) if (String(v[r][0]) === String(d.uid)) sh.deleteRow(r + 1);
+      if (t === &#x27;msg&#x27;) sh.appendRow([c_(d.uid), c_(String(d.text || &#x27;&#x27;).slice(0, 300)), new Date(), Number(d.at) || Date.now()]);
+      return out_({ ok: true });
+    }
+    if (t === &#x27;assign&#x27; || t === &#x27;unassign&#x27;) {
+      if (String(d.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
+      const sh = tab_(&#x27;الواجبات&#x27;, [&#x27;المعرّف&#x27;, &#x27;العنوان&#x27;, &#x27;المحتوى&#x27;, &#x27;العدد&#x27;, &#x27;الصعوبة&#x27;, &#x27;آخر موعد&#x27;, &#x27;نشط&#x27;, &#x27;أُنشئ&#x27;]);
+      if (t === &#x27;assign&#x27;) {
+        sh.appendRow([c_(d.id), c_(d.title), c_(d.src), Number(d.n) || 10, c_(d.lv), c_(d.due), true, new Date()]);
+      } else {
+        const v = sh.getDataRange().getValues();
+        for (let r = 1; r &lt; v.length; r++) if (String(v[r][0]) === String(d.id)) sh.getRange(r + 1, 7).setValue(false);
+      }
+      return out_({ ok: true });
+    }
+    results_().appendRow([
+      new Date(), c_(t), c_(d.uid), c_(String(d.name || &#x27;&#x27;).slice(0, 60)),
+      d.pct != null ? Number(d.pct) : &#x27;&#x27;, d.correct != null ? Number(d.correct) : &#x27;&#x27;, d.total != null ? Number(d.total) : &#x27;&#x27;,
+      c_(Array.isArray(d.modes) ? d.modes.join(&#x27;,&#x27;) : (d.mode || &#x27;&#x27;)), c_(d.level), c_(d.group),
+      d.secs != null ? Number(d.secs) : &#x27;&#x27;, c_(Array.isArray(d.wrong) ? d.wrong.join(&#x27; | &#x27;) : &#x27;&#x27;), Number(d.at) || Date.now(),
+      d.topics ? c_(JSON.stringify(d.topics)) : &#x27;&#x27;, c_(d.assign), d.pub ? 1 : &#x27;&#x27;
+    ]);
+    return out_({ ok: true });
+  } finally { lock.releaseLock(); }
+}
+
+function doGet(e) {
+  const p = e.parameter || {};
+  const a = p.action || &#x27;list&#x27;;
+  if (a === &#x27;config&#x27;) {
+    let cfg = {};
+    try { cfg = JSON.parse(PropertiesService.getScriptProperties().getProperty(&#x27;CFG&#x27;) || &#x27;{}&#x27;); } catch (err) {}
+    return out_({ ok: true, cfg: cfg });
+  }
+  if (a === &#x27;msg&#x27;) {
+    const m = msgs_()[String(p.uid || &#x27;&#x27;)];
+    return out_({ ok: true, msg: m || null });
+  }
+  if (a === &#x27;board&#x27;) return out_(board_(String(p.uid || &#x27;&#x27;)));
+  if (a === &#x27;assign&#x27;) return out_({ ok: true, items: assigns_().filter(x =&gt; x.active) });
+  if (a === &#x27;restore&#x27;) {
+    const sh = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]);
+    const v = sh.getDataRange().getValues();
+    for (let r = 1; r &lt; v.length; r++) if (String(v[r][0]) === String(p.uid || &#x27;&#x27;) &amp;&amp; p.uid) return out_({ ok: true, name: v[r][1], data: v[r][2] });
+    return out_({ ok: false });
+  }
+  if ((p.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
+  return out_({ ok: true, rows: rows_(), assigns: assigns_(), msgs: msgs_(), url: book_().getUrl() });
+}
+
+function rows_() {
+  const v = results_().getDataRange().getValues(); v.shift();
+  return v.map(r =&gt; {
+    let topics = null; try { topics = r[13] ? JSON.parse(String(r[13]).replace(/^&#x27;/, &#x27;&#x27;)) : null; } catch (err) {}
+    return {
+      type: r[1], uid: r[2], name: r[3], pct: r[4], correct: r[5], total: r[6],
+      modes: String(r[7]).split(&#x27;,&#x27;).filter(String), level: r[8], group: r[9], secs: r[10],
+      wrong: String(r[11]).split(&#x27; | &#x27;).filter(String), at: Number(r[12]) || new Date(r[0]).getTime(),
+      topics: topics, assign: r[14] || &#x27;&#x27;, pub: r[15] ? 1 : 0
+    };
+  });
+}
+
+function msgs_() {
+  const v = tab_(&#x27;الرسائل&#x27;, [&#x27;المعرّف&#x27;, &#x27;الرسالة&#x27;, &#x27;التاريخ&#x27;, &#x27;ts&#x27;]).getDataRange().getValues(), o = {};
+  for (let r = 1; r &lt; v.length; r++) o[String(v[r][0])] = { text: String(v[r][1]).replace(/^&#x27;/, &#x27;&#x27;), at: Number(v[r][3]) || 0 };
+  return o;
+}
+
+function assigns_() {
+  const sh = tab_(&#x27;الواجبات&#x27;, [&#x27;المعرّف&#x27;, &#x27;العنوان&#x27;, &#x27;المحتوى&#x27;, &#x27;العدد&#x27;, &#x27;الصعوبة&#x27;, &#x27;آخر موعد&#x27;, &#x27;نشط&#x27;, &#x27;أُنشئ&#x27;]);
+  const v = sh.getDataRange().getValues(); v.shift();
+  return v.map(r =&gt; ({ id: String(r[0]), title: r[1], src: r[2], n: r[3], lv: r[4], due: r[5] instanceof Date ? Utilities.formatDate(r[5], Session.getScriptTimeZone(), &#x27;yyyy-MM-dd&#x27;) : String(r[5] || &#x27;&#x27;), active: r[6] === true || r[6] === &#x27;TRUE&#x27; }))
+    .filter(x =&gt; x.id).reverse();
+}
+
+function board_(uid) {
+  const since = Date.now() - 7 * 864e5, pts = {}, names = {}, pub = {};
+  rows_().forEach(r =&gt; {
+    if (r.type === &#x27;attempt&#x27; &amp;&amp; r.at &gt;= since) { pts[r.uid] = (pts[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; if (r.pub) pub[r.uid] = 1; }
+    if (r.type === &#x27;pub&#x27;) pub[r.uid] = r.pub ? 1 : 0;
+  });
+  const all = Object.keys(pts).sort((a, b) =&gt; pts[b] - pts[a]);
+  const top = all.filter(u =&gt; pub[u]).slice(0, 20).map(u =&gt; ({ name: names[u], pts: pts[u], me: u === uid }));
+  const rank = all.indexOf(uid);
+  return { ok: true, top: top, me: rank &gt;= 0 ? { rank: rank + 1, pts: pts[uid] } : null };
+}
+
+function c_(v) { v = String(v == null ? &#x27;&#x27; : v).slice(0, 2000); return /^[=+\-@]/.test(v) ? &quot;&#x27;&quot; + v : v; }
+
+function book_() {
+  const p = PropertiesService.getScriptProperties();
+  const id = p.getProperty(&#x27;SID&#x27;);
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (err) {} }
+  const ss = SpreadsheetApp.create(&#x27;نتائج تعلّم الإنجليزية&#x27;);
+  p.setProperty(&#x27;SID&#x27;, ss.getId());
+  return ss;
+}
+
+function tab_(name, head) {
+  const ss = book_();
+  let sh = ss.getSheetByName(name);
+  if (!sh) { sh = ss.insertSheet(name); sh.appendRow(head); sh.setFrozenRows(1); }
+  return sh;
+}
+
+function results_() {
+  return tab_(&#x27;النتائج&#x27;, [&#x27;الوقت&#x27;, &#x27;النوع&#x27;, &#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;النسبة %&#x27;, &#x27;الصحيح&#x27;, &#x27;عدد الكلمات&#x27;, &#x27;أنواع الاختبار&#x27;, &#x27;المستوى&#x27;, &#x27;الكلمات&#x27;, &#x27;الثواني&#x27;, &#x27;الأخطاء&#x27;, &#x27;ts&#x27;, &#x27;تفاصيل&#x27;, &#x27;الواجب&#x27;, &#x27;يظهر في المتصدرين&#x27;]);
+}
+
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+</pre>
+<script>const t=document.getElementById('k').textContent;document.getElementById('c').onclick=async e=>{try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}e.target.textContent='✓ تم النسخ ('+t.split('\n').length+' سطر)'}</script></body></html>
