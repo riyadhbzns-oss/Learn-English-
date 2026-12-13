@@ -3012,10 +3012,19 @@ async function board(){stopTimers();
   <div id="bl" class="empty">جارٍ التحميل…</div>`;
   $('#pub').addEventListener('change',e=>{S.pub=e.target.checked?1:0;save();post({type:'pub',uid,name:S.name,pub:S.pub,at:Date.now()});board()});
   if(!ENDPOINT){$('#bl').textContent='لوحة المتصدرين غير متاحة.';return}
-  try{const r=await timeout(fetch(ENDPOINT+'?action=board&uid='+encodeURIComponent(uid)),15000),j=await r.json();
-    if(!j||!j.ok)throw 0;const top=Array.isArray(j.top)?j.top:[];
-    $('#bl').outerHTML=top.length?`<ol class="board">${top.map((p,i)=>`<li class="${p.me?'me':''}"><span class="rk">${['🥇','🥈','🥉'][i]||i+1}</span><b>${esc(p.name)}</b><span class="pt">${+p.pts} نقطة</span></li>`).join('')}</ol>${j.me&&!top.some(p=>p.me)?`<p class="note">ترتيبك: ${+j.me.rank} · ${+j.me.pts} نقطة</p>`:''}`:`<div class="empty" id="bl">لا يوجد متصدرون بعد هذا الأسبوع.${S.pub?'':' فعّل إظهار اسمك لتظهر هنا.'}</div>`;
-  }catch(e){const b=$('#bl');if(b)b.textContent='لوحة المتصدرين تحتاج تحديث كود الجدول من صاحب التطبيق.'}}
+  const draw=j=>{const top=Array.isArray(j.top)?j.top:[],b=$('#bl');if(!b)return;
+    b.outerHTML=top.length?`<ol class="board" id="bl">${top.map((p,i)=>`<li class="${p.me?'me':''}"><span class="rk">${['🥇','🥈','🥉'][i]||i+1}</span><b>${esc(p.name)}</b><span class="pt">${+p.pts} نقطة</span></li>`).join('')}</ol>${j.me&&!top.some(p=>p.me)?`<p class="note">ترتيبك: ${+j.me.rank} · ${+j.me.pts} نقطة</p>`:''}`:`<div class="empty" id="bl">لا يوجد متصدرون بعد هذا الأسبوع.${S.pub?'':' فعّل إظهار اسمك لتظهر هنا.'}</div>`};
+  let cached=null;try{cached=JSON.parse(localStorage.getItem('v320b')||'null')}catch(e){}
+  if(cached&&cached.j)draw(cached.j);
+  let j=null,err='net';
+  for(let t=0;t<2&&!j;t++){try{const r=await timeout(fetch(ENDPOINT+'?action=board&uid='+encodeURIComponent(uid)+'&_='+Date.now()),t?25000:15000),x=await r.json();
+    if(x&&x.ok)j=x;else{err=x&&x.error=='key'?'old':'bad';break}}catch(e){err='net'}}
+  if(S.view!='board')return;
+  if(j){try{localStorage.setItem('v320b',JSON.stringify({j,at:Date.now()}))}catch(e){}return draw(j)}
+  if(cached&&cached.j)return toast('تعذّر تحديث اللوحة، تُعرض آخر نسخة محفوظة');
+  const b=$('#bl');if(b)b.innerHTML=err=='old'
+    ?(OWNER?'لوحة المتصدرين تحتاج نشر آخر نسخة من كود Apps Script (Deploy ← Manage deployments ← Edit ← New version).':'لوحة المتصدرين غير متاحة حالياً.')
+    :`تعذّر تحميل لوحة المتصدرين الآن. تأكد من الاتصال بالإنترنت.<br><button class="btn" data-a="bretry" style="margin-top:10px">إعادة المحاولة</button>`}
 
 /* ---- assignments (user side) ---- */
 async function loadAssigns(){if(!ENDPOINT)return [];try{const r=await timeout(fetch(ENDPOINT+'?action=assign'),12000),j=await r.json();ASSIGNS=j&&j.ok&&Array.isArray(j.items)?j.items:[]}catch(e){ASSIGNS=[]}return ASSIGNS}
@@ -3587,7 +3596,8 @@ st.addEventListener('click',e=>{
   }
   const a=e.target.closest('[data-a]');
   if(a){const v=a.dataset.a,lc=S.lc;
-    if(v=='share'){shareApp()}
+    if(v=='bretry'){board()}
+    else if(v=='share'){shareApp()}
     else if(v=='shareres'){shareApp(a.dataset.msg||'')}
     else if(v=='obgo'){obGo()}
     else if(v=='obhide'){S.ob.hide=1;save();home()}
