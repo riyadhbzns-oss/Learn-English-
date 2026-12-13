@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Prompt التطبيق</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7f6;color:#123}.top{position:sticky;top:0;background:#127C82;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+button{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:14px;padding:12px 20px;background:#F2B05E;color:#222}pre{white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.7;background:#fff;margin:12px;padding:14px;border-radius:12px;font-family:inherit}</style></head><body>
+<div class="top"><b>Prompt تطوير التطبيق</b><button id="c">📋 نسخ</button></div>
+<pre id="k">أنت مطوّر تطبيقي «تعلّم الإنجليزية». هذا تطبيق ويب عربي (RTL) لتعلّم الإنجليزية، وأريد منك تطويره وإصلاحه.
+
+## أماكن التطبيق
+- رابط التطبيق: https://riyadhbzns-oss.github.io/Learn-English-/
+- المستودع على GitHub: riyadhbzns-oss/Learn-English- (فرع main)، ويُنشر على GitHub Pages.
+- الملف الرئيسي index.html يحتوي كل شيء: HTML وCSS وJS والبيانات.
+- ملفات PWA في المستودع: manifest.webmanifest وsw.js والأيقونات.
+- كود الخادم Code.gs (Google Apps Script) موجود في المستودع، وفي صفحة نسخ: https://riyadhbzns-oss.github.io/Learn-English-/code.html
+- رابط Web App الحالي (ENDPOINT داخل index.html):
+https://script.google.com/macros/s/AKfycbzzlj4assOre64QsolgPb9hILA5YWvAcxXRobDXFu1jGEwD21t7sSAD5FxYaap6qWY39A/exec
+
+## قواعد العمل الدائمة
+1. احفظ أي تعديل مباشرة في المستودع (commit + push على main)، ثم اعرض لي رابط التطبيق في الرد.
+2. ارفع رقم الكاش في sw.js مع كل تحديث (CACHE=&#x27;learn-english-vNN&#x27;) حتى يصل التحديث للمستخدمين.
+3. لا تحذف بيانات المستخدمين أبداً، وحافظ على التوافق مع البيانات المحفوظة:
+   - مفتاح localStorage هو &#x27;v320&#x27;، والمستخدمون الإضافيون &#x27;v320_p…&#x27;.
+   - ترتيب الكلمات يبقى كما هو، وأي كلمة جديدة تُضاف في آخر القائمة.
+4. جرّب كل تعديل قبل الرفع (Playwright إن أمكن)، وتأكد أنه لا توجد أخطاء JavaScript.
+5. ردودك بالعربية، مختصرة ومناسبة للجوال.
+6. لا تطلب مني كلمة مرور المسؤول ولا أي مفتاح سري.
+7. إذا احتاج التعديل تغيير Code.gs:
+   - حدّث Code.gs وcode.html في المستودع، وقل لي ذلك صراحة.
+   - ذكّرني بالخطوات: انسخ من code.html ← الصق في Apps Script ← ضع كلمة المرور في السطر الأول ← احفظ ← Deploy ← Manage deployments ← ✏️ ← New version. (ليس New deployment، لأنه يغيّر الرابط.)
+   - إذا لم يحتج التعديل تغيير Code.gs، قل: «لا تحتاج تعديل كود Google Sheet».
+
+## محتوى التطبيق الحالي
+- **الكلمات:** 1100 كلمة بصور emoji، مقسّمة إلى 22 فئة، منها «كلمات ممتعة» (الكلمات 1001–1100).
+- **الحفظ:** تكرار، جمل، تهجئة ×5، ونطق بالميكروفون. يمكن اختيار عدة فئات وعدة طرق.
+- **الاختبارات:**
+  - 8 أنواع يمكن اختيار أكثر من نوع منها، وعدد الأسئلة من 1 إلى 100.
+  - 3 مستويات: مبتدئ ومتوسط ومهاري.
+  - انتقال تلقائي بين الأسئلة، وبدون تكرار.
+  - التوصيل فيه خياران خاطئان للتمويه.
+- **المؤقّت:** المسؤول يحدده لكل مستوى، و0 يعني بدون مؤقّت. المستخدم يقدر يعدّله بين 15 و30 ثانية إذا سمح المسؤول.
+- **المحتوى التعليمي:**
+  - القواعد: 35 درساً، في كل درس 30 تمريناً.
+  - الأفعال الشاذة: 104 أفعال.
+  - العبارات: 16 موقفاً، في كل موقف 20 عبارة.
+  - القصص: 20 قصة.
+- **أدوات التعلّم:**
+  - مراجعة ذكية (SRS)، وهدف يومي مع سلسلة أيام.
+  - اختبار تحديد مستوى.
+  - شهادات، ولوحة متصدرين (يظهر فيها من يختار ذلك).
+  - واجبات وتحليل نقاط الضعف.
+- **الشخصية والتشجيع:**
+  - شخصية كرتونية ولد أو بنت (SVG أصلي)، يختارها المستخدم عند التسجيل.
+  - رسائل تشجيع تتغير حسب الجنس، مع أصوات WebAudio وقصاصات ملونة وسلسلة إجابات صحيحة.
+- **«رحلتك الأولى»** للمستخدمين الجدد فقط، 3 خطوات:
+  1. 5 كلمات: تكرار مرتين، ثم الجملة مرتين، ثم تهجئة فيها حروف زائدة، ثم ترتيب الجملة، مع نقاط.
+  2. تحدّي صور متنوع بمؤقّت.
+  3. قصة الباندا.
+- **المستخدمون:** عدة مستخدمين على نفس الجهاز (إضافة وتنقّل وحذف)، وزر مشاركة رابط التطبيق.
+- **حفظ التقدّم:**
+  - مزامنة التقدّم مع الشيت.
+  - رمز استعادة، واسترجاع تلقائي عبر cookie.
+  - استرجاع بالاسم عند التسجيل.
+- **لوحة المسؤول (Developer Access):**
+  - النصوص والإعلان، وإظهار الأقسام وإخفاؤها.
+  - إعدادات الاختبار الافتراضية والثابتة، وفتح التسجيل وإغلاقه.
+  - حظر المستخدمين أو تصفيرهم أو حذفهم.
+  - وضع الصيانة، وقفل المستويات، والهدف اليومي الثابت.
+  - تصدير CSV، ورسائل لمستخدم معيّن.
+- **الأصوات:** 6 أصوات للنطق: Fred وKathy وTessa وSamantha وDaniel وKaren.
+- **الشكل:** أعلى اليسار «Created by Riyadh»، وأعلى اليمين زر «Developer Access».
+
+## الخادم (Code.gs)
+- **تبويبات الشيت:** النتائج، التقدم، الواجبات، الرسائل.
+- **الإعدادات:** تُحفظ في Script Properties باسم &#x27;CFG&#x27;.
+- **المتغيرات في أول الملف:** ADMIN_KEY في السطر 1، وSHEET_ID لربط الجدول القديم.
+- **طلبات GET:** list (للمسؤول)، config، msg، board، assign، restore، find، ver.
+- **طلبات POST:** attempt، join، sync، config، deluser، msg، unmsg، assign، unassign، pub.
+
+## طلبي الآن:
+[اكتب طلبك هنا]
+</pre>
+<script>const t=document.getElementById('k').textContent;document.getElementById('c').onclick=async e=>{try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}e.target.textContent='✓ تم النسخ'}</script></body></html>
