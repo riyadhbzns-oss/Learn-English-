@@ -66,7 +66,6 @@ nav button[hidden]{display:none}
       <button role="tab" data-v="grammar">القواعد</button>
       <button role="tab" data-v="phrases">العبارات</button>
       <button role="tab" data-v="stories">القصص</button>
-      <button role="tab" data-v="tutor">المعلم الذكي</button>
       <button role="tab" data-v="mine">نتائجي</button>
       <button role="tab" data-v="admin" hidden>لوحة المسؤول</button>
     </nav>
@@ -1996,7 +1995,7 @@ function header(){
   prog();
 }
 function go(v){stopTimers();LS=null;if(typeof TUT!=='undefined')TUT=null;if(typeof XR!=='undefined')XR=null;if(typeof GR!=='undefined')GR=null;if(!S.name)return regView();if(v=='admin'&&!OWNER){S.view='admin';header();return adminLogin()}S.view=v;save();header();
-  (({home,test:panel,learn,grammar,phrases,stories,tutor,board,mine,admin})[v]||home)();window.scrollTo({top:0})}
+  (({home,test:panel,learn,grammar,phrases,stories,board,mine,admin})[v]||home)();window.scrollTo({top:0})}
 
 /* register */
 function regView(){
@@ -2022,7 +2021,6 @@ function home(){
    <button class="act main" data-a="panel"><b>ابدأ اختباراً</b><span>اختر الأنواع وعدد الكلمات</span></button>
    <button class="act" data-a="learn"><b>الحفظ</b><span>تكرار وجمل وتهجئة حسب اختيارك</span></button>
    <button class="act" data-a="grammar"><b>القواعد</b><span>${GT.length} درساً مع تمارين واختبارات</span></button>
-   <button class="act" data-a="tutor"><b>المعلم الذكي 🤖</b><span>محادثة بالإنجليزية مع تصحيح فوري</span></button>
    <button class="act" data-a="phrases"><b>العبارات</b><span>${PH.length} مواقف يومية مع النطق</span></button>
    <button class="act" data-a="stories"><b>القصص</b><span>${STO.length} قصص مع أسئلة الفهم</span></button>
    <button class="act" data-a="board"><b>المتصدرون</b><span>ترتيب الأسبوع</span></button>
@@ -2817,7 +2815,7 @@ function tClick(e){
   if(b=e.target.closest('[data-tsc]')){tutorStart(b.dataset.tsc);return true}
   if(b=e.target.closest('[data-ivq]')){ivQuiz(+b.dataset.ivq);return true}
   const a=e.target.closest('[data-a]');if(!a)return false;const v=a.dataset.a;
-  if(v=='tutor'){go('tutor');return true}
+  
   if(v=='tnew'){if(TUT)tutorStart(TUT.sc[0]);return true}
   if(v=='tmic'){tutorMic(a);return true}
   if(v=='ttr'){a.closest('.msg').classList.toggle('showtr');return true}
