@@ -2202,7 +2202,7 @@ function distract(x,k){return shuf(W.filter(y=>y.n!==x.n&&!y.t.some(t=>x.t.inclu
 function prog(){const k=Object.keys(S.k).length;$('#pt').textContent=`حفظت ${k} من ${TOTAL}`;$('#pb').style.width=(k/TOTAL*100)+'%'}
 
 /* ---------- shared data (standalone: Google Sheets) ---------- */
-const ENDPOINT='https://script.google.com/macros/s/AKfycbzLlOcnH7FMcagVxHJVGlKiclUpwSRDxL7_fIG_b_jRAGENyt6DVB4QGbL7WAVPoDLx/exec'.startsWith('https://')?'https://script.google.com/macros/s/AKfycbzLlOcnH7FMcagVxHJVGlKiclUpwSRDxL7_fIG_b_jRAGENyt6DVB4QGbL7WAVPoDLx/exec':'';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzzlj4assOre64QsolgPb9hILA5YWvAcxXRobDXFu1jGEwD21t7sSAD5FxYaap6qWY39A/exec'.startsWith('https://')?'https://script.google.com/macros/s/AKfycbzzlj4assOre64QsolgPb9hILA5YWvAcxXRobDXFu1jGEwD21t7sSAD5FxYaap6qWY39A/exec':'';
 let LASTMSGS={},LASTASSIGNS=[],SHEET_URL='',uid=null,OWNER=false,ONLINE=!!ENDPOINT,ME=null,AKEY='';
 if(!S.uid){S.uid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);save()}
 uid=S.uid;
