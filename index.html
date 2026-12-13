@@ -66,6 +66,7 @@ nav button[hidden]{display:none}
       <button role="tab" data-v="grammar">القواعد</button>
       <button role="tab" data-v="phrases">العبارات</button>
       <button role="tab" data-v="stories">القصص</button>
+      <button role="tab" data-v="tutor">المعلم الذكي</button>
       <button role="tab" data-v="mine">نتائجي</button>
       <button role="tab" data-v="admin" hidden>لوحة المسؤول</button>
     </nav>
@@ -304,6 +305,25 @@ select,input[type=text]{width:100%;min-height:48px;border-radius:12px;border:2px
 .mex .mn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue2);color:var(--blue);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .mex .mt{flex:1;text-align:left;font-size:16px}.mex li .say{width:36px;height:36px}.mex li .say svg{width:18px;height:18px}
 .mex b{color:var(--blue);background:light-dark(#fff4dc,#3a3218);padding:0 4px;border-radius:4px}
+.chat{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.chead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--blue2)}
+.chead .ti{font-size:24px}.chead b{flex:1;font-size:17px}.tog.sm{min-height:32px;font-size:13px;gap:6px}.tog.sm input{width:18px;height:18px}
+.msgs{display:flex;flex-direction:column;gap:10px;padding:14px;min-height:340px;max-height:62vh;overflow-y:auto}
+.msg{max-width:85%;padding:10px 14px;border-radius:18px;line-height:1.5}
+.msg p{margin:0;font-size:17px}
+.msg.bot{align-self:flex-end;background:var(--blue2);border-end-end-radius:6px}
+.msg.me{align-self:flex-start;background:var(--blue);color:#fff;border-end-start-radius:6px}
+.msg .tr2{display:none;color:var(--mut);margin-top:4px;font-size:14px}.msg.showtr .tr2{display:block}
+.mact{display:flex;align-items:center;gap:8px;margin-top:6px}.mact .say{width:34px;height:34px}.mact .say svg{width:16px;height:16px}.mact .lnk{min-height:30px;font-size:13px}
+.cor{align-self:flex-start;max-width:85%;background:var(--okb);border:1px solid var(--ok);border-radius:14px;padding:8px 12px;font-size:14px;margin-top:-4px}
+.cor b{color:var(--ok)}.cor small{display:block;color:var(--mut);margin-top:2px}
+.typing{display:flex;gap:4px;padding:14px}.typing i{width:8px;height:8px;border-radius:50%;background:var(--mut);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+.cinput{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.cinput input{flex:1;min-height:48px;border-radius:99px;border:2px solid var(--line);background:var(--bg);padding:0 16px;font-size:16px}
+.cbtn{flex:none;width:48px;height:48px;border-radius:50%;background:var(--blue2);color:var(--blue);display:flex;align-items:center;justify-content:center}
+.cbtn.p{background:var(--blue);color:#fff}.cbtn svg{width:22px;height:22px}.cbtn.rec{background:var(--bad);color:#fff;animation:pulse 1s infinite}.cbtn:disabled{opacity:.5}
+.ivt{width:100%}.ivt td,.ivt th{white-space:nowrap}.ivt td .say{width:34px;height:34px}.ivt td .say svg{width:16px;height:16px}
 .tog{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 .tog input{width:22px;height:22px;accent-color:var(--blue)}
 /* results */
@@ -1975,8 +1995,8 @@ function header(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==S.view));
   prog();
 }
-function go(v){stopTimers();LS=null;if(typeof XR!=='undefined')XR=null;if(typeof GR!=='undefined')GR=null;if(!S.name)return regView();if(v=='admin'&&!OWNER){S.view='admin';header();return adminLogin()}S.view=v;save();header();
-  (({home,test:panel,learn,grammar,phrases,stories,board,mine,admin})[v]||home)();window.scrollTo({top:0})}
+function go(v){stopTimers();LS=null;if(typeof TUT!=='undefined')TUT=null;if(typeof XR!=='undefined')XR=null;if(typeof GR!=='undefined')GR=null;if(!S.name)return regView();if(v=='admin'&&!OWNER){S.view='admin';header();return adminLogin()}S.view=v;save();header();
+  (({home,test:panel,learn,grammar,phrases,stories,tutor,board,mine,admin})[v]||home)();window.scrollTo({top:0})}
 
 /* register */
 function regView(){
@@ -2002,6 +2022,7 @@ function home(){
    <button class="act main" data-a="panel"><b>ابدأ اختباراً</b><span>اختر الأنواع وعدد الكلمات</span></button>
    <button class="act" data-a="learn"><b>الحفظ</b><span>تكرار وجمل وتهجئة حسب اختيارك</span></button>
    <button class="act" data-a="grammar"><b>القواعد</b><span>${GT.length} درساً مع تمارين واختبارات</span></button>
+   <button class="act" data-a="tutor"><b>المعلم الذكي 🤖</b><span>محادثة بالإنجليزية مع تصحيح فوري</span></button>
    <button class="act" data-a="phrases"><b>العبارات</b><span>${PH.length} مواقف يومية مع النطق</span></button>
    <button class="act" data-a="stories"><b>القصص</b><span>${STO.length} قصص مع أسئلة الفهم</span></button>
    <button class="act" data-a="board"><b>المتصدرون</b><span>ترتيب الأسبوع</span></button>
@@ -2264,7 +2285,7 @@ function grammarHome(){
   const done=GT.filter(t=>S.gp[t.id]!=null).length;
   st.innerHTML=`<div class="ghero"><div><h2>القواعد</h2><p>${GT.length} درساً في ثلاثة مستويات، لكل درس شرح و30 مثالاً وتمريناً.</p></div>
    <div class="gring"><b>${done}</b><span>من ${GT.length}<br>درساً</span></div></div>
-   <button class="btn p wide" data-a="gpanel" style="margin-bottom:22px">اختبار القواعد</button>
+   <div class="row2" style="margin:0 0 22px"><button class="btn p" data-a="gpanel">اختبار القواعد</button><button class="btn" data-a="verbs">الأفعال الشاذة (${IV.length})</button></div>
    ${[1,2,3].map(lv=>`<section class="glevel"><h3><span>${GLV[lv][0]}</span> ${GLV[lv][1]}</h3>
     <div class="gtopics">${GT.filter(t=>t.lv==lv).map(t=>{const b=S.gp[t.id];return `<button class="gtopic" data-gt="${t.id}"><span class="gn">${gIdx(t.id)+1}</span><span class="gtx"><b>${t.ar}</b><small class="en">${t.en}</small></span>${b==null?'<span class="gb new">جديد</span>':`<span class="gb ${b>=75?'ok':b>=50?'mid':'low'}">${b}%</span>`}</button>`}).join('')}</div></section>`).join('')}`;
 }
@@ -2712,6 +2733,98 @@ function eClick(e){
   if(map[v]){map[v]();return true}
   return false;
 }
+/* ---------- irregular verbs ---------- */
+const IV=[["be", "was/were", "been", "يكون"], ["become", "became", "become", "يصبح"], ["begin", "began", "begun", "يبدأ"], ["bite", "bit", "bitten", "يعض"], ["blow", "blew", "blown", "ينفخ"], ["break", "broke", "broken", "يكسر"], ["bring", "brought", "brought", "يُحضر"], ["build", "built", "built", "يبني"], ["burn", "burnt", "burnt", "يحرق"], ["buy", "bought", "bought", "يشتري"], ["catch", "caught", "caught", "يمسك"], ["choose", "chose", "chosen", "يختار"], ["come", "came", "come", "يأتي"], ["cost", "cost", "cost", "يكلّف"], ["cut", "cut", "cut", "يقطع"], ["dig", "dug", "dug", "يحفر"], ["do", "did", "done", "يفعل"], ["draw", "drew", "drawn", "يرسم"], ["dream", "dreamt", "dreamt", "يحلم"], ["drink", "drank", "drunk", "يشرب"], ["drive", "drove", "driven", "يقود"], ["eat", "ate", "eaten", "يأكل"], ["fall", "fell", "fallen", "يسقط"], ["feed", "fed", "fed", "يُطعم"], ["feel", "felt", "felt", "يشعر"], ["fight", "fought", "fought", "يقاتل"], ["find", "found", "found", "يجد"], ["fly", "flew", "flown", "يطير"], ["forget", "forgot", "forgotten", "ينسى"], ["forgive", "forgave", "forgiven", "يسامح"], ["freeze", "froze", "frozen", "يتجمّد"], ["get", "got", "got", "يحصل على"], ["give", "gave", "given", "يعطي"], ["go", "went", "gone", "يذهب"], ["grow", "grew", "grown", "ينمو"], ["hang", "hung", "hung", "يعلّق"], ["have", "had", "had", "يملك"], ["hear", "heard", "heard", "يسمع"], ["hide", "hid", "hidden", "يختبئ"], ["hit", "hit", "hit", "يضرب"], ["hold", "held", "held", "يمسك، يحمل"], ["hurt", "hurt", "hurt", "يؤلم"], ["keep", "kept", "kept", "يحتفظ"], ["know", "knew", "known", "يعرف"], ["lay", "laid", "laid", "يضع"], ["lead", "led", "led", "يقود"], ["learn", "learnt", "learnt", "يتعلم"], ["leave", "left", "left", "يغادر"], ["lend", "lent", "lent", "يُقرض"], ["let", "let", "let", "يسمح"], ["lie", "lay", "lain", "يستلقي"], ["lose", "lost", "lost", "يخسر، يضيّع"], ["make", "made", "made", "يصنع"], ["mean", "meant", "meant", "يعني"], ["meet", "met", "met", "يقابل"], ["pay", "paid", "paid", "يدفع"], ["put", "put", "put", "يضع"], ["read", "read", "read", "يقرأ"], ["ride", "rode", "ridden", "يركب"], ["ring", "rang", "rung", "يرن"], ["rise", "rose", "risen", "يرتفع"], ["run", "ran", "run", "يركض"], ["say", "said", "said", "يقول"], ["see", "saw", "seen", "يرى"], ["sell", "sold", "sold", "يبيع"], ["send", "sent", "sent", "يرسل"], ["set", "set", "set", "يضبط، يضع"], ["shake", "shook", "shaken", "يهز"], ["shine", "shone", "shone", "يلمع"], ["shoot", "shot", "shot", "يطلق النار، يصوّر"], ["show", "showed", "shown", "يُري"], ["shut", "shut", "shut", "يغلق"], ["sing", "sang", "sung", "يغني"], ["sink", "sank", "sunk", "يغرق"], ["sit", "sat", "sat", "يجلس"], ["sleep", "slept", "slept", "ينام"], ["speak", "spoke", "spoken", "يتكلم"], ["spend", "spent", "spent", "ينفق، يقضي"], ["stand", "stood", "stood", "يقف"], ["steal", "stole", "stolen", "يسرق"], ["stick", "stuck", "stuck", "يلصق"], ["sting", "stung", "stung", "يلسع"], ["swim", "swam", "swum", "يسبح"], ["take", "took", "taken", "يأخذ"], ["teach", "taught", "taught", "يعلّم"], ["tear", "tore", "torn", "يمزّق"], ["tell", "told", "told", "يخبر"], ["think", "thought", "thought", "يفكر"], ["throw", "threw", "thrown", "يرمي"], ["understand", "understood", "understood", "يفهم"], ["wake", "woke", "woken", "يستيقظ"], ["wear", "wore", "worn", "يرتدي"], ["win", "won", "won", "يفوز"], ["write", "wrote", "written", "يكتب"], ["bend", "bent", "bent", "يثني"], ["deal", "dealt", "dealt", "يتعامل"], ["fit", "fit", "fit", "يناسب"], ["light", "lit", "lit", "يشعل"], ["quit", "quit", "quit", "يترك، يستقيل"], ["seek", "sought", "sought", "يسعى، يبحث"]];
+if(S.ivb==null)S.ivb=null;
+function verbs(){stopTimers();XR=null;
+  st.innerHTML=`<div class="gnav"><button class="lnk" data-a="glist">→ دروس القواعد</button></div>
+  <div class="ghero"><div><h2>الأفعال الشاذة</h2><p>${IV.length} فعلاً لا تتبع قاعدة ed في الماضي، مع النطق والاختبار.</p></div><div class="gring"><b>${S.ivb==null?'—':S.ivb+'%'}</b><span>أفضل<br>نتيجة</span></div></div>
+  <div class="panel" style="margin-bottom:14px"><b>اختبرني في الأفعال الشاذة</b><p class="note" style="margin:4px 0 10px">أسئلة عن الماضي والتصريف الثالث والمعنى.</p>
+   <div class="pre">${[10,20,30,50].map(n=>`<button class="btn p" data-ivq="${n}">${n} سؤالاً</button>`).join('')}</div></div>
+  <div class="fld"><input type="text" id="ivs" placeholder="ابحث عن فعل… مثلاً go أو يذهب" style="direction:rtl"></div>
+  <div class="scroll"><table class="ivt"><thead><tr><th>#</th><th>المصدر</th><th>الماضي</th><th>التصريف الثالث</th><th>المعنى</th><th></th></tr></thead><tbody id="ivb"></tbody></table></div>`;
+  const draw=q=>{q=(q||'').trim().toLowerCase();$('#ivb').innerHTML=IV.map((v,i)=>[v,i]).filter(([v])=>!q||v.some(x=>x.toLowerCase().includes(q))).map(([v,i])=>`<tr><td>${i+1}</td><td class="en"><b>${v[0]}</b></td><td class="en">${v[1]}</td><td class="en">${v[2]}</td><td>${v[3]}</td><td>${sayBtn(v[0]+', '+v[1].replace('/',', ')+', '+v[2])}</td></tr>`).join('')||'<tr><td colspan="6" class="note">لا توجد نتائج.</td></tr>'};
+  draw('');$('#ivs').addEventListener('input',e=>draw(e.target.value));
+}
+function ivQuiz(n){
+  const pick=shuf(IV).slice(0,Math.min(n,IV.length)),other=v=>shuf(IV.filter(x=>x!==v));
+  const qs=pick.map(v=>{const r=Math.random(),base=v[0],ed=base.replace(/e$/,'')+'ed';
+    const fb=`<p class="en" style="font-size:18px"><b>${v[0]}</b> → <b>${v[1]}</b> → <b>${v[2]}</b></p><p class="miss">${v[3]}</p>`,say=v[0]+', '+v[1].replace('/',', ')+', '+v[2];
+    const uniq=(c,arr)=>[...new Set(arr.filter(x=>x!==c))].slice(0,3);
+    if(r<.35){const d=uniq(v[1],[ed,v[2],base+'s',other(v)[0][1],base+'ing']);return mcQ(`<p class="qp">ما هو الماضي من الفعل؟</p><div class="qw"><span class="big en">${base}</span></div>`,v[1],d,{en:1,say,fb,label:base})}
+    if(r<.7){const d=uniq(v[2],[ed,v[1]==v[2]?base+'en':v[1],base+'ing',other(v)[0][2]]);return mcQ(`<p class="qp">ما هو التصريف الثالث (V3) من الفعل؟</p><div class="qw"><span class="big en">${base}</span></div>`,v[2],d,{en:1,say,fb,label:base})}
+    if(r<.85){const o=other(v).slice(0,3);return mcQ(`<p class="qp">أي فعل معناه «${v[3]}»؟</p>`,`${v[0]} – ${v[1]} – ${v[2]}`,o.map(x=>`${x[0]} – ${x[1]} – ${x[2]}`),{en:1,say,fb,label:base})}
+    const o=other(v).slice(0,3);return mcQ(`<p class="qp">ما مصدر هذا الفعل؟</p><div class="qw"><span class="big en">${v[1]}</span></div>`,base,o.map(x=>x[0]),{en:1,say,fb,label:v[1]})});
+  xStart({title:'الأفعال الشاذة',qs,done:()=>xFinishCommon('الأفعال الشاذة','verbs',pct=>{S.ivb=Math.max(S.ivb||0,pct)},`<button class="btn p" data-ivq="${n}">أعد الاختبار</button><button class="btn" data-a="verbs">جدول الأفعال</button><button class="btn" data-a="glist">دروس القواعد</button>`)});
+}
+MN.verbs='الأفعال الشاذة';MN.tutor='المعلم الذكي';
+
+/* ---------- AI tutor ---------- */
+const TSC=[
+ ['free','💬','محادثة حرة','Free conversation about anything the learner wants'],
+ ['intro','👋','عرّف بنفسك','Getting to know each other: name, age, family, hobbies, where you live'],
+ ['day','☀️','تحدّث عن يومك','Talking about your daily routine and what you did today'],
+ ['restaurant','🍽️','في المطعم','You are a waiter in a restaurant; the learner is a customer ordering food'],
+ ['airport','✈️','في المطار','You are an airline check-in agent; the learner is a passenger'],
+ ['shopping','🛍️','التسوّق','You are a shop assistant in a clothes shop; the learner is a customer'],
+ ['doctor','🏥','عند الطبيب','You are a friendly doctor; the learner is a patient describing symptoms'],
+ ['hotel','🏨','في الفندق','You are a hotel receptionist; the learner is a guest'],
+ ['interview','💼','مقابلة عمل','You are an interviewer for a simple job; the learner is the candidate'],
+ ['hobbies','🎨','الهوايات','Talking about hobbies, sports, movies and free time'],
+ ['travel','🧳','السفر','Talking about travel plans and favorite places'],
+ ['school','🏫','الدراسة','Talking about school, subjects, teachers and exams']];
+let TUT=null;
+function tutor(){stopTimers();TUT=null;
+  st.innerHTML=`<div class="ghero"><div><h2>المعلم الذكي</h2><p>تحدّث بالإنجليزية في مواقف حقيقية، والمعلم يرد عليك ويصحّح أخطاءك بلطف.</p></div><div class="gring"><b>🤖</b><span>محادثة</span></div></div>
+  <p class="note" style="margin:-2px 0 12px">مستوى المحادثة يتبع مستواك: ${LV[S.cfg.level]||'متوسط'} (تغيّره من لوحة الاختبار).</p>
+  <div class="tiles2">${TSC.map(([id,ic,t])=>`<button class="tile2" data-tsc="${id}"><span class="ti">${ic}</span><b>${t}</b></button>`).join('')}</div>`}
+function tutorStart(id){TUT={sc:TSC.find(x=>x[0]==id),hist:[],busy:false,auto:S.tauto!==0};S.view='tutor';header();tutorDraw();tutorSend('(start)',true);window.scrollTo({top:0})}
+function bubble(m){
+  if(m.role=='user')return `<div class="msg me"><p class="en">${esc(m.text)}</p></div>${m.cor?`<div class="cor"><b>✓ الأصح:</b> <span class="en">${esc(m.cor)}</span>${m.note?`<small>${esc(m.note)}</small>`:''}</div>`:''}`;
+  return `<div class="msg bot"><p class="en">${esc(m.text)}</p>${m.ar?`<small class="tr2">${esc(m.ar)}</small>`:''}<div class="mact">${sayBtn(m.text)}${m.ar?'<button class="lnk" data-a="ttr">الترجمة</button>':''}</div></div>`}
+function tutorDraw(){
+  const T=TUT;st.innerHTML=`<div class="gnav"><button class="lnk" data-a="tutor">→ المواقف</button><button class="lnk" data-a="tnew">محادثة جديدة</button></div>
+  <div class="chat"><div class="chead"><span class="ti">${T.sc[1]}</span><b>${T.sc[2]}</b><label class="tog sm"><input type="checkbox" id="tauto" ${T.auto?'checked':''}> قراءة الردود</label></div>
+   <div class="msgs" id="msgs">${T.hist.filter(m=>!m.hidden).map(bubble).join('')}${T.busy?'<div class="msg bot typing"><i></i><i></i><i></i></div>':''}${T.err?`<div class="warn">${T.err}</div>`:''}</div>
+   <form class="cinput" id="cf"><input type="text" id="ci" placeholder="اكتب بالإنجليزية…" autocomplete="off" style="direction:ltr" ${T.busy?'disabled':''}>
+    ${SRC?`<button type="button" class="cbtn" data-a="tmic" aria-label="تكلّم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>`:''}
+    <button class="cbtn p" type="submit" aria-label="إرسال" ${T.busy?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form></div>
+  <p class="note">المحادثة لا تُحفظ. اكتب جملاً قصيرة، والمعلم يصحّح لك أي خطأ.</p>`;
+  const box=$('#msgs');box.scrollTop=box.scrollHeight;
+  $('#tauto').addEventListener('change',e=>{T.auto=e.target.checked;S.tauto=T.auto?1:0;save()});
+  $('#cf').addEventListener('submit',e=>{e.preventDefault();const v=$('#ci').value.trim();if(v&&!T.busy)tutorSend(v)});
+  if(!T.busy){const i=$('#ci');if(i&&T.hist.length>1)i.focus({preventScroll:true})}
+}
+async function tutorSend(text,hidden){
+  const T=TUT;if(!T)return;const me={role:'user',text,hidden};T.hist.push(me);T.busy=true;T.err='';tutorDraw();
+  if(!hidden)activity(1);
+  let j=null;
+  try{if(!ENDPOINT)throw new Error('noend');
+    const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify({type:'chat',uid,name:S.name,scenario:T.sc[3],level:['beginner','intermediate','advanced'][['easy','mid','hard'].indexOf(S.cfg.level)]||'intermediate',history:T.hist.map(m=>({role:m.role,text:m.text}))})}),40000);
+    j=await r.json()}catch(e){j=null}
+  if(TUT!==T)return;T.busy=false;
+  if(!j||!j.ok){T.hist.pop();T.err=!j?'تعذّر الاتصال بالمعلم. تأكد من الإنترنت وحاول مرة أخرى.':j.error=='nokey'?'المعلم الذكي غير مفعّل بعد. يحتاج صاحب التطبيق إضافة مفتاح الذكاء الاصطناعي.':j.error=='limit'?'وصلت للحد اليومي من الرسائل. عُد غداً!':'تعذّر الحصول على رد الآن. حاول بعد قليل.';
+    tutorDraw();if(!hidden){const i=$('#ci');if(i)i.value=text}return}
+  const str=v=>typeof v=='string'?v.slice(0,1200):'';
+  me.cor=str(j.correction);me.note=str(j.note_ar);
+  if(me.cor&&norm(me.cor).join(' ')==norm(text).join(' '))me.cor='';
+  const bot={role:'model',text:str(j.reply)||'…',ar:str(j.reply_ar)};T.hist.push(bot);tutorDraw();
+  if(T.auto)say(bot.text);
+}
+async function tutorMic(b){b.classList.add('rec');try{const alts=await hear();const i=$('#ci');if(i){i.value=alts[0]||'';i.focus()}}catch(e){toast(e=='not-allowed'?'اسمح باستخدام المايكروفون':'لم أسمع شيئاً، حاول مرة أخرى')}b.classList.remove('rec')}
+function tClick(e){
+  let b;
+  if(b=e.target.closest('[data-tsc]')){tutorStart(b.dataset.tsc);return true}
+  if(b=e.target.closest('[data-ivq]')){ivQuiz(+b.dataset.ivq);return true}
+  const a=e.target.closest('[data-a]');if(!a)return false;const v=a.dataset.a;
+  if(v=='tutor'){go('tutor');return true}
+  if(v=='tnew'){if(TUT)tutorStart(TUT.sc[0]);return true}
+  if(v=='tmic'){tutorMic(a);return true}
+  if(v=='ttr'){a.closest('.msg').classList.toggle('showtr');return true}
+  if(v=='verbs'){S.view='grammar';header();verbs();window.scrollTo({top:0});return true}
+  return false;
+}
+
 
 /* ---------- test runner ---------- */
 let R=null,LASTRES='';
@@ -2933,6 +3046,7 @@ $('#who').addEventListener('click',e=>{if(e.target.closest('[data-a=rename]')){R
 st.addEventListener('click',e=>{
   const sb=e.target.closest('[data-say]');if(sb){e.stopPropagation();sb.classList.remove('on');void sb.offsetWidth;sb.classList.add('on');say(sb.dataset.say);return}
   if(gClick(e))return;
+  if(tClick(e))return;
   if(eClick(e))return;
   let b;
   if(b=e.target.closest('[data-cat]')){const id=b.dataset.cat,L2=S.lc.cats,i=L2.indexOf(id);if(i>=0){if(L2.length>1)L2.splice(i,1)}else L2.push(id);save();return learnPanel()}
