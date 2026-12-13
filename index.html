@@ -390,6 +390,11 @@ td .lnk{min-height:32px;padding:0;font-weight:700;text-align:start}
 .ulist{display:grid;gap:8px;margin-top:10px}.urow{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line,#dde5e4);border-radius:16px;padding:4px 6px}.urow.cur{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,#fff)}
 .upick{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;font:inherit;text-align:right;cursor:pointer;padding:4px;color:inherit}.upick:disabled{cursor:default;opacity:1}.upick span{display:flex;flex-direction:column}.upick small{color:var(--mut)}.ucur{color:var(--blue)}
 .udel{border:0;background:#f6eded;color:#b23a34;width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
+.shs{position:fixed;inset:0;background:rgba(10,30,30,.45);z-index:1000;display:flex;align-items:flex-end;justify-content:center}
+.shc{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:18px 16px 22px;display:flex;flex-direction:column;align-items:center;gap:10px;animation:shu .25s ease-out}
+@keyframes shu{from{transform:translateY(40px);opacity:0}}.shc h3{margin:0}
+.shl{display:flex;gap:8px;width:100%}.shl input{flex:1;direction:ltr;min-width:0;font-size:14px;border:1px solid var(--line,#dde5e4);border-radius:12px;padding:0 10px}
+.shg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.shg a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;text-decoration:none;font-weight:700;color:#fff;font-size:15px}.shg a.wa{background:#25D366}.shg a.tg{background:#2AABEE}.shg a.xx{background:#111}.shg a.em{background:#6b7c86}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <main class="wrap">
@@ -2221,10 +2226,10 @@ async function loadAttempts(id){return (AD.rows||[]).filter(r=>r.uid==id&&r.type
 
 /* ---------- global settings (admin) ---------- */
 const CFG0={title:'تعلّم الإنجليزية',credit:'Created by Riyadh',welcome:'ماذا تريد أن تفعل اليوم؟',announce:'',
-  sec:{test:1,learn:1,grammar:1,verbs:1,phrases:1,stories:1,board:1,review:1,place:1,cert:1},
+  sec:{test:1,learn:1,grammar:1,verbs:1,phrases:1,stories:1,board:1,review:1,place:1,cert:1,share:1},
   autoSec:7,maxQ:100,defLevel:'mid',easySec:0,midSec:0,hardSec:15,matchSec:40,userTimer:1,regOpen:1,blocked:[],
   maint:0,maintMsg:'التطبيق في صيانة، نعود قريباً.',lockLv:0,lockPct:70,goal:0,fixTest:0,fixN:20,fixLevel:'mid'};
-const SECN=[['test','الاختبار'],['learn','الحفظ'],['grammar','القواعد'],['verbs','الأفعال الشاذة'],['phrases','العبارات'],['stories','القصص'],['board','المتصدرون'],['review','المراجعة الذكية'],['place','اختبار تحديد المستوى'],['cert','الشهادات']];
+const SECN=[['test','الاختبار'],['learn','الحفظ'],['grammar','القواعد'],['verbs','الأفعال الشاذة'],['phrases','العبارات'],['stories','القصص'],['board','المتصدرون'],['review','المراجعة الذكية'],['place','اختبار تحديد المستوى'],['cert','الشهادات'],['share','زر مشاركة الرابط']];
 let CFG=JSON.parse(JSON.stringify(CFG0));
 function mergeCfg(o){if(!o||typeof o!=='object')return;const c=JSON.parse(JSON.stringify(CFG0));
   ['title','credit','welcome','announce'].forEach(k=>{if(typeof o[k]=='string')c[k]=o[k].slice(0,k=='announce'?600:80)});
@@ -2362,7 +2367,7 @@ function regView(){
 function home(){
   const h=S.h,k=Object.keys(S.k).length,m=Object.keys(S.x).length,n=h.length,avg=n?Math.round(h.reduce((s,a)=>s+(+a.pct||0),0)/n):0,last=h[0];
   st.innerHTML=installCard()+`${CFG.announce?`<div class="announce"><b>📢 إعلان</b><p>${esc(CFG.announce)}</p></div>`:''}<div class="hero hav"><div class="havt"><h2>أهلاً ${esc(S.name)}</h2><p>${esc(CFG.welcome)}</p>
-  <div class="hctl"><button class="hchip" data-a="sndtog" aria-pressed="${!!S.snd}">${S.snd?'🔊 الأصوات تعمل':'🔇 الأصوات متوقفة'}</button><button class="hchip" data-a="gentog">${GX('👦 ولد','👧 بنت')} · تغيير</button></div></div>
+  <div class="hctl">${secOn('share')?'<button class="hchip" data-a="share">📤 شارك الرابط</button>':''}<button class="hchip" data-a="sndtog" aria-pressed="${!!S.snd}">${S.snd?'🔊 الأصوات تعمل':'🔇 الأصوات متوقفة'}</button><button class="hchip" data-a="gentog">${GX('👦 ولد','👧 بنت')} · تغيير</button></div></div>
   <div class="havi">${mascot('happy','book',104)}</div></div>`+obCard()+``+homeTop()+`
   <div class="kpis"><div class="kpi"><b>${k}</b><span>كلمة محفوظة من ${TOTAL}</span></div><div class="kpi"><b>${n}</b><span>اختبار</span></div><div class="kpi"><b>${avg}%</b><span>متوسط درجاتك</span></div><div class="kpi"><b>${m}</b><span>كلمة في أخطائي</span></div></div>
   <div class="acts">
@@ -3277,7 +3282,7 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
   const C=['#F2B05E','#127C82','#E5615B','#4FCB8D','#6f86f5','#ffd88a'];
   box.innerHTML=Array.from({length:60},()=>`<i style="left:${Math.random()*100}%;background:${pick(C)};animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(2+Math.random()*1.5).toFixed(2)}s;transform:rotate(${Math.random()*360}deg)"></i>`).join('');
   document.body.appendChild(box);setTimeout(()=>box.remove(),4200)}
-function celebrate(pct){COMBO=0;const r=$('.res');if(r&&!r.querySelector('.mascot')){const [m,p]=moodFor(pct);r.insertAdjacentHTML('afterbegin',`<div class="mres">${mascot(m,p,110)}<p>${pct>=90?GX('مذهل! أنت نجم اليوم 🌟','مذهل! أنتِ نجمة اليوم 🌟'):pct>=80?GX('رائع جداً! استمر هكذا 🎉','رائع جداً! استمري هكذا 🎉'):pct>=60?GX('جيد! بقليل من التدريب ستصل للقمة 💪','جيد! بقليل من التدريب ستصلين للقمة 💪'):pct>=40?GX('بداية طيبة، راجع أخطاءك وحاول مرة أخرى 🌱','بداية طيبة، راجعي أخطاءك وحاولي مرة أخرى 🌱'):'لا بأس! كل خبير كان مبتدئاً يوماً ما 🙂'}</p></div>`)}
+function celebrate(pct){COMBO=0;const r=$('.res');if(r&&secOn('share')&&!r.querySelector('[data-a=shareres]'))r.insertAdjacentHTML('beforeend',`<button class="btn ghost wide" style="margin-top:10px" data-a="shareres" data-msg="${pct>=80?'حصلت على '+pct+'% في اختبار الإنجليزية 🏆 تقدر تتفوّق عليّ؟':''}">📤 شارك التطبيق مع زملائك</button>`);if(r&&!r.querySelector('.mascot')){const [m,p]=moodFor(pct);r.insertAdjacentHTML('afterbegin',`<div class="mres">${mascot(m,p,110)}<p>${pct>=90?GX('مذهل! أنت نجم اليوم 🌟','مذهل! أنتِ نجمة اليوم 🌟'):pct>=80?GX('رائع جداً! استمر هكذا 🎉','رائع جداً! استمري هكذا 🎉'):pct>=60?GX('جيد! بقليل من التدريب ستصل للقمة 💪','جيد! بقليل من التدريب ستصلين للقمة 💪'):pct>=40?GX('بداية طيبة، راجع أخطاءك وحاول مرة أخرى 🌱','بداية طيبة، راجعي أخطاءك وحاولي مرة أخرى 🌱'):'لا بأس! كل خبير كان مبتدئاً يوماً ما 🙂'}</p></div>`)}
   if(pct>=80){sndWin();confetti()}else if(pct>=50)sndOk()}
 
 
@@ -3296,6 +3301,22 @@ function obGo(){const o=S.ob;
   else if(o.s<2){S.view='test';header();{const a=obWords(),ex=shuf(W.filter(x=>x.c=='fun'&&x.p&&!a.includes(x))).slice(0,5);startTest({items:shuf(a.concat(ex)),modes:['pic','listen','mean','spell','tf','match'],n:10,level:'hard',tag:{ob:1}})};window.scrollTo({top:0})}
   else{S.view='stories';header();storyPage('panda')}}
 function obCheck(){const o=S.ob;if(o&&!o.done&&o.s>=2&&S.sp.panda!=null){o.done=1;save();setTimeout(()=>{sndWin();confetti();pop(`${mascot('cheer','trophy',46)}<span>${GX('أنهيت رحلتك الأولى! أنت بطل 🏆','أنهيتِ رحلتكِ الأولى! أنتِ بطلة 🏆')}</span>`,'combo')},300)}}
+
+/* ---------- share link ---------- */
+const APPURL=()=>location.protocol.startsWith('http')?location.origin+location.pathname:'https://riyadhbzns-oss.github.io/Learn-English-/';
+const shareText=(extra)=>`${extra?extra+'\n':''}تعلّم الإنجليزية بطريقة ممتعة: كلمات بالصور، قواعد، قصص واختبارات 🎯\nجرّبه مجاناً:`;
+async function shareApp(extra){const url=APPURL(),text=shareText(extra);
+  if(navigator.share){try{await navigator.share({title:CFG.title,text,url});return}catch(e){if(e&&e.name=='AbortError')return}}
+  shareSheet(url,text)}
+function shareSheet(url,text){const full=text+' '+url,e=encodeURIComponent;
+  let d=$('#shs');if(d)d.remove();d=document.createElement('div');d.id='shs';d.className='shs';d.setAttribute('role','dialog');d.setAttribute('aria-label','مشاركة الرابط');
+  d.innerHTML=`<div class="shc">${mascot('cheer','',70)}<h3>${GX('شارك التطبيق مع زملائك','شاركي التطبيق مع زميلاتك')}</h3>
+  <div class="shl"><input readonly value="${esc(url)}" aria-label="الرابط"><button class="btn p" data-sh="copy">نسخ</button></div>
+  <div class="shg"><a class="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${e(full)}">واتساب</a><a class="tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=${e(url)}&text=${e(text)}">تيليجرام</a><a class="xx" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${e(full)}">X</a><a class="em" href="mailto:?subject=${e(CFG.title)}&body=${e(full)}">البريد</a></div>
+  <button class="btn ghost wide" data-sh="close">إغلاق</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',async ev=>{const b=ev.target.closest('[data-sh]');if(ev.target==d||(b&&b.dataset.sh=='close'))return d.remove();
+    if(b&&b.dataset.sh=='copy'){try{await navigator.clipboard.writeText(url)}catch(_){const i=d.querySelector('input');i.select();try{document.execCommand('copy')}catch(__){}}b.textContent='✓ تم النسخ';toast('تم نسخ الرابط')}})}
 /* ---------- test runner ---------- */
 let R=null,LASTRES='';
 function startTest(ov){
@@ -3566,7 +3587,9 @@ st.addEventListener('click',e=>{
   }
   const a=e.target.closest('[data-a]');
   if(a){const v=a.dataset.a,lc=S.lc;
-    if(v=='obgo'){obGo()}
+    if(v=='share'){shareApp()}
+    else if(v=='shareres'){shareApp(a.dataset.msg||'')}
+    else if(v=='obgo'){obGo()}
     else if(v=='obhide'){S.ob.hide=1;save();home()}
     else if(v=='sndtog'){S.snd=S.snd?0:1;save();if(S.snd)sndOk();home()}
     else if(v=='gentog'){S.gender=GD()=='f'?'m':'f';save();post({type:'join',uid,name:S.name,gender:S.gender,at:Date.now()});home();pop(`${mascot('cheer','',44)}<span>${GX('مرحباً يا بطل!','مرحباً يا بطلة!')}</span>`,'ok')}
