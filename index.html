@@ -2436,7 +2436,7 @@ function startLearn(){
   startWord();
 }
 function startWord(){
-  stopTimers();Object.assign(LS,{s:0,si:0,rk:0,sp:null,wait:false});
+  stopTimers();Object.assign(LS,{s:0,si:0,rk:0,sp:null,od:null,wait:false,obOk:true});
   if(LS.steps.includes('sent'))ensure(LS.words.slice(LS.i,LS.i+3));
   if(LS.steps[0]=='spell')lspellStart();
   drawLearn();
@@ -2465,9 +2465,9 @@ Items: ${JSON.stringify(items)}`;
 }
 /* drawing */
 function learnHead(){
-  const N=LS.words.length,lab={rep:'تكرار',sent:'جمل',spell:'تهجئة',speak:'نطق',ok:'تقييم'};
-  const st2=LS.steps.concat(['ok']);
-  return `<div class="qh"><span>الكلمة ${LS.i+1} من ${N}</span><button class="lnk" data-a="lquit">إنهاء</button></div>
+  const N=LS.words.length,lab={srep:'الجملة',ord:'ترتيب',rep:'تكرار',sent:'جمل',spell:'تهجئة',speak:'نطق',ok:'تقييم'};
+  const st2=LS.ob?LS.steps:LS.steps.concat(['ok']);
+  return `<div class="qh"><span>الكلمة ${LS.i+1} من ${N}${LS.ob?` · ⭐ <b>${LS.pts||0}</b> نقطة`:''}</span><button class="lnk" data-a="lquit">إنهاء</button></div>
   <div class="qbar"><i style="width:${LS.i/N*100}%"></i></div>
   <div class="steps">${st2.map((s,j)=>`<span class="${j<LS.s?'dn':j==LS.s?'on':''}">${j<LS.s?'✓ ':''}${lab[s]}</span>`).join('')}</div>`;
 }
@@ -2486,6 +2486,16 @@ function drawLearn(){
     else body=`<div class="lcard"><p class="qp">جملة ${LS.si+1} من ${K}</p><div class="qs en">${hlS(s.en,x.w)}</div>${s.ar?`<p class="tr">${esc(s.ar)}</p>`:`<p class="tr">${x.p?x.p+' ':''}${x.m}</p>`}${sayBtn(s.en)}</div>
 
     <div class="row2"><button class="btn" data-a="lsprev" ${LS.si?'':'disabled'}>الجملة السابقة</button><button class="btn p" data-a="lsnext">${LS.si+1<K?'الجملة التالية':'التالي'}</button></div>`;
+  }else if(step=='srep'){
+    body=`<div class="lcard">${x.p?`<div class="pic sm">${x.p}</div>`:''}<p class="qp">استمع للجملة وردّدها</p><div class="qs en">${hl(x)}</div><p class="tr">${x.p?x.p+' ':''}${x.m}</p></div>
+    <div class="repc"><b id="rk">${LS.rk}</b> / 2 <span>تكرار</span></div><div class="dots" id="rd"><i></i><i></i></div>
+    <div class="row2"><button class="btn" data-a="lsrep">أعد الجملة</button><button class="btn p" data-a="lnext">التالي</button></div>`;
+  }else if(step=='ord'){const o=LS.od;
+    body=`<p class="qp">🧠 التحدّي الأخير: رتّب الجملة التي سمعتها</p>${x.p?`<div class="pic sm">${x.p}</div>`:''}<p class="tr" style="text-align:center">${x.m}</p>
+    <div class="obuild en${o.a?(o.ok?' ok':' bad'):''}">${o.used.length?o.used.map(j=>`<span class="ow">${esc(o.tiles[j].w)}</span>`).join(''):'<span class="oph">اضغط الكلمات بالترتيب</span>'}</div>
+    ${o.a&&!o.ok?`<p class="qp">الصحيح: <b class="en">${esc(o.tk.join(' '))}</b></p>`:''}
+    <div class="otiles en">${o.tiles.map((t,j)=>`<button class="otile${o.used.includes(j)?' used':''}" data-lord="${j}" ${o.a?'disabled':''}>${esc(t.w)}</button>`).join('')}</div>
+    <div class="row2 ${o.a?'one':''}">${o.a?`<button class="btn p" data-a="lnext">${LS.i+1<LS.words.length?'الكلمة التالية ←':'النتيجة 🎉'}</button>`:`<button class="btn" data-a="lordback" ${o.used.length?'':'disabled'}>مسح آخر كلمة</button><button class="btn ghost" data-a="lordclr" ${o.used.length?'':'disabled'}>ابدأ من جديد</button>`}</div>`;
   }else if(step=='spell'){body=lspellHTML(x)}
   else if(step=='speak'){body=`<div class="lcard">${x.p?`<div class="pic sm">${x.p}</div>`:''}<div class="big en">${x.w}</div><div class="mean">${x.m}</div>${sayBtn(x.w)}<p class="qp">استمع للكلمة، ثم اضغط «انطقها» وقلها بوضوح</p>${micBtn(x.w,'lw')}</div>
     <div class="row2 one"><button class="btn p" data-a="lnext">التالي</button></div>`}
@@ -2494,7 +2504,9 @@ function drawLearn(){
     <div class="row2"><button class="btn n" data-a="lno">أحتاج مراجعة</button><button class="btn y" data-a="lyes">حفظتها</button></div>`;
   }
   st.innerHTML=`<div class="q">${learnHead()}${body}</div><div class="exit"><button class="btn ghost" data-a="lexit">الخروج والعودة للوحة الحفظ</button></div>`;
+  if(step=='ok'&&LS.ob){const ok=LS.obOk&&(!LS.sp||LS.sp.res.every(Boolean));return lmark(ok)}
   if(step=='rep')runRep();
+  if(step=='srep')runSrep();
   if(step=='sent'){const s=sentsFor(x)[LS.si];if(s&&!LS.wait)setTimeout(()=>say(s.en),150)}
   if(step=='spell'&&LS.sp&&!LS.sp.said){LS.sp.said=1;setTimeout(()=>say(x.w),150)}
 }
@@ -2504,7 +2516,14 @@ function runRep(){
   stopLT();tick();if(R2>1)LT=setInterval(tick,1800);
 }
 function stopLT(){clearInterval(LT);LT=null}
-function lnext(){LS.s++;LS.si=0;if(LS.steps[LS.s]=='spell')lspellStart();drawLearn()}
+function lstepInit(){const st2=LS.steps[LS.s],x=LS.words[LS.i];if(st2=='spell')lspellStart();if(st2=='ord'){const tk=x.e.split(/\s+/);let tl=shuf(tk.map(w=>({w})));for(let k=0;k<5&&tl.map(t=>t.w).join(' ')==tk.join(' ');k++)tl=shuf(tl);LS.od={tk,tiles:tl,used:[],a:0,ok:0}}}
+function lnext(){LS.s++;LS.si=0;lstepInit();drawLearn()}
+function lordTap(j){const o=LS.od;if(o.a||o.used.includes(j))return;o.used.push(j);
+  if(o.used.length==o.tiles.length){o.a=1;o.ok=o.used.map(k=>o.tiles[k].w).join(' ')==o.tk.join(' ');cheer(o.ok);if(o.ok)LS.pts=(LS.pts||0)+15;LS.obOk=LS.obOk&&o.ok;drawLearn();say(o.tk.join(' '))}
+  else drawLearn()}
+function runSrep(){const x=LS.words[LS.i],N=2;LS.rk=0;
+  const tick=()=>{if(!LS||LS.steps[LS.s]!='srep')return stopLT();LS.rk++;say(x.e);const k=$('#rk');if(k)k.textContent=LS.rk;document.querySelectorAll('#rd i').forEach((d,j)=>d.classList.toggle('on',j<LS.rk));if(LS.rk>=N)stopLT()};
+  stopLT();tick();LT=setInterval(tick,Math.max(3200,x.e.length*110))}
 async function lsnext(){
   const x=LS.words[LS.i],K=SAMPLE?LS.cfg.sents:1;
   if(LS.si+1>=K)return lnext();
@@ -2517,11 +2536,12 @@ async function lsnext(){
 }
 /* learn spelling: 5 rounds */
 function lspellStart(){LS.sp={r:0,res:[]};lspellRound()}
-function lspellRound(){const x=LS.words[LS.i],L2=x.w.toLowerCase().split('');let tl=shuf(L2.map(c=>({c})));for(let k=0;k<5&&L2.length>2&&tl.map(t=>t.c).join('')==L2.join('');k++)tl=shuf(tl);Object.assign(LS.sp,{L:L2,tiles:tl,used:[],a:0,ok:0,said:0})}
+const SPN=()=>LS.spN||5,SPS=()=>LS.spShow==null?2:LS.spShow;
+function lspellRound(){const x=LS.words[LS.i],L2=x.w.toLowerCase().split('');let tl=shuf(L2.map(c=>({c})).concat(LS.ob?shuf('aeioulnrstmdk'.split('').filter(c=>!L2.includes(c))).slice(0,3).map(c=>({c})):[]));for(let k=0;k<5&&L2.length>2&&tl.map(t=>t.c).join('')==L2.join('');k++)tl=shuf(tl);Object.assign(LS.sp,{L:L2,tiles:tl,used:[],a:0,ok:0,said:0})}
 function lspellHTML(x){
-  const p=LS.sp,typed=p.used.map(j=>p.tiles[j].c),show=p.r<2;
-  return `<p class="qp">التهجئة · المرة ${Math.min(p.r+1,5)} من 5</p>
-  <div class="dots">${[0,1,2,3,4].map(j=>`<i class="${j<p.res.length?(p.res[j]?'ok':'bad'):j==p.r?'on':''}"></i>`).join('')}</div>
+  const p=LS.sp,typed=p.used.map(j=>p.tiles[j].c),show=p.r<SPS(),N=SPN();
+  return `<p class="qp">${LS.ob?'🧩 تحدّي التهجئة: اكتبها من ذاكرتك، وانتبه لوجود حروف زائدة!':`التهجئة · المرة ${Math.min(p.r+1,N)} من ${N}`}</p>
+  <div class="dots">${Array.from({length:N},(_,j)=>j).map(j=>`<i class="${j<p.res.length?(p.res[j]?'ok':'bad'):j==p.r?'on':''}"></i>`).join('')}</div>
   ${x.p?`<div class="pic sm">${x.p}</div>`:''}
   ${show?`<div class="big en">${x.w}</div><p class="qp">انسخ الكلمة بترتيب الحروف</p>`:`<div class="mean" style="text-align:center">${x.m}</div><p class="qp">اكتبها من ذاكرتك</p>`}
   <div class="qw" style="margin:6px 0 0">${sayBtn(x.w)}</div>
@@ -2532,8 +2552,8 @@ function lspellHTML(x){
 }
 function lspellTap(j){
   const p=LS.sp,x=LS.words[LS.i];if(p.a||p.used.includes(j))return;p.used.push(j);
-  if(p.used.length>=p.L.length){p.a=1;p.ok=p.used.map(k=>p.tiles[k].c).join('')==p.L.join('');p.res.push(p.ok);cheer(p.ok);
-    drawLearn();AT=setTimeout(()=>{if(!LS||!LS.sp)return;LS.sp.r++;if(LS.sp.r>=5){LS.s++;drawLearn()}else{lspellRound();drawLearn()}},p.ok?1200:2200);return}
+  if(p.used.length>=p.L.length){p.a=1;p.ok=p.used.map(k=>p.tiles[k].c).join('')==p.L.join('');p.res.push(p.ok);cheer(p.ok);if(LS.ob&&p.ok)LS.pts=(LS.pts||0)+10;
+    drawLearn();AT=setTimeout(()=>{if(!LS||!LS.sp)return;LS.sp.r++;if(LS.sp.r>=SPN()){LS.s++;lstepInit();drawLearn()}else{lspellRound();drawLearn()}},p.ok?1200:2200);return}
   drawLearn();
 }
 function lmark(ok){
@@ -2541,7 +2561,7 @@ function lmark(ok){
   LS.i++;startWord();
 }
 function learnDone(){
-  if(LS.ob){S.ob.s=Math.max(S.ob.s,1);save();const N=LS.words.length;LS=null;st.innerHTML=`<div class="q res"><div class="mres">${mascot('cheer','',110)}<p>${GX('رائع! تعلّمت','رائع! تعلّمتِ')} ${N} كلمات جديدة 🎉</p></div><p style="color:var(--mut)">الخطوة التالية: اختبار صور سريع بنفس الكلمات.</p><div class="row2"><button class="btn p" data-a="obgo">التالي ←</button><button class="btn" data-a="home">الصفحة الرئيسية</button></div></div>`;sndWin();confetti();return}
+  if(LS.ob){S.ob.s=Math.max(S.ob.s,1);save();const N=LS.words.length,P=LS.pts||0,K=LS.done;LS=null;st.innerHTML=`<div class="q res"><div class="mres">${mascot('cheer','trophy',110)}<p>${GX('رائع! تعلّمت','رائع! تعلّمتِ')} ${N} كلمات جديدة 🎉</p></div><div class="score">⭐ ${P}</div><p style="color:var(--mut);margin:4px 0">نقطة من ${N*25} · أتقنت ${K} من ${N} كلمات</p><p style="color:var(--mut)">الخطوة التالية: ⚡ تحدّي الصور، أسئلة متنوعة مع مؤقّت!</p><div class="row2"><button class="btn p" data-a="obgo">التالي ←</button><button class="btn" data-a="home">الصفحة الرئيسية</button></div></div>`;sndWin();confetti();return}
   const N=LS.words.length;
   st.innerHTML=`<div class="q res"><div class="mres">${mascot('cheer','trophy',110)}</div><h2 style="margin:6px 0">أنهيت جلسة الحفظ</h2>
   <p style="color:var(--mut);margin:0">راجعت ${N} كلمة، وحفظت منها ${LS.done}.</p>
@@ -3247,14 +3267,14 @@ function celebrate(pct){COMBO=0;const r=$('.res');if(r&&!r.querySelector('.masco
 /* ---------- first-time journey ---------- */
 if(S.ob==null)S.ob={s:0};
 function obCard(){const o=S.ob;if(!o||o.hide||o.done)return '';
-  const st3=S.sp.panda!=null,steps=[['🎈','تعلّم 5 كلمات ممتعة',o.s>=1],['🖼️','اختبار صور سريع',o.s>=2],['🐼','قصة الباندا الجائع',st3]],nx=steps.findIndex(x=>!x[2]);
-  return `<div class="obc"><div class="obh">${mascot(nx==0?'happy':'cheer',nx==2?'book':'',72)}<div><b>${GX('رحلتك الأولى 🚀','رحلتكِ الأولى 🚀')}</b><small>3 خطوات ممتعة، حوالي 5 دقائق</small></div></div>
+  const st3=S.sp.panda!=null,steps=[['🎈','5 كلمات: تكرار، جملة، تهجئة، ترتيب',o.s>=1],['⚡','تحدّي الصور: أسئلة متنوعة بمؤقّت',o.s>=2],['🐼','قصة الباندا الجائع',st3]],nx=steps.findIndex(x=>!x[2]);
+  return `<div class="obc"><div class="obh">${mascot(nx==0?'happy':'cheer',nx==2?'book':'',72)}<div><b>${GX('رحلتك الأولى 🚀','رحلتكِ الأولى 🚀')}</b><small>3 تحدّيات ممتعة، حوالي 8 دقائق</small></div></div>
   <ol class="obs">${steps.map((x,i)=>`<li class="${x[2]?'ok':i==nx?'now':''}"><span>${x[2]?'✓':x[0]}</span>${x[1]}</li>`).join('')}</ol>
   <div class="row2"><button class="btn p" data-a="obgo">${nx==0?'ابدأ الرحلة':'تابع الخطوة '+(nx+1)}</button><button class="btn ghost" data-a="obhide">إخفاء</button></div></div>`}
 function obWords(){let w=(S.ob.w||[]).map(n=>W[n]).filter(Boolean);if(w.length<5){w=shuf(W.filter(x=>x.c=='fun'&&x.p)).slice(0,5);S.ob.w=w.map(x=>x.n);save()}return w}
 function obGo(){const o=S.ob;
-  if(o.s<1){const words=obWords();S.view='learn';header();LS={words,i:0,cfg:{...S.lc,opts:['rep'],rep:2},steps:['rep'],done:0,ob:1};startWord();window.scrollTo({top:0})}
-  else if(o.s<2){S.view='test';header();startTest({items:shuf(obWords()),modes:['pic'],n:5,level:'easy',tag:{ob:1}});window.scrollTo({top:0})}
+  if(o.s<1){const words=obWords();S.view='learn';header();LS={words,i:0,cfg:{...S.lc,opts:['rep'],rep:2},steps:['rep','srep','spell','ord'],spN:1,spShow:0,done:0,ob:1,pts:0};startWord();window.scrollTo({top:0})}
+  else if(o.s<2){S.view='test';header();{const a=obWords(),ex=shuf(W.filter(x=>x.c=='fun'&&x.p&&!a.includes(x))).slice(0,5);startTest({items:shuf(a.concat(ex)),modes:['pic','listen','mean','spell','tf','match'],n:10,level:'hard',tag:{ob:1}})};window.scrollTo({top:0})}
   else{S.view='stories';header();storyPage('panda')}}
 function obCheck(){const o=S.ob;if(o&&!o.done&&o.s>=2&&S.sp.panda!=null){o.done=1;save();setTimeout(()=>{sndWin();confetti();pop(`${mascot('cheer','trophy',46)}<span>${GX('أنهيت رحلتك الأولى! أنت بطل 🏆','أنهيتِ رحلتكِ الأولى! أنتِ بطلة 🏆')}</span>`,'combo')},300)}}
 /* ---------- test runner ---------- */
@@ -3492,11 +3512,13 @@ st.addEventListener('click',e=>{
   if(eClick(e))return;
   let b;
   if(b=e.target.closest('[data-cat]')){const id=b.dataset.cat,L2=S.lc.cats,i=L2.indexOf(id);if(i>=0){if(L2.length>1)L2.splice(i,1)}else L2.push(id);save();return learnPanel()}
+  if(LS&&LS.od&&(b=e.target.closest('[data-lord]')))return lordTap(+b.dataset.lord);
   if(b=e.target.closest('[data-lo]')){const id=b.dataset.lo,L2=S.lc.opts,i=L2.indexOf(id);if(i>=0){if(L2.length>1)L2.splice(i,1)}else L2.push(id);save();return learnPanel()}
   if(b=e.target.closest('[data-lf]')){const f=b.dataset.lf;S.lc.f=f;if(['known','seen','mis'].includes(f)){S.lc.cats=CATS.cats.map(c=>c[0]);S.lc.opts=['rep','sent','spell'];S.lc.rand=true}save();return learnPanel()}
   if(b=e.target.closest('[data-tf2]')){const f=b.dataset.tf2;S.cfg.f=f;if(['known','seen','mis'].includes(f)){S.cfg.g='all';S.cfg.modes=MIDS.slice()}save();return panel()}
   if(b=e.target.closest('[data-lpre]')){S.lc.n=+b.dataset.lpre;save();return learnPanel()}
   if(LS&&(b=e.target.closest('[data-lt]')))return lspellTap(+b.dataset.lt);
+  
   if(b=e.target.closest('[data-mode]')){const m=b.dataset.mode,L=S.cfg.modes,i=L.indexOf(m);if(i>=0){if(L.length>1)L.splice(i,1)}else L.push(m);save();return panel()}
   if(b=e.target.closest('[data-lv]')){S.cfg.level=b.dataset.lv;S.lvlSet=1;save();return panel()}
   if(b=e.target.closest('[data-rate]')){S.rate=b.dataset.rate;save();document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x==b));say('This is my speed. Apple, banana, orange.');return}
@@ -3530,6 +3552,9 @@ st.addEventListener('click',e=>{
     else if(LS&&v=='lnext')lnext();
     else if(LS&&v=='lsnext')lsnext();
     else if(LS&&v=='lsprev'){LS.si=Math.max(0,LS.si-1);drawLearn()}
+    else if(LS&&v=='lsrep')runSrep();
+    else if(LS&&v=='lordback'){if(!LS.od.a){LS.od.used.pop();drawLearn()}}
+    else if(LS&&v=='lordclr'){if(!LS.od.a){LS.od.used=[];drawLearn()}}
     else if(LS&&v=='lsback'){if(!LS.sp.a){LS.sp.used.pop();drawLearn()}}
     else if(LS&&v=='lyes')lmark(true);
     else if(LS&&v=='lno')lmark(false);
