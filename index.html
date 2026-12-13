@@ -2217,14 +2217,15 @@ async function loadAttempts(id){return (AD.rows||[]).filter(r=>r.uid==id&&r.type
 /* ---------- global settings (admin) ---------- */
 const CFG0={title:'تعلّم الإنجليزية',credit:'Created by Riyadh',welcome:'ماذا تريد أن تفعل اليوم؟',announce:'',
   sec:{test:1,learn:1,grammar:1,verbs:1,phrases:1,stories:1,board:1,review:1,place:1,cert:1},
-  autoSec:7,maxQ:100,defLevel:'mid',hardSec:15,matchSec:40,regOpen:1,blocked:[],
+  autoSec:7,maxQ:100,defLevel:'mid',easySec:0,midSec:0,hardSec:15,matchSec:40,userTimer:1,regOpen:1,blocked:[],
   maint:0,maintMsg:'التطبيق في صيانة، نعود قريباً.',lockLv:0,lockPct:70,goal:0,fixTest:0,fixN:20,fixLevel:'mid'};
 const SECN=[['test','الاختبار'],['learn','الحفظ'],['grammar','القواعد'],['verbs','الأفعال الشاذة'],['phrases','العبارات'],['stories','القصص'],['board','المتصدرون'],['review','المراجعة الذكية'],['place','اختبار تحديد المستوى'],['cert','الشهادات']];
 let CFG=JSON.parse(JSON.stringify(CFG0));
 function mergeCfg(o){if(!o||typeof o!=='object')return;const c=JSON.parse(JSON.stringify(CFG0));
   ['title','credit','welcome','announce'].forEach(k=>{if(typeof o[k]=='string')c[k]=o[k].slice(0,k=='announce'?600:80)});
   if(o.sec&&typeof o.sec=='object')Object.keys(c.sec).forEach(k=>{if(o.sec[k]!=null)c.sec[k]=o.sec[k]?1:0});
-  [['autoSec',3,30],['maxQ',5,100],['hardSec',5,60],['matchSec',15,120]].forEach(([k,a,b])=>{const v=parseInt(o[k]);if(!isNaN(v))c[k]=Math.min(b,Math.max(a,v))});
+  [['autoSec',3,30],['maxQ',5,100],['matchSec',15,120]].forEach(([k,a,b])=>{const v=parseInt(o[k]);if(!isNaN(v))c[k]=Math.min(b,Math.max(a,v))});
+  ['easySec','midSec','hardSec'].forEach(k=>{const v=parseInt(o[k]);if(!isNaN(v))c[k]=v<=0?0:Math.min(60,Math.max(5,v))});c.userTimer=o.userTimer===0||o.userTimer===false?0:1;
   if(['easy','mid','hard'].includes(o.defLevel))c.defLevel=o.defLevel;c.regOpen=o.regOpen===0||o.regOpen===false?0:1;
   if(Array.isArray(o.blocked))c.blocked=o.blocked.map(String).slice(0,500);
   c.maint=o.maint?1:0;if(typeof o.maintMsg=='string'&&o.maintMsg.trim())c.maintMsg=o.maintMsg.slice(0,300);
@@ -2274,8 +2275,12 @@ function adminSettingsHTML(){const c=CFG;
    <h3>إعدادات الاختبار</h3>
    <div class="vrow"><div class="fld" style="flex:1"><label for="cS">ثواني الانتقال التلقائي</label><input type="text" inputmode="numeric" id="cS" value="${c.autoSec}"></div>
     <div class="fld" style="flex:1"><label for="cQ">أقصى عدد للأسئلة</label><input type="text" inputmode="numeric" id="cQ" value="${c.maxQ}"></div></div>
-   <div class="vrow"><div class="fld" style="flex:1"><label for="cH">ثواني السؤال (مهاري)</label><input type="text" inputmode="numeric" id="cH" value="${c.hardSec}"></div>
-    <div class="fld" style="flex:1"><label for="cM">ثواني التوصيل (مهاري)</label><input type="text" inputmode="numeric" id="cM" value="${c.matchSec}"></div></div>
+   <p class="note" style="margin:6px 0">⏱️ مؤقّت السؤال لكل مستوى بالثواني (5–60)، واكتب 0 لإلغاء المؤقّت في ذلك المستوى.</p>
+   <div class="vrow"><div class="fld" style="flex:1"><label for="cHe">مبتدئ</label><input type="text" inputmode="numeric" id="cHe" value="${c.easySec}"></div>
+    <div class="fld" style="flex:1"><label for="cHm">متوسط</label><input type="text" inputmode="numeric" id="cHm" value="${c.midSec}"></div>
+    <div class="fld" style="flex:1"><label for="cH">مهاري</label><input type="text" inputmode="numeric" id="cH" value="${c.hardSec}"></div></div>
+   <div class="fld"><label for="cM">ثواني شاشة التوصيل (عند تفعيل المؤقّت)</label><input type="text" inputmode="numeric" id="cM" value="${c.matchSec}"></div>
+   <label class="tog"><input type="checkbox" id="cUT" ${c.userTimer?'checked':''}> السماح للمستخدم بتعديل المؤقّت بين 15 و30 ثانية</label>
    <div class="fld"><label for="cL">الصعوبة الافتراضية للمستخدمين الجدد</label><select id="cL">${Object.entries(LV).map(([k,t])=>`<option value="${k}" ${c.defLevel==k?'selected':''}>${t}</option>`).join('')}</select></div>
    <label class="tog"><input type="checkbox" id="cF" ${c.fixTest?'checked':''}> تثبيت إعدادات الاختبار للجميع (لا يغيّرها المستخدم)</label>
    <div class="vrow"><div class="fld" style="flex:1"><label for="cFN">عدد الأسئلة المثبّت</label><input type="text" inputmode="numeric" id="cFN" value="${c.fixN}"></div>
@@ -2296,7 +2301,7 @@ function adminSettingsBind(){const f=$('#cfgf');if(!f)return;const d=f.closest('
   f.addEventListener('submit',async e=>{e.preventDefault();
     const sec={};f.querySelectorAll('[data-sec]').forEach(x=>sec[x.dataset.sec]=x.checked?1:0);
     const o={title:$('#cT').value.trim()||CFG0.title,credit:$('#cC').value.trim(),welcome:$('#cW').value.trim()||CFG0.welcome,announce:$('#cA').value.trim(),sec,
-      autoSec:$('#cS').value,maxQ:$('#cQ').value,hardSec:$('#cH').value,matchSec:$('#cM').value,defLevel:$('#cL').value,regOpen:$('#cR').checked?1:0,blocked:CFG.blocked,
+      autoSec:$('#cS').value,maxQ:$('#cQ').value,easySec:$('#cHe').value,midSec:$('#cHm').value,hardSec:$('#cH').value,matchSec:$('#cM').value,userTimer:$('#cUT').checked?1:0,defLevel:$('#cL').value,regOpen:$('#cR').checked?1:0,blocked:CFG.blocked,
       fixTest:$('#cF').checked?1:0,fixN:$('#cFN').value,fixLevel:$('#cFL').value,lockLv:$('#cK').checked?1:0,lockPct:$('#cKP').value,goal:$('#cG').value,maint:$('#cX').checked?1:0,maintMsg:$('#cXM').value};
     await saveCfg(o,'#cfgmsg')})}
 async function saveCfg(o,msgSel){const m=msgSel&&$(msgSel);if(m)m.textContent='جارٍ الحفظ…';
@@ -2578,7 +2583,11 @@ const MIDS=MODES.map(m=>m[0]);
 const LV={easy:'مبتدئ',mid:'متوسط',hard:'مهاري'};
 {const c=S.cfg;if(!Array.isArray(c.modes))c.modes=c.mode&&c.mode!='mix'&&MIDS.includes(c.mode)?[c.mode]:MIDS.slice();c.modes=c.modes.filter(m=>MIDS.includes(m));if(!c.modes.length)c.modes=['mean'];delete c.mode;if(!LV[c.level])c.level='mid'}
 const modesLabel=a=>Array.isArray(a.modes)?(a.modes.length>=MIDS.length?'كل الأنواع':a.modes.map(m=>MN[m]||m).join('، ')):(MN[a.mode]||a.mode||'');
-const LVD={easy:['3 خيارات وتلميحات ظاهرة'],mid:['4 خيارات وتلميح عند الطلب'],hard:['6 خيارات، بلا تلميح، 15 ثانية']};
+const LVD={easy:['3 خيارات وتلميحات ظاهرة'],mid:['4 خيارات وتلميح عند الطلب'],hard:['6 خيارات، بلا تلميح']};
+const lvSec=lv=>CFG[(lv||'mid')+'Sec']||0;
+const userT=()=>CFG.userTimer&&!CFG.fixTest&&S.cfg.tsec>=15&&S.cfg.tsec<=30?S.cfg.tsec:0;
+const qSec=lv=>{const b=lvSec(lv);return b?(userT()||b):0};
+const mSec=lv=>{const b=lvSec(lv);if(!b)return 0;const u=userT();return u?Math.round(CFG.matchSec*u/b):CFG.matchSec};
 const LVO={easy:2,mid:3,hard:5},LVM={easy:3,mid:5,hard:6};
 const lvl=()=>(R&&R.cfg.level)||S.cfg.level||'mid';
 function distractL(x,k,lv){if(lv!='hard')return distract(x,k);const g=Math.floor((x.n-1)/40),ok=y=>y.n!==x.n&&!y.t.some(t=>x.t.includes(t));
@@ -2597,7 +2606,10 @@ function panel(){
     <div class="revs">${RF.map(([id,t])=>`<button class="rev" data-tf2="${id}" aria-pressed="${c.f==id}" ${id!='all'&&!rfCount(id)?'disabled':''}><b>${t}</b><small>${id=='all'?W.length:rfCount(id)} كلمة</small></button>`).join('')}</div></div>
    
    <div class="fld"><div class="qh" style="margin-bottom:8px"><span class="lb" style="margin:0;color:var(--ink);font-weight:700">أنواع الاختبار <small style="font-weight:400;color:var(--mut)">(اختر نوعاً أو أكثر)</small></span><button class="lnk" data-a="allmodes">${c.modes.length==MIDS.length?'إلغاء التحديد':'اختر الكل'}</button></div><div class="modes">${MODES.map(([id,t,d])=>`<button class="mode" data-mode="${id}" aria-pressed="${c.modes.includes(id)}"><b>${c.modes.includes(id)?'✓ ':''}${t}</b><small>${d}</small></button>`).join('')}</div><p class="note">المختار: ${c.modes.length} ${c.modes.length>1?'أنواع، وتتوزّع الكلمات عليها عشوائياً في اختبار واحد.':'نوع.'}</p></div>
-   <div class="fld"><span class="lb">مستوى الصعوبة</span><div class="lvls">${Object.keys(LV).map(k=>`<button class="mode lv-${k}" data-lv="${k}" aria-pressed="${c.level==k}"><b>${c.level==k?'✓ ':''}${LV[k]}</b><small>${k=='hard'?'6 خيارات، بلا تلميح، '+CFG.hardSec+' ثانية':LVD[k][0]}</small></button>`).join('')}</div></div>
+   <div class="fld"><span class="lb">مستوى الصعوبة</span><div class="lvls">${Object.keys(LV).map(k=>`<button class="mode lv-${k}" data-lv="${k}" aria-pressed="${c.level==k}"><b>${c.level==k?'✓ ':''}${LV[k]}</b><small>${LVD[k][0]}${qSec(k)?' · ⏱️ '+qSec(k)+' ث':''}</small></button>`).join('')}</div></div>
+   ${lvSec(c.level)&&CFG.userTimer&&!CFG.fixTest?`<div class="fld"><label for="ctm">⏱️ مؤقّت السؤال: <output id="cto">${qSec(c.level)}</output> ثانية</label>
+    <div class="cnt"><button class="step" data-a="tdec" aria-label="أقل">−</button><input type="range" id="ctm" min="15" max="30" value="${Math.min(30,Math.max(15,qSec(c.level)))}"><button class="step" data-a="tinc" aria-label="أكثر">+</button></div>
+    <p class="note">يمكنك اختيار وقت بين 15 و30 ثانية. ${userT()?'<button class="lnk" data-a="treset">الرجوع لإعداد المسؤول ('+lvSec(c.level)+' ث)</button>':''}</p></div>`:''}
    <div class="fld"><label for="cn">عدد الكلمات في الاختبار</label>
     ${max?`<div class="cnt"><button class="step" data-a="dec" aria-label="أقل">−</button><input type="range" id="cn" min="1" max="${max}" value="${Math.min(Math.max(1,c.n),max)}"><button class="step" data-a="inc" aria-label="أكثر">+</button><output id="co">${Math.min(Math.max(1,c.n),max)}</output></div>
     <div class="pre">${[5,10,20,30,50,100].filter(v=>v<=max).map(v=>`<button data-pre="${v}">${v}</button>`).join('')}</div>
@@ -2616,6 +2628,7 @@ function panel(){
   const r=$('#cn');if(r)r.addEventListener('input',()=>{c.n=+r.value;$('#co').textContent=r.value;save()});
   $('#cg').addEventListener('change',e=>{c.g=e.target.value;save();panel()});
   $('#ca').addEventListener('change',e=>{c.auto=e.target.checked;save()});
+  const tm=$('#ctm');if(tm){tm.addEventListener('input',()=>{$('#cto').textContent=tm.value});tm.addEventListener('change',()=>{S.cfg.tsec=+tm.value;save();panel()})}
   fillVoices();$('#vs').addEventListener('change',e=>{S.voice=e.target.value;save();say('Hello! Let us learn English together.')});
 }
 
@@ -3311,7 +3324,7 @@ function mkQ(x,t,lv){
 }
 function headHTML(q){
   const done=R.qs.slice(0,R.i).reduce((a,q)=>a+(q.t=='match'?q.it.length:1),0);
-  return `<div class="qh"><span>${TN[q.t]} · ${q.t=='match'?`شاشة ${R.i+1} من ${R.qs.length}`:`سؤال ${R.i+1} من ${R.qs.length}`}</span><span>${R.cfg.level=='hard'?'<b class="qt" id="qt"></b> · ':''}صح ${R.s} · <button class="lnk" data-a="quit">إنهاء</button></span></div><div class="qbar"><i style="width:${done/R.n*100}%"></i></div>`;
+  return `<div class="qh"><span>${TN[q.t]} · ${q.t=='match'?`شاشة ${R.i+1} من ${R.qs.length}`:`سؤال ${R.i+1} من ${R.qs.length}`}</span><span>${qSec(R.cfg.level)?'<b class="qt" id="qt"></b> · ':''}صح ${R.s} · <button class="lnk" data-a="quit">إنهاء</button></span></div><div class="qbar"><i style="width:${done/R.n*100}%"></i></div>`;
 }
 function drawStep(){
   stopTimers();
@@ -3334,7 +3347,7 @@ function drawStep(){
   st.innerHTML=`<div class="q">${headHTML(q)}<div id="qb">${body}</div><div id="fb"></div></div><div class="exit"><button class="btn ghost" data-a="exit">الخروج والعودة للوحة الاختبار</button></div>`;
   if(q.t=='listen'||q.t=='spell')setTimeout(()=>say(x.w),150);
   if(q.t=='sent')setTimeout(()=>say(x.e),150);
-  if(R.cfg.level=='hard'){let left=q.t=='match'?CFG.matchSec:CFG.hardSec;const el=$('#qt');if(el)el.textContent=left+' ث';QT=setInterval(()=>{left--;const el=$('#qt');if(el)el.textContent=left+' ث';if(left<=0){stopQT();timeUp()}},1000)}
+  if(qSec(R.cfg.level)){let left=q.t=='match'?mSec(R.cfg.level):qSec(R.cfg.level);const el=$('#qt');if(el)el.textContent=left+' ث';QT=setInterval(()=>{left--;const el=$('#qt');if(el)el.textContent=left+' ث';if(left<=0){stopQT();timeUp()}},1000)}
 }
 function feedback(ok,title,inner){
   stopQT();
@@ -3561,6 +3574,8 @@ st.addEventListener('click',e=>{
     else if(v=='dec'||v=='inc'){const r=$('#cn');if(r){r.value=Math.min(+r.max,Math.max(1,+r.value+(v=='inc'?1:-1)));S.cfg.n=+r.value;$('#co').textContent=r.value;save()}}
     else if(v=='vtest')say('Hello! Let us learn English together.','The cat is drinking milk.');
     else if(v=='allmodes'){S.cfg.modes=S.cfg.modes.length==MIDS.length?['mean']:MIDS.slice();save();panel()}
+    else if(v=='tdec'||v=='tinc'){S.cfg.tsec=Math.min(30,Math.max(15,qSec(S.cfg.level)+(v=='tinc'?1:-1)));save();panel()}
+    else if(v=='treset'){delete S.cfg.tsec;save();panel()}
     else if(v=='start'){S.cfg.auto=$('#ca').checked;save();startTest()}
     else if(v=='hint'&&R){$('#hint').textContent='معناها: '+R.qs[R.i].x.m}
     else if(v=='nextq'&&R)advance();
