@@ -387,6 +387,9 @@ td .lnk{min-height:32px;padding:0;font-weight:700;text-align:start}
 .obh{display:flex;align-items:center;gap:10px}.obh b{display:block;font-size:19px}.obh small{color:var(--mut)}.obh .mascot{flex:none}
 .obs{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:6px}.obs li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:8px 10px;font-weight:600}
 .obs li span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#f1f4f4;flex:none}.obs li.ok{color:var(--mut);text-decoration:line-through}.obs li.ok span{background:#4FCB8D;color:#fff}.obs li.now{outline:2px solid var(--blue)}
+.ulist{display:grid;gap:8px;margin-top:10px}.urow{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line,#dde5e4);border-radius:16px;padding:4px 6px}.urow.cur{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,#fff)}
+.upick{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;font:inherit;text-align:right;cursor:pointer;padding:4px;color:inherit}.upick:disabled{cursor:default;opacity:1}.upick span{display:flex;flex-direction:column}.upick small{color:var(--mut)}.ucur{color:var(--blue)}
+.udel{border:0;background:#f6eded;color:#b23a34;width:36px;height:36px;border-radius:50%;font-size:15px;cursor:pointer;flex:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <main class="wrap">
@@ -2172,11 +2175,13 @@ function say(...ts){
 
 /* ---------- local state ---------- */
 let S={k:{},x:{},g:'g0',view:'test',name:'',h:[],cfg:{g:'g0',modes:['mean','pic','spell'],n:20,auto:true}};
-try{Object.assign(S,JSON.parse(localStorage.getItem('v320')||'{}'))}catch(e){}
+let SKEY='v320';try{const k=localStorage.getItem('v320_cur');if(k&&/^v320(_p\w+)?$/.test(k))SKEY=k}catch(e){}
+const plist=()=>{let L=[];try{L=JSON.parse(localStorage.getItem('v320_list')||'[]')}catch(e){}if(!Array.isArray(L))L=[];if(!L.includes('v320'))L.unshift('v320');if(!L.includes(SKEY))L.push(SKEY);return L};
+try{Object.assign(S,JSON.parse(localStorage.getItem(SKEY)||'{}'))}catch(e){}
 if(typeof S.g!=='string')S.g='g0';
 if(!S.cfg||typeof S.cfg!=='object')S.cfg={g:'g0',modes:['mean','pic','spell'],n:20,auto:true};
 if(!Array.isArray(S.h))S.h=[];
-const save=()=>{try{localStorage.setItem('v320',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
 if(!S.seen||typeof S.seen!=='object')S.seen={};
 Object.keys(S.k).concat(Object.keys(S.x)).forEach(n=>{if(!S.seen[n])S.seen[n]=1});
 const RF=[['all','كل الكلمات'],['new','الجديدة','لم تحفظها بعد'],['known','ما حفظته'],['seen','ما مارسته'],['mis','أخطائي']];
@@ -2326,7 +2331,7 @@ function stopQT(){clearInterval(QT);QT=null}
 function stopTimers(){clearTimeout(AT);AT=null;stopQT();if(typeof stopLT=='function')stopLT()}
 function header(){
   applyCfg();
-  $('#who').innerHTML=S.name?`مرحباً، <b>${esc(S.name)}</b> <button data-a="rename">تغيير الاسم</button>`:'';
+  $('#who').innerHTML=S.name?`مرحباً، <b>${esc(S.name)}</b> <button data-a="rename">تغيير الاسم</button> <button data-a="users">👥 المستخدمون</button>`:'';
   document.querySelector('[data-v=admin]').hidden=!OWNER;
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==S.view));
   prog();
@@ -2345,7 +2350,7 @@ function regView(){
    <div class="fld"><label for="nm">الاسم</label><input type="text" id="nm" maxlength="40" autocomplete="name" placeholder="مثال: أحمد سالم" value="${esc(S.name)}"></div>
    <button class="btn p wide" type="submit">ابدأ</button></form>
    <p class="note">اسمك ونتائجك تُرسل إلى صاحب التطبيق.</p>
-   <p style="text-align:center;margin:10px 0 0"><button class="lnk" data-a="rsview">عندي رمز استعادة من جهاز آخر</button></p></div>`;
+   <p style="text-align:center;margin:10px 0 0"><button class="lnk" data-a="rsview">عندي رمز استعادة من جهاز آخر</button>${plist().filter(k=>k!=SKEY).length?' · <button class="lnk" data-a="users2">التبديل لمستخدم آخر</button>':''}</p></div>`;
   const f=$('#rf'),i=$('#nm');if(!S.gender)S.gender='m';
   f.querySelectorAll('[data-gen]').forEach(b=>b.addEventListener('click',()=>{S.gender=b.dataset.gen;save();f.querySelectorAll('[data-gen]').forEach(x=>{const on=x==b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});i.placeholder=S.gender=='f'?'مثال: مريم سالم':'مثال: أحمد سالم';if(S.snd)sndOk()}));
   f.addEventListener('submit',async e=>{e.preventDefault();const v=i.value.trim().replace(/\s+/g,' ');if(v.length<2){i.setCustomValidity('اكتب اسماً من حرفين على الأقل');i.reportValidity();return}
@@ -3020,7 +3025,7 @@ function startAssign(id){const a=(ASSIGNS||[]).find(x=>String(x.id)==id);if(!a)r
 function packS(){const o={k:S.k,x:S.x,seen:Object.keys(S.seen),srs:S.srs,gp:S.gp,pp:S.pp,sp:S.sp,day:S.day,goal:S.goal,sbest:S.sbest,place:S.place||null,adone:S.adone,cert:S.cert,pub:S.pub||0,h:S.h.slice(0,40)};
   let s=JSON.stringify(o);if(s.length>45000){o.h=S.h.slice(0,8);s=JSON.stringify(o)}return s}
 function syncSoon(){if(!ENDPOINT||!S.name)return;clearTimeout(SYT);SYT=setTimeout(()=>post({type:'sync',uid,name:S.name,data:packS(),at:Date.now()}),2500)}
-function applyPack(d){['k','x','srs','gp','pp','sp','day','adone','cert'].forEach(k=>{if(d[k]&&typeof d[k]=='object')S[k]=d[k]});
+function applyPack(d){S.ob={done:1,old:1};['k','x','srs','gp','pp','sp','day','adone','cert'].forEach(k=>{if(d[k]&&typeof d[k]=='object')S[k]=d[k]});
   S.seen={};(d.seen||[]).forEach(n=>S.seen[n]=1);if(d.goal)S.goal=d.goal;if(d.sbest)S.sbest=d.sbest;if(d.place)S.place=d.place;S.pub=d.pub||0;if(Array.isArray(d.h))S.h=d.h}
 async function restore(code){const r=await timeout(fetch(ENDPOINT+'?action=restore&uid='+encodeURIComponent(code)),15000),j=await r.json();
   if(!j||!j.ok||!j.data)throw new Error('notfound');applyPack(JSON.parse(j.data));S.uid=code;uid=code;S.name=String(j.name||S.name||'');save()}
@@ -3278,7 +3283,8 @@ function celebrate(pct){COMBO=0;const r=$('.res');if(r&&!r.querySelector('.masco
 
 
 /* ---------- first-time journey ---------- */
-if(S.ob==null)S.ob={s:0};
+if(S.ob==null)S.ob=S.name||S.h.length||Object.keys(S.k).length?{done:1,old:1}:{s:0};
+else if(!S.ob.done&&!S.ob.s&&!S.ob.w&&(S.h.length||Object.keys(S.k).length)){S.ob={done:1,old:1};save()}
 function obCard(){const o=S.ob;if(!o||o.hide||o.done)return '';
   const st3=S.sp.panda!=null,steps=[['🎈','5 كلمات: تكرار، جملة، تهجئة، ترتيب',o.s>=1],['⚡','تحدّي الصور: أسئلة متنوعة بمؤقّت',o.s>=2],['🐼','قصة الباندا الجائع',st3]],nx=steps.findIndex(x=>!x[2]);
   return `<div class="obc"><div class="obh">${mascot(nx==0?'happy':'cheer',nx==2?'book':'',72)}<div><b>${GX('رحلتك الأولى 🚀','رحلتكِ الأولى 🚀')}</b><small>3 تحدّيات ممتعة، حوالي 8 دقائق</small></div></div>
@@ -3512,7 +3518,21 @@ function confirmLeave(){return true}
 st.addEventListener('submit',async e=>{const f=e.target.closest('.umsg');if(!f)return;e.preventDefault();const t=f.querySelector('textarea').value.trim();if(!t)return;
   f.querySelector('button[type=submit]').disabled=true;const ok=await post({type:'msg',key:AKEY,uid:f.dataset.muid,text:t,at:Date.now()});toast(ok?'أُرسلت الرسالة ✓':'تعذّر الإرسال. تأكد من تحديث كود الجدول.');AD.open=f.dataset.muid;admin()});
 $('#alink').addEventListener('click',()=>{if(!S.name)return regView();stopTimers();R=null;LS=null;if(OWNER)go('admin');else{S.view='admin';header();adminLogin()}window.scrollTo({top:0})});
-$('#who').addEventListener('click',e=>{if(e.target.closest('[data-a=rename]')){R=null;LS=null;regView()}});
+$('#who').addEventListener('click',e=>{if(e.target.closest('[data-a=rename]')){R=null;LS=null;regView()}else if(e.target.closest('[data-a=users]')){stopTimers();R=null;LS=null;usersView()}});
+function usersView(){header();
+  const L=plist().map(k=>{let o={};try{o=k==SKEY?S:JSON.parse(localStorage.getItem(k)||'{}')}catch(e){}return {k,name:o.name||'',g:o.gender=='f'?'f':'m',n:Object.keys(o.k||{}).length,t:(o.h||[]).length}}).filter(p=>p.name||p.k==SKEY);
+  st.innerHTML=`<div class="panel" style="max-width:560px;margin:0 auto"><h2>👥 المستخدمون على هذا الجهاز</h2><p class="lead">اضغط على أي مستخدم للانتقال إليه. لكل مستخدم نتائجه وتقدّمه الخاص.</p>
+  <div class="ulist">${L.map(p=>`<div class="urow${p.k==SKEY?' cur':''}"><button class="upick" data-pk="${p.k}" ${p.k==SKEY?'disabled':''}>${mascot('happy','',54,p.g)}<span><b>${esc(p.name||'مستخدم جديد')}</b><small>${p.n} كلمة محفوظة · ${p.t} اختبار${p.k==SKEY?' · <b class="ucur">الحالي</b>':''}</small></span></button>${p.k!=SKEY?`<button class="udel" data-pdel="${p.k}" aria-label="حذف ${esc(p.name)} من هذا الجهاز">✕</button>`:''}</div>`).join('')}</div>
+  <button class="btn p wide" data-a="padd" style="margin-top:12px">➕ إضافة مستخدم جديد</button>
+  <p class="note">الحذف يزيل المستخدم من هذا الجهاز فقط، ونتائجه المحفوظة عند صاحب التطبيق تبقى.</p>
+  <button class="btn ghost wide" data-a="home" style="margin-top:8px">رجوع</button></div>`}
+function pSwitch(k){save();try{localStorage.setItem('v320_cur',k)}catch(e){}location.reload()}
+st.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-pk]')){e.stopPropagation();pSwitch(b.dataset.pk)}
+  else if(b=e.target.closest('[data-pdel]')){e.stopPropagation();const k=b.dataset.pdel;if(k==SKEY)return;if(!confirm('حذف هذا المستخدم من هذا الجهاز؟'))return;try{localStorage.removeItem(k);localStorage.setItem('v320_list',JSON.stringify(plist().filter(x=>x!=k)))}catch(e){}usersView()}
+  else if(e.target.closest('[data-a=users2]')){e.stopPropagation();usersView()}
+  else if(e.target.closest('[data-a=padd]')){e.stopPropagation();const k='v320_p'+Date.now().toString(36);try{localStorage.setItem('v320_list',JSON.stringify(plist().concat(k)))}catch(e){}pSwitch(k)}
+},true);
 st.addEventListener('click',e=>{
   const sb=e.target.closest('[data-say]');if(sb){e.stopPropagation();sb.classList.remove('on');void sb.offsetWidth;sb.classList.add('on');say(sb.dataset.say);return}
   if(gClick(e))return;
