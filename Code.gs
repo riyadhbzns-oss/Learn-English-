@@ -2,6 +2,50 @@ const ADMIN_KEY = 'CHANGE-ME-123';
 // إذا كان عندك جدول نتائج قديم: ضع معرّفه هنا (الجزء بين /d/ و /edit في رابط الجدول)
 const SHEET_ID = '';
 
+// استرجاع البيانات القديمة: شغّل هذه الدالة مرة واحدة من المحرر (اختر linkOldData ثم Run)
+// تبحث عن كل جداول «نتائج تعلّم الإنجليزية» في Drive، تختار أكبرها، وتدمج فيه بيانات الجداول الأخرى بدون تكرار
+function linkOldData() {
+  const files = DriveApp.getFilesByName('نتائج تعلّم الإنجليزية'), books = [];
+  while (files.hasNext()) {
+    const f = files.next();
+    if (f.isTrashed && f.isTrashed()) continue;
+    try {
+      const ss = SpreadsheetApp.openById(f.getId()), r = ss.getSheetByName('النتائج'), p = ss.getSheetByName('التقدم');
+      books.push({ ss: ss, id: f.getId(), n: (r ? r.getLastRow() - 1 : 0) + (p ? p.getLastRow() - 1 : 0) });
+    } catch (err) {}
+  }
+  if (!books.length) { Logger.log('لم أجد أي جدول باسم نتائج تعلّم الإنجليزية'); return; }
+  books.sort((a, b) => b.n - a.n);
+  const main = books[0];
+  PropertiesService.getScriptProperties().setProperty('SID', main.id);
+  let added = 0, prog = 0;
+  const rm = results_();
+  const seen = {};
+  rm.getDataRange().getValues().forEach(r => seen[r[2] + '|' + r[1] + '|' + r[12]] = 1);
+  const pm = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']), pv = pm.getDataRange().getValues(), pidx = {};
+  pv.forEach((r, i) => { if (i) pidx[String(r[0])] = i; });
+  books.slice(1).forEach(b => {
+    const r = b.ss.getSheetByName('النتائج');
+    if (r) r.getDataRange().getValues().slice(1).forEach(row => {
+      const k = row[2] + '|' + row[1] + '|' + row[12];
+      if (!seen[k]) { seen[k] = 1; rm.appendRow(row); added++; }
+    });
+    const p = b.ss.getSheetByName('التقدم');
+    if (p) p.getDataRange().getValues().slice(1).forEach(row => {
+      const id = String(row[0]); if (!id) return;
+      if (pidx[id] == null) { pm.appendRow(row); pidx[id] = pm.getLastRow() - 1; prog++; }
+      else {
+        const cur = pm.getRange(pidx[id] + 1, 1, 1, 4).getValues()[0];
+        const tm = v => (v && v.getTime) ? v.getTime() : 0;
+        if (tm(row[3]) > tm(cur[3])) { pm.getRange(pidx[id] + 1, 1, 1, 4).setValues([row]); prog++; }
+      }
+    });
+  });
+  CacheService.getScriptCache().removeAll(['board', 'cfg']);
+  Logger.log('تم الربط بالجدول: ' + main.ss.getUrl());
+  Logger.log('عدد الجداول التي وُجدت: ' + books.length + ' | نتائج مدموجة: ' + added + ' | تقدّم مدموج: ' + prog);
+}
+
 function setup() {
   Logger.log('جدول النتائج: ' + book_().getUrl());
 }

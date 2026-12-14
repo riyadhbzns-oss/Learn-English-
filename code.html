@@ -1,11 +1,55 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noai, noimageai, noarchive"><title>كود Apps Script</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7f6;color:#123}.top{position:sticky;top:0;background:#127C82;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 button{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:14px;padding:12px 20px;background:#F2B05E;color:#222}pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font-size:12px;background:#fff;margin:12px;padding:12px;border-radius:12px}p{margin:12px 16px;line-height:1.7}</style></head><body>
-<div class="top"><b>كود Apps Script (215 سطر)</b><button id="c">📋 نسخ الكود</button></div>
+<div class="top"><b>كود Apps Script (259 سطر)</b><button id="c">📋 نسخ الكود</button></div>
 <p>1) اضغط «نسخ الكود». 2) في Apps Script اضغط داخل الكود، ثم حدّد الكل واحذفه، والصق. 3) تأكد أن آخر سطر هو <code>}</code> بعد <code>function out_</code>. 4) غيّر كلمة المرور في السطر الأول ثم احفظ وانشر New version.</p>
 <pre id="k">const ADMIN_KEY = &#x27;CHANGE-ME-123&#x27;;
 // إذا كان عندك جدول نتائج قديم: ضع معرّفه هنا (الجزء بين /d/ و /edit في رابط الجدول)
 const SHEET_ID = &#x27;&#x27;;
+
+// استرجاع البيانات القديمة: شغّل هذه الدالة مرة واحدة من المحرر (اختر linkOldData ثم Run)
+// تبحث عن كل جداول «نتائج تعلّم الإنجليزية» في Drive، تختار أكبرها، وتدمج فيه بيانات الجداول الأخرى بدون تكرار
+function linkOldData() {
+  const files = DriveApp.getFilesByName(&#x27;نتائج تعلّم الإنجليزية&#x27;), books = [];
+  while (files.hasNext()) {
+    const f = files.next();
+    if (f.isTrashed &amp;&amp; f.isTrashed()) continue;
+    try {
+      const ss = SpreadsheetApp.openById(f.getId()), r = ss.getSheetByName(&#x27;النتائج&#x27;), p = ss.getSheetByName(&#x27;التقدم&#x27;);
+      books.push({ ss: ss, id: f.getId(), n: (r ? r.getLastRow() - 1 : 0) + (p ? p.getLastRow() - 1 : 0) });
+    } catch (err) {}
+  }
+  if (!books.length) { Logger.log(&#x27;لم أجد أي جدول باسم نتائج تعلّم الإنجليزية&#x27;); return; }
+  books.sort((a, b) =&gt; b.n - a.n);
+  const main = books[0];
+  PropertiesService.getScriptProperties().setProperty(&#x27;SID&#x27;, main.id);
+  let added = 0, prog = 0;
+  const rm = results_();
+  const seen = {};
+  rm.getDataRange().getValues().forEach(r =&gt; seen[r[2] + &#x27;|&#x27; + r[1] + &#x27;|&#x27; + r[12]] = 1);
+  const pm = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]), pv = pm.getDataRange().getValues(), pidx = {};
+  pv.forEach((r, i) =&gt; { if (i) pidx[String(r[0])] = i; });
+  books.slice(1).forEach(b =&gt; {
+    const r = b.ss.getSheetByName(&#x27;النتائج&#x27;);
+    if (r) r.getDataRange().getValues().slice(1).forEach(row =&gt; {
+      const k = row[2] + &#x27;|&#x27; + row[1] + &#x27;|&#x27; + row[12];
+      if (!seen[k]) { seen[k] = 1; rm.appendRow(row); added++; }
+    });
+    const p = b.ss.getSheetByName(&#x27;التقدم&#x27;);
+    if (p) p.getDataRange().getValues().slice(1).forEach(row =&gt; {
+      const id = String(row[0]); if (!id) return;
+      if (pidx[id] == null) { pm.appendRow(row); pidx[id] = pm.getLastRow() - 1; prog++; }
+      else {
+        const cur = pm.getRange(pidx[id] + 1, 1, 1, 4).getValues()[0];
+        const tm = v =&gt; (v &amp;&amp; v.getTime) ? v.getTime() : 0;
+        if (tm(row[3]) &gt; tm(cur[3])) { pm.getRange(pidx[id] + 1, 1, 1, 4).setValues([row]); prog++; }
+      }
+    });
+  });
+  CacheService.getScriptCache().removeAll([&#x27;board&#x27;, &#x27;cfg&#x27;]);
+  Logger.log(&#x27;تم الربط بالجدول: &#x27; + main.ss.getUrl());
+  Logger.log(&#x27;عدد الجداول التي وُجدت: &#x27; + books.length + &#x27; | نتائج مدموجة: &#x27; + added + &#x27; | تقدّم مدموج: &#x27; + prog);
+}
 
 function setup() {
   Logger.log(&#x27;جدول النتائج: &#x27; + book_().getUrl());
