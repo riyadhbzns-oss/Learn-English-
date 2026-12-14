@@ -2209,7 +2209,7 @@ function distract(x,k){return shuf(W.filter(y=>y.n!==x.n&&!y.t.some(t=>x.t.inclu
 function prog(){const k=Object.keys(S.k).length;$('#pt').textContent=`حفظت ${k} من ${TOTAL}`;$('#pb').style.width=(k/TOTAL*100)+'%'}
 
 /* ---------- shared data (standalone: Google Sheets) ---------- */
-const ENDPOINT='https://script.google.com/macros/s/AKfycbzzlj4assOre64QsolgPb9hILA5YWvAcxXRobDXFu1jGEwD21t7sSAD5FxYaap6qWY39A/exec'.startsWith('https://')?'https://script.google.com/macros/s/AKfycbzzlj4assOre64QsolgPb9hILA5YWvAcxXRobDXFu1jGEwD21t7sSAD5FxYaap6qWY39A/exec':'';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyLnu10lF6FbPBkFnNHtVWDV2mtT1pFcqNHs-uEyE0N7L0avro_BEarLwUQpJO0zN4rBg/exec'.startsWith('https://')?'https://script.google.com/macros/s/AKfycbyLnu10lF6FbPBkFnNHtVWDV2mtT1pFcqNHs-uEyE0N7L0avro_BEarLwUQpJO0zN4rBg/exec':'';
 let LASTMSGS={},LASTASSIGNS=[],SHEET_URL='',uid=null,OWNER=false,ONLINE=!!ENDPOINT,ME=null,AKEY='';
 const CK='lu_'+SKEY,getCk=()=>{const m=document.cookie.match(new RegExp('(?:^|; )'+CK+'=([^;]*)'));return m?decodeURIComponent(m[1]):''};
 const setCk=v=>{try{document.cookie=CK+'='+encodeURIComponent(v)+';max-age=34560000;path=/;SameSite=Lax'+(location.protocol=='https:'?';Secure':'')}catch(e){}};
