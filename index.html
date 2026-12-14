@@ -2857,20 +2857,30 @@ function tagA(a){if(TAG.review){a.group='مراجعة ذكية';a.modes=['review
 
 /* ---- speech recognition ---- */
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1),STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+let REC=null;
 function hear(){return new Promise((res,rej)=>{if(!SRC)return rej('na');let r;try{r=new SRC()}catch(e){return rej('na')}
-  r.lang='en-US';r.interimResults=false;r.maxAlternatives=5;let done=false;
-  r.onresult=e=>{done=true;res([...e.results[0]].map(a=>a.transcript))};r.onerror=e=>{if(!done){done=true;rej(e.error||'err')}};r.onend=()=>{if(!done)rej('no-speech')};
-  try{speechSynthesis.cancel()}catch(e){}try{r.start()}catch(e){rej('err')}})}
+  REC=r;r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;let done=false,last=[],wd=null,heardAny=false;
+  const fin=(ok,v)=>{if(done)return;done=true;clearTimeout(wd);REC=null;try{r.abort()}catch(e){}ok?res(v):rej(v)};
+  r.onresult=e=>{heardAny=true;const R0=e.results[e.results.length-1],alts=[...R0].map(a=>a.transcript).filter(Boolean);if(alts.length)last=alts;if(R0.isFinal)fin(true,last)};
+  r.onerror=e=>fin(false,e.error||'err');
+  r.onend=()=>last.length?fin(true,last):fin(false,'no-speech');
+  r.onspeechend=()=>{setTimeout(()=>{if(!done){try{r.stop()}catch(e){}}},700)};
+  wd=setTimeout(()=>{try{r.stop()}catch(e){}setTimeout(()=>last.length?fin(true,last):fin(false,heardAny?'no-speech':'timeout'),1200)},7000);
+  try{speechSynthesis.cancel()}catch(e){}
+  setTimeout(()=>{if(done)return;try{r.start()}catch(e){fin(false,'err')}},IOS?350:0)})}
+function stopHear(){if(REC){try{REC.stop()}catch(e){}}}
 const norm=t=>String(t).toLowerCase().replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
 function judge(target,alts){const T=norm(target);let best={sc:0,heard:alts[0]||''};alts.forEach(a=>{const H=norm(a),hit=T.filter(w=>H.includes(w)).length,sc=T.length?hit/T.length:0;if(sc>best.sc)best={sc,heard:a}});return best}
 const micBtn=(target,id)=>SRC?`<button class="mic" data-mic="${esc(target)}" data-mid="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>انطقها</span></button><div class="micres" id="mr-${id}" aria-live="polite"></div>`:'';
 async function micTap(b){
+  if(b.classList.contains('rec')){stopHear();return}
   const target=b.dataset.mic,out=$('#mr-'+b.dataset.mid),lab=b.querySelector('span');
-  b.classList.add('rec');lab.textContent='أستمع…';if(out)out.textContent='';
+  b.classList.add('rec');lab.textContent='أستمع… (اضغط للإيقاف)';if(out)out.textContent='';
   try{const alts=await hear(),j=judge(target,alts),ok=j.sc>=.8;
     if(out){out.className='micres '+(ok?'ok':'bad');out.innerHTML=`${ok?'✓ نطق ممتاز!':j.sc>=.5?'قريب! حاول مرة أخرى.':'✗ حاول مرة أخرى.'} <span class="miss">سمعت: <span class="en">${esc(j.heard)}</span></span>`}
     if(ok){cheer(1);activity(1);if(LS&&LS.steps[LS.s]=='speak')LS.spk=(LS.spk||0)+1}
-  }catch(e){if(out){out.className='micres bad';out.textContent=e=='not-allowed'||e=='service-not-allowed'?'اسمح للمتصفح باستخدام المايكروفون ثم حاول مرة أخرى.':e=='na'?'متصفحك لا يدعم التعرف على الصوت.':'لم أسمع شيئاً، اضغط وتكلّم بوضوح.'}}
+  }catch(e){if(out){out.className='micres bad';out.textContent=e=='not-allowed'||e=='service-not-allowed'?'اسمح للمتصفح باستخدام المايكروفون ثم حاول مرة أخرى.':e=='na'?'متصفحك لا يدعم التعرف على الصوت.':(e=='timeout'||e=='audio-capture'||e=='err')&&IOS&&STANDALONE?'المايكروفون لا يعمل في التطبيق المثبّت على الآيفون. افتح الرابط في Safari لاختبار النطق، أو اضغط «التالي».':e=='timeout'?'لم يصل صوت. تأكد من إذن المايكروفون ثم اضغط وانطق مباشرة.':'لم أسمع شيئاً، اضغط وتكلّم بوضوح.'}}
   b.classList.remove('rec');lab.textContent='انطقها';
 }
 
