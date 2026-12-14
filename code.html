@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>كود Apps Script</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noai, noimageai, noarchive"><title>كود Apps Script</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7f6;color:#123}.top{position:sticky;top:0;background:#127C82;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 button{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:14px;padding:12px 20px;background:#F2B05E;color:#222}pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font-size:12px;background:#fff;margin:12px;padding:12px;border-radius:12px}p{margin:12px 16px;line-height:1.7}</style></head><body>
-<div class="top"><b>كود Apps Script (177 سطر)</b><button id="c">📋 نسخ الكود</button></div>
+<div class="top"><b>كود Apps Script (215 سطر)</b><button id="c">📋 نسخ الكود</button></div>
 <p>1) اضغط «نسخ الكود». 2) في Apps Script اضغط داخل الكود، ثم حدّد الكل واحذفه، والصق. 3) تأكد أن آخر سطر هو <code>}</code> بعد <code>function out_</code>. 4) غيّر كلمة المرور في السطر الأول ثم احفظ وانشر New version.</p>
 <pre id="k">const ADMIN_KEY = &#x27;CHANGE-ME-123&#x27;;
 // إذا كان عندك جدول نتائج قديم: ضع معرّفه هنا (الجزء بين /d/ و /edit في رابط الجدول)
@@ -11,13 +11,27 @@ function setup() {
   Logger.log(&#x27;جدول النتائج: &#x27; + book_().getUrl());
 }
 
+// حماية كلمة المرور: بعد 10 محاولات خاطئة خلال 10 دقائق تُقفل أوامر المسؤول 10 دقائق
+function keyOk_(k) {
+  const cache = CacheService.getScriptCache(), bad = Number(cache.get(&#x27;badkey&#x27;) || 0);
+  if (bad &gt;= 10) return false;
+  if (String(k || &#x27;&#x27;) === ADMIN_KEY) return true;
+  cache.put(&#x27;badkey&#x27;, String(bad + 1), 600);
+  Utilities.sleep(1200);
+  return false;
+}
+
 function doPost(e) {
-  const d0 = JSON.parse(e.postData.contents || &#x27;{}&#x27;);
+  let d0 = {};
+  try { d0 = JSON.parse((e.postData &amp;&amp; e.postData.contents) || &#x27;{}&#x27;); } catch (err) { return out_({ ok: false }); }
+  const t0 = String(d0.type || &#x27;&#x27;);
+  // تسجيل النتائج لا يحتاج قفلاً (appendRow آمن مع التزامن) فيبقى سريعاً مع كثرة المستخدمين
+  const needLock = [&#x27;sync&#x27;, &#x27;config&#x27;, &#x27;deluser&#x27;, &#x27;msg&#x27;, &#x27;unmsg&#x27;, &#x27;assign&#x27;, &#x27;unassign&#x27;].indexOf(t0) &gt;= 0;
   const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  if (needLock &amp;&amp; !lock.tryLock(20000)) return out_({ ok: false, error: &#x27;busy&#x27; });
   try {
     const d = d0;
-    const t = String(d.type || &#x27;&#x27;);
+    const t = t0;
     if (t === &#x27;sync&#x27;) {
       const sh = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]);
       const uid = c_(d.uid), data = String(d.data || &#x27;&#x27;).slice(0, 49000);
@@ -28,12 +42,15 @@ function doPost(e) {
       return out_({ ok: true });
     }
     if (t === &#x27;config&#x27;) {
-      if (String(d.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
-      PropertiesService.getScriptProperties().setProperty(&#x27;CFG&#x27;, JSON.stringify(d.cfg || {}).slice(0, 8500));
+      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
+      const cj = JSON.stringify(d.cfg || {});
+      if (cj.length &gt; 8500) return out_({ ok: false, error: &#x27;big&#x27; });
+      PropertiesService.getScriptProperties().setProperty(&#x27;CFG&#x27;, cj);
+      CacheService.getScriptCache().remove(&#x27;cfg&#x27;);
       return out_({ ok: true });
     }
     if (t === &#x27;deluser&#x27;) {
-      if (String(d.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
+      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
       const id = String(d.uid || &#x27;&#x27;);
       if (!id) return out_({ ok: false });
       const sh = results_(), v = sh.getDataRange().getValues();
@@ -47,14 +64,14 @@ function doPost(e) {
       return out_({ ok: true });
     }
     if (t === &#x27;msg&#x27; || t === &#x27;unmsg&#x27;) {
-      if (String(d.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
+      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
       const sh = tab_(&#x27;الرسائل&#x27;, [&#x27;المعرّف&#x27;, &#x27;الرسالة&#x27;, &#x27;التاريخ&#x27;, &#x27;ts&#x27;]), v = sh.getDataRange().getValues();
       for (let r = v.length - 1; r &gt;= 1; r--) if (String(v[r][0]) === String(d.uid)) sh.deleteRow(r + 1);
       if (t === &#x27;msg&#x27;) sh.appendRow([c_(d.uid), c_(String(d.text || &#x27;&#x27;).slice(0, 300)), new Date(), Number(d.at) || Date.now()]);
       return out_({ ok: true });
     }
     if (t === &#x27;assign&#x27; || t === &#x27;unassign&#x27;) {
-      if (String(d.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
+      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
       const sh = tab_(&#x27;الواجبات&#x27;, [&#x27;المعرّف&#x27;, &#x27;العنوان&#x27;, &#x27;المحتوى&#x27;, &#x27;العدد&#x27;, &#x27;الصعوبة&#x27;, &#x27;آخر موعد&#x27;, &#x27;نشط&#x27;, &#x27;أُنشئ&#x27;]);
       if (t === &#x27;assign&#x27;) {
         sh.appendRow([c_(d.id), c_(d.title), c_(d.src), Number(d.n) || 10, c_(d.lv), c_(d.due), true, new Date()]);
@@ -64,6 +81,15 @@ function doPost(e) {
       }
       return out_({ ok: true });
     }
+    if ([&#x27;attempt&#x27;, &#x27;join&#x27;, &#x27;pub&#x27;].indexOf(t) &lt; 0 || !d.uid) return out_({ ok: false });
+    if (d.pct != null &amp;&amp; !(Number(d.pct) &gt;= 0 &amp;&amp; Number(d.pct) &lt;= 100)) return out_({ ok: false });
+    if (d.total != null &amp;&amp; !(Number(d.total) &gt;= 0 &amp;&amp; Number(d.total) &lt;= 200)) return out_({ ok: false });
+    if (d.correct != null &amp;&amp; !(Number(d.correct) &gt;= 0 &amp;&amp; Number(d.correct) &lt;= Number(d.total || 200))) return out_({ ok: false });
+    if (t === &#x27;attempt&#x27; &amp;&amp; d.at) {
+      const ck = CacheService.getScriptCache(), dk = &#x27;a:&#x27; + String(d.uid).slice(0, 40) + &#x27;:&#x27; + Number(d.at);
+      if (ck.get(dk)) return out_({ ok: true, dup: 1 });
+      ck.put(dk, &#x27;1&#x27;, 21600);
+    }
     results_().appendRow([
       new Date(), c_(t), c_(d.uid), c_(String(d.name || &#x27;&#x27;).slice(0, 60)),
       d.pct != null ? Number(d.pct) : &#x27;&#x27;, d.correct != null ? Number(d.correct) : &#x27;&#x27;, d.total != null ? Number(d.total) : &#x27;&#x27;,
@@ -71,17 +97,22 @@ function doPost(e) {
       d.secs != null ? Number(d.secs) : &#x27;&#x27;, c_(Array.isArray(d.wrong) ? d.wrong.join(&#x27; | &#x27;) : &#x27;&#x27;), Number(d.at) || Date.now(),
       d.topics ? c_(JSON.stringify(d.topics)) : &#x27;&#x27;, c_(d.assign), d.pub ? 1 : &#x27;&#x27;
     ]);
+    if (t === &#x27;attempt&#x27; || t === &#x27;pub&#x27;) CacheService.getScriptCache().remove(&#x27;board&#x27;);
     return out_({ ok: true });
-  } finally { lock.releaseLock(); }
+  } finally { if (needLock) lock.releaseLock(); }
 }
 
 function doGet(e) {
   const p = e.parameter || {};
   const a = p.action || &#x27;list&#x27;;
   if (a === &#x27;config&#x27;) {
+    const cc = CacheService.getScriptCache().get(&#x27;cfg&#x27;);
+    if (cc) return ContentService.createTextOutput(cc).setMimeType(ContentService.MimeType.JSON);
     let cfg = {};
     try { cfg = JSON.parse(PropertiesService.getScriptProperties().getProperty(&#x27;CFG&#x27;) || &#x27;{}&#x27;); } catch (err) {}
-    return out_({ ok: true, cfg: cfg });
+    const body = JSON.stringify({ ok: true, cfg: cfg });
+    try { CacheService.getScriptCache().put(&#x27;cfg&#x27;, body, 300); } catch (err) {}
+    return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
   }
   if (a === &#x27;msg&#x27;) {
     const m = msgs_()[String(p.uid || &#x27;&#x27;)];
@@ -110,7 +141,7 @@ function doGet(e) {
     for (let r = 1; r &lt; v.length; r++) if (String(v[r][0]) === String(p.uid || &#x27;&#x27;) &amp;&amp; p.uid) return out_({ ok: true, name: v[r][1], data: v[r][2] });
     return out_({ ok: false });
   }
-  if ((p.key || &#x27;&#x27;) !== ADMIN_KEY) return out_({ ok: false, error: &#x27;key&#x27; });
+  if (!keyOk_(p.key)) return out_({ ok: false, error: &#x27;key&#x27; });
   return out_({ ok: true, rows: rows_(), assigns: assigns_(), msgs: msgs_(), url: book_().getUrl() });
 }
 
@@ -141,15 +172,22 @@ function assigns_() {
 }
 
 function board_(uid) {
+  const cache = CacheService.getScriptCache();
+  let all = null;
+  try { all = JSON.parse(cache.get(&#x27;board&#x27;) || &#x27;null&#x27;); } catch (err) {}
+  if (!all) { all = boardAll_(); try { cache.put(&#x27;board&#x27;, JSON.stringify(all), 60); } catch (err) {} }
+  const top = all.slice(0, 50).map(x =&gt; ({ name: x.n, pts: x.p, me: x.u === uid }));
+  let rank = -1; for (let i = 0; i &lt; all.length; i++) if (all[i].u === uid) { rank = i; break; }
+  return { ok: true, top: top, me: rank &gt;= 0 ? { rank: rank + 1, pts: all[rank].p } : null };
+}
+
+function boardAll_() {
   const since = Date.now() - 7 * 864e5, pts = {}, names = {}, pub = {};
   rows_().forEach(r =&gt; {
     if (r.type === &#x27;attempt&#x27; &amp;&amp; r.at &gt;= since) { pts[r.uid] = (pts[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; if (r.pub) pub[r.uid] = 1; }
     if (r.type === &#x27;pub&#x27;) pub[r.uid] = r.pub ? 1 : 0;
   });
-  const all = Object.keys(pts).sort((a, b) =&gt; pts[b] - pts[a]);
-  const top = all.slice(0, 50).map(u =&gt; ({ name: names[u], pts: pts[u], me: u === uid }));
-  const rank = all.indexOf(uid);
-  return { ok: true, top: top, me: rank &gt;= 0 ? { rank: rank + 1, pts: pts[uid] } : null };
+  return Object.keys(pts).sort((a, b) =&gt; pts[b] - pts[a]).slice(0, 2000).map(u =&gt; ({ u: u, n: names[u], p: pts[u] }));
 }
 
 function norm_(v) { return String(v == null ? &#x27;&#x27; : v).replace(/^&#x27;/, &#x27;&#x27;).trim().replace(/\s+/g, &#x27; &#x27;).replace(/[أإآ]/g, &#x27;ا&#x27;).replace(/ة$/g, &#x27;ه&#x27;).replace(/ى/g, &#x27;ي&#x27;).toLowerCase(); }

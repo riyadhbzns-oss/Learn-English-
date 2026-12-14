@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noai, noimageai, noarchive">
+<meta name="googlebot" content="noarchive">
 <meta name="theme-color" content="#0F6B70">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -2216,9 +2218,18 @@ setCk(S.uid);try{navigator.storage&&navigator.storage.persist&&navigator.storage
 uid=S.uid;
 try{AKEY=localStorage.getItem('v320k')||''}catch(e){}
 OWNER=!!AKEY;
+const OBX='v320o',OBT={attempt:1,join:1,pub:1,sync:1};
+const obGet=()=>{try{const a=JSON.parse(localStorage.getItem(OBX)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}},obSet=a=>{try{localStorage.setItem(OBX,JSON.stringify(a.slice(-60)))}catch(e){}};
+function enqueue(o){let q=obGet();if(o.type=='sync')q=q.filter(x=>!(x.type=='sync'&&x.uid==o.uid));q.push(o);obSet(q)}
+let FLUSHING=false;async function flushOutbox(){if(FLUSHING||!ENDPOINT||!navigator.onLine&&navigator.onLine!==undefined)return;const q=obGet();if(!q.length)return;FLUSHING=true;
+  const left=[];for(const o of q){let ok=false;try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o)}),20000);ok=r.ok}catch(e){}if(!ok)left.push(o)}
+  const now=obGet().filter(x=>!q.includes(x)&&!q.some(y=>JSON.stringify(y)==JSON.stringify(x)));obSet(left.concat(now));FLUSHING=false}
+addEventListener('online',()=>flushOutbox());setInterval(()=>flushOutbox(),60000);setTimeout(()=>flushOutbox(),4000);
 async function post(o,ka){
   if(!ENDPOINT)return false;
-  try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o),keepalive:!!ka}),15000);return r.ok}catch(e){return false}
+  let ok=false;for(let t=0;t<2&&!ok;t++){try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o),keepalive:!!ka}),t?20000:15000);ok=r.ok}catch(e){}if(ka)break}
+  if(!ok&&OBT[o.type])enqueue(o);else if(ok&&obGet().length)flushOutbox();
+  return ok
 }
 async function connect(){ME=S.name?{name:S.name}:null}
 async function register(name){S.name=name;save();ME={name};post({type:'join',uid,name,gender:S.gender||'',at:Date.now()})}
@@ -2808,7 +2819,7 @@ async function gFinish(){
    <div class="row3"><button class="btn p" data-a="gagain">الإعادة بنفس الإعدادات</button><button class="btn" data-a="gpanel">اختبار جديد</button><button class="btn" data-a="glist">دروس القواعد</button></div></div>`;
   celebrate(pct);
   if(TAG.ob){S.ob.s=Math.max(S.ob.s,2);save();const b=$('.res .row3');if(b)b.insertAdjacentHTML('beforebegin',`<div class="row2 one"><button class="btn p" data-a="obgo">الخطوة الأخيرة: قصة الباندا 🐼</button></div>`)}
-  const ok=await saveAttempt(a);const sv=$('#sv');if(sv)sv.textContent=ok?'حُفظت النتيجة ✓':'حُفظت النتيجة على هذا الجهاز فقط.';
+  const ok=await saveAttempt(a);const sv=$('#sv');if(sv)sv.textContent=ok?'حُفظت النتيجة ✓':'حُفظت النتيجة على جهازك، وستُرسل تلقائياً عند توفر الاتصال.';
 }
 let GLAST=null;
 function gClick(e){
@@ -3511,7 +3522,7 @@ async function finish(){
   if(TAG.ob){S.ob.s=Math.max(S.ob.s,2);save();const b=$('.res .row3');if(b)b.insertAdjacentHTML('beforebegin',`<div class="row2 one"><button class="btn p" data-a="obgo">الخطوة الأخيرة: قصة الباندا 🐼</button></div>`)}
   const ok=await saveAttempt(a);
   if(!ok){const box=$('.res .row3');if(box){box.insertAdjacentHTML('beforebegin',`<div class="row2 one"><button class="btn y" data-a="copyres">نسخ النتيجة لإرسالها</button></div>`);LASTRES=`اختبار تعلّم الإنجليزية\nالاسم: ${S.name}\nالنتيجة: ${a.correct}/${a.total} (${a.pct}%) · ${rate(a.pct)}\nالأنواع: ${modesLabel(a)} · المستوى: ${LV[a.level]||''}\nالكلمات: ${a.group}\nالتاريخ: ${fmtD(a.at)}`}}
-  const sv=$('#sv');if(sv)sv.textContent=ok?'حُفظت النتيجة ✓':ONLINE?'تعذّر حفظ النتيجة في التطبيق، وحُفظت على هذا الجهاز.':'حُفظت النتيجة على هذا الجهاز فقط.';
+  const sv=$('#sv');if(sv)sv.textContent=ok?'حُفظت النتيجة ✓':ONLINE?'حُفظت النتيجة على جهازك، وستُرسل تلقائياً عند توفر الاتصال.':'حُفظت النتيجة على هذا الجهاز فقط.';
 }
 
 /* ---------- my results ---------- */

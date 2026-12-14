@@ -6,13 +6,27 @@ function setup() {
   Logger.log('جدول النتائج: ' + book_().getUrl());
 }
 
+// حماية كلمة المرور: بعد 10 محاولات خاطئة خلال 10 دقائق تُقفل أوامر المسؤول 10 دقائق
+function keyOk_(k) {
+  const cache = CacheService.getScriptCache(), bad = Number(cache.get('badkey') || 0);
+  if (bad >= 10) return false;
+  if (String(k || '') === ADMIN_KEY) return true;
+  cache.put('badkey', String(bad + 1), 600);
+  Utilities.sleep(1200);
+  return false;
+}
+
 function doPost(e) {
-  const d0 = JSON.parse(e.postData.contents || '{}');
+  let d0 = {};
+  try { d0 = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (err) { return out_({ ok: false }); }
+  const t0 = String(d0.type || '');
+  // تسجيل النتائج لا يحتاج قفلاً (appendRow آمن مع التزامن) فيبقى سريعاً مع كثرة المستخدمين
+  const needLock = ['sync', 'config', 'deluser', 'msg', 'unmsg', 'assign', 'unassign'].indexOf(t0) >= 0;
   const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  if (needLock && !lock.tryLock(20000)) return out_({ ok: false, error: 'busy' });
   try {
     const d = d0;
-    const t = String(d.type || '');
+    const t = t0;
     if (t === 'sync') {
       const sh = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']);
       const uid = c_(d.uid), data = String(d.data || '').slice(0, 49000);
@@ -23,12 +37,15 @@ function doPost(e) {
       return out_({ ok: true });
     }
     if (t === 'config') {
-      if (String(d.key || '') !== ADMIN_KEY) return out_({ ok: false, error: 'key' });
-      PropertiesService.getScriptProperties().setProperty('CFG', JSON.stringify(d.cfg || {}).slice(0, 8500));
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
+      const cj = JSON.stringify(d.cfg || {});
+      if (cj.length > 8500) return out_({ ok: false, error: 'big' });
+      PropertiesService.getScriptProperties().setProperty('CFG', cj);
+      CacheService.getScriptCache().remove('cfg');
       return out_({ ok: true });
     }
     if (t === 'deluser') {
-      if (String(d.key || '') !== ADMIN_KEY) return out_({ ok: false, error: 'key' });
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
       const id = String(d.uid || '');
       if (!id) return out_({ ok: false });
       const sh = results_(), v = sh.getDataRange().getValues();
@@ -42,14 +59,14 @@ function doPost(e) {
       return out_({ ok: true });
     }
     if (t === 'msg' || t === 'unmsg') {
-      if (String(d.key || '') !== ADMIN_KEY) return out_({ ok: false, error: 'key' });
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
       const sh = tab_('الرسائل', ['المعرّف', 'الرسالة', 'التاريخ', 'ts']), v = sh.getDataRange().getValues();
       for (let r = v.length - 1; r >= 1; r--) if (String(v[r][0]) === String(d.uid)) sh.deleteRow(r + 1);
       if (t === 'msg') sh.appendRow([c_(d.uid), c_(String(d.text || '').slice(0, 300)), new Date(), Number(d.at) || Date.now()]);
       return out_({ ok: true });
     }
     if (t === 'assign' || t === 'unassign') {
-      if (String(d.key || '') !== ADMIN_KEY) return out_({ ok: false, error: 'key' });
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
       const sh = tab_('الواجبات', ['المعرّف', 'العنوان', 'المحتوى', 'العدد', 'الصعوبة', 'آخر موعد', 'نشط', 'أُنشئ']);
       if (t === 'assign') {
         sh.appendRow([c_(d.id), c_(d.title), c_(d.src), Number(d.n) || 10, c_(d.lv), c_(d.due), true, new Date()]);
@@ -59,6 +76,15 @@ function doPost(e) {
       }
       return out_({ ok: true });
     }
+    if (['attempt', 'join', 'pub'].indexOf(t) < 0 || !d.uid) return out_({ ok: false });
+    if (d.pct != null && !(Number(d.pct) >= 0 && Number(d.pct) <= 100)) return out_({ ok: false });
+    if (d.total != null && !(Number(d.total) >= 0 && Number(d.total) <= 200)) return out_({ ok: false });
+    if (d.correct != null && !(Number(d.correct) >= 0 && Number(d.correct) <= Number(d.total || 200))) return out_({ ok: false });
+    if (t === 'attempt' && d.at) {
+      const ck = CacheService.getScriptCache(), dk = 'a:' + String(d.uid).slice(0, 40) + ':' + Number(d.at);
+      if (ck.get(dk)) return out_({ ok: true, dup: 1 });
+      ck.put(dk, '1', 21600);
+    }
     results_().appendRow([
       new Date(), c_(t), c_(d.uid), c_(String(d.name || '').slice(0, 60)),
       d.pct != null ? Number(d.pct) : '', d.correct != null ? Number(d.correct) : '', d.total != null ? Number(d.total) : '',
@@ -66,17 +92,22 @@ function doPost(e) {
       d.secs != null ? Number(d.secs) : '', c_(Array.isArray(d.wrong) ? d.wrong.join(' | ') : ''), Number(d.at) || Date.now(),
       d.topics ? c_(JSON.stringify(d.topics)) : '', c_(d.assign), d.pub ? 1 : ''
     ]);
+    if (t === 'attempt' || t === 'pub') CacheService.getScriptCache().remove('board');
     return out_({ ok: true });
-  } finally { lock.releaseLock(); }
+  } finally { if (needLock) lock.releaseLock(); }
 }
 
 function doGet(e) {
   const p = e.parameter || {};
   const a = p.action || 'list';
   if (a === 'config') {
+    const cc = CacheService.getScriptCache().get('cfg');
+    if (cc) return ContentService.createTextOutput(cc).setMimeType(ContentService.MimeType.JSON);
     let cfg = {};
     try { cfg = JSON.parse(PropertiesService.getScriptProperties().getProperty('CFG') || '{}'); } catch (err) {}
-    return out_({ ok: true, cfg: cfg });
+    const body = JSON.stringify({ ok: true, cfg: cfg });
+    try { CacheService.getScriptCache().put('cfg', body, 300); } catch (err) {}
+    return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
   }
   if (a === 'msg') {
     const m = msgs_()[String(p.uid || '')];
@@ -105,7 +136,7 @@ function doGet(e) {
     for (let r = 1; r < v.length; r++) if (String(v[r][0]) === String(p.uid || '') && p.uid) return out_({ ok: true, name: v[r][1], data: v[r][2] });
     return out_({ ok: false });
   }
-  if ((p.key || '') !== ADMIN_KEY) return out_({ ok: false, error: 'key' });
+  if (!keyOk_(p.key)) return out_({ ok: false, error: 'key' });
   return out_({ ok: true, rows: rows_(), assigns: assigns_(), msgs: msgs_(), url: book_().getUrl() });
 }
 
@@ -136,15 +167,22 @@ function assigns_() {
 }
 
 function board_(uid) {
+  const cache = CacheService.getScriptCache();
+  let all = null;
+  try { all = JSON.parse(cache.get('board') || 'null'); } catch (err) {}
+  if (!all) { all = boardAll_(); try { cache.put('board', JSON.stringify(all), 60); } catch (err) {} }
+  const top = all.slice(0, 50).map(x => ({ name: x.n, pts: x.p, me: x.u === uid }));
+  let rank = -1; for (let i = 0; i < all.length; i++) if (all[i].u === uid) { rank = i; break; }
+  return { ok: true, top: top, me: rank >= 0 ? { rank: rank + 1, pts: all[rank].p } : null };
+}
+
+function boardAll_() {
   const since = Date.now() - 7 * 864e5, pts = {}, names = {}, pub = {};
   rows_().forEach(r => {
     if (r.type === 'attempt' && r.at >= since) { pts[r.uid] = (pts[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; if (r.pub) pub[r.uid] = 1; }
     if (r.type === 'pub') pub[r.uid] = r.pub ? 1 : 0;
   });
-  const all = Object.keys(pts).sort((a, b) => pts[b] - pts[a]);
-  const top = all.slice(0, 50).map(u => ({ name: names[u], pts: pts[u], me: u === uid }));
-  const rank = all.indexOf(uid);
-  return { ok: true, top: top, me: rank >= 0 ? { rank: rank + 1, pts: pts[uid] } : null };
+  return Object.keys(pts).sort((a, b) => pts[b] - pts[a]).slice(0, 2000).map(u => ({ u: u, n: names[u], p: pts[u] }));
 }
 
 function norm_(v) { return String(v == null ? '' : v).replace(/^'/, '').trim().replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة$/g, 'ه').replace(/ى/g, 'ي').toLowerCase(); }
