@@ -395,6 +395,7 @@ td .lnk{min-height:32px;padding:0;font-weight:700;text-align:start}
 @keyframes shu{from{transform:translateY(40px);opacity:0}}.shc h3{margin:0}
 .shl{display:flex;gap:8px;width:100%}.shl input{flex:1;direction:ltr;min-width:0;font-size:14px;border:1px solid var(--line,#dde5e4);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink)}
 .shg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.shg a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;text-decoration:none;font-weight:700;color:#fff;font-size:15px}.shg a.wa{background:#25D366}.shg a.tg{background:#2AABEE}.shg a.xx{background:#111}.shg a.em{background:#6b7c86}
+.qtog{padding:12px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:4px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <main class="wrap">
@@ -3557,7 +3558,10 @@ function drawAdmin(){
   ${P.map(p=>`<tr><td><button class="lnk" data-u="${esc(p.id)}" aria-expanded="${AD.open==p.id}">${esc(p.name||'بدون اسم')}</button></td><td>${+p.count||0}</td><td><span class="sm-stars">${'★'.repeat(stars(avg(p)))}</span> ${avg(p)}%</td><td>${+p.best||0}%</td><td>${p.last?fmtD(p.last):'—'}</td></tr>
   ${AD.open==p.id?`<tr class="det"><td colspan="5" data-l="" class="dl">${userActionsHTML(p)}${AD.items[p.id]?(AD.items[p.id].length?AD.items[p.id].map(a=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${+a.correct}/${+a.total}</b> (${+a.pct}%) <span class="sm-stars">${'★'.repeat(stars(+a.pct))}</span> · ${esc(modesLabel(a))}${LV[a.level]?' · '+LV[a.level]:''} · ${esc(a.group)} · <span class="miss">${fmtD(a.at)}</span>${Array.isArray(a.wrong)&&a.wrong.length?`<div class="miss">أخطاء: <span class="en">${a.wrong.map(esc).join(' · ')}</span></div>`:''}</div>`).join(''):'<span class="miss">لا توجد تجارب بعد.</span>'):'<span class="miss">جارٍ التحميل…</span>'}</td></tr>`:''}`).join('')}
   </tbody></table>`:'<div class="empty">لم يسجّل أحد بعد. شارك رابط التطبيق ليبدأ المستخدمون.</div>'}`;
-  st.insertAdjacentHTML('afterbegin',adminSettingsHTML());adminSettingsBind();st.insertAdjacentHTML('beforeend',adminExtra());adminBind();
+  st.insertAdjacentHTML('afterbegin',adminSettingsHTML());adminSettingsBind();
+  st.insertAdjacentHTML('afterbegin',`<div class="panel qtog"><label class="tog" style="margin:0"><input type="checkbox" id="qboard" ${secOn('board')?'checked':''}> 🏆 إظهار قائمة المتصدرين للمستخدمين</label><small id="qbm" class="note"></small></div>`);
+  $('#qboard').addEventListener('change',async e=>{const v=e.target.checked?1:0,box=e.target;box.disabled=true;const ok=await saveCfg({sec:{board:v}},'#qbm');box.disabled=false;
+    if(!ok){box.checked=!v;mergeCfg({sec:{board:v?0:1}});return}const fx=$('#cfgf [data-sec=board]');if(fx)fx.checked=!!v;$('#qbm').textContent=v?'✓ القائمة ظاهرة للجميع':'✓ القائمة مخفية عن الجميع'});st.insertAdjacentHTML('beforeend',adminExtra());adminBind();
 }
 async function openUser(id){
   if(AD.open==id){AD.open=null;return drawAdmin()}
