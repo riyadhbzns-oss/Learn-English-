@@ -142,7 +142,7 @@ function board_(uid) {
     if (r.type === 'pub') pub[r.uid] = r.pub ? 1 : 0;
   });
   const all = Object.keys(pts).sort((a, b) => pts[b] - pts[a]);
-  const top = all.filter(u => pub[u]).slice(0, 20).map(u => ({ name: names[u], pts: pts[u], me: u === uid }));
+  const top = all.slice(0, 50).map(u => ({ name: names[u], pts: pts[u], me: u === uid }));
   const rank = all.indexOf(uid);
   return { ok: true, top: top, me: rank >= 0 ? { rank: rank + 1, pts: pts[uid] } : null };
 }

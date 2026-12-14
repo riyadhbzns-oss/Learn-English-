@@ -2853,7 +2853,7 @@ function startReview(){const d=dueWords();if(!d.length){toast('لا توجد ك�
   S.view='test';header();startTest({items:d.slice(0,30),modes:['mean','pic','listen','fill','spell','tf'],level:'mid',tag:{review:1}});window.scrollTo({top:0})}
 function tagA(a){if(TAG.review){a.group='مراجعة ذكية';a.modes=['review'];a.mode='review'}
   if(TAG.assign){a.assign=TAG.assign.id;a.group='واجب: '+TAG.assign.title;S.adone[TAG.assign.id]=Math.max(S.adone[TAG.assign.id]||0,a.pct)}
-  if(S.pub)a.pub=1;return a}
+  a.pub=1;return a}
 
 /* ---- speech recognition ---- */
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -3031,12 +3031,11 @@ async function certShare(){try{const b=await (await fetch(CERTURL)).blob(),f=new
 /* ---- leaderboard ---- */
 async function board(){stopTimers();
   st.innerHTML=`<div class="ghero"><div><h2>المتصدرون</h2><p>ترتيب آخر 7 أيام حسب عدد الإجابات الصحيحة.</p></div><div class="havi" style="margin:-10px 0 -24px">${mascot("cheer","trophy",100)}</div></div>
-  <label class="tog panel" style="padding:12px 16px;margin-bottom:14px"><input type="checkbox" id="pub" ${S.pub?'checked':''}> أظهر اسمي في لوحة المتصدرين</label>
   <div id="bl" class="empty">جارٍ التحميل…</div>`;
-  $('#pub').addEventListener('change',e=>{S.pub=e.target.checked?1:0;save();post({type:'pub',uid,name:S.name,pub:S.pub,at:Date.now()});board()});
+  if(S.pub!==2){S.pub=2;save();post({type:'pub',uid,name:S.name,pub:1,at:Date.now()})}
   if(!ENDPOINT){$('#bl').textContent='لوحة المتصدرين غير متاحة.';return}
   const draw=j=>{const top=Array.isArray(j.top)?j.top:[],b=$('#bl');if(!b)return;
-    b.outerHTML=top.length?`<ol class="board" id="bl">${top.map((p,i)=>`<li class="${p.me?'me':''}"><span class="rk">${['🥇','🥈','🥉'][i]||i+1}</span><b>${esc(p.name)}</b><span class="pt">${+p.pts} نقطة</span></li>`).join('')}</ol>${j.me&&!top.some(p=>p.me)?`<p class="note">ترتيبك: ${+j.me.rank} · ${+j.me.pts} نقطة</p>`:''}`:`<div class="empty" id="bl">لا يوجد متصدرون بعد هذا الأسبوع.${S.pub?'':' فعّل إظهار اسمك لتظهر هنا.'}</div>`};
+    b.outerHTML=top.length?`<ol class="board" id="bl">${top.map((p,i)=>`<li class="${p.me?'me':''}"><span class="rk">${['🥇','🥈','🥉'][i]||i+1}</span><b>${esc(p.name)}</b><span class="pt">${+p.pts} نقطة</span></li>`).join('')}</ol>${j.me&&!top.some(p=>p.me)?`<p class="note">ترتيبك: ${+j.me.rank} · ${+j.me.pts} نقطة</p>`:''}`:`<div class="empty" id="bl">لا يوجد متصدرون بعد هذا الأسبوع.</div>`};
   let cached=null;try{cached=JSON.parse(localStorage.getItem('v320b')||'null')}catch(e){}
   if(cached&&cached.j)draw(cached.j);
   let j=null,err='net';
