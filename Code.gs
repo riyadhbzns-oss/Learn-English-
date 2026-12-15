@@ -120,7 +120,18 @@ function doPost(e) {
       }
       return out_({ ok: true });
     }
-    if (['attempt', 'join', 'pub'].indexOf(t) < 0 || !d.uid) return out_({ ok: false });
+    if (['attempt', 'join', 'pub', 'game'].indexOf(t) < 0 || !d.uid) return out_({ ok: false });
+    if (t === 'game') {
+      const gc = Number(d.c), gp = Number(d.pts);
+      if (!(gc >= 0 && gc <= 5000) || !(gp >= 0 && gp <= 60)) return out_({ ok: false });
+      const ck = CacheService.getScriptCache(), dk = 'g:' + String(d.uid).slice(0, 40) + ':' + Number(d.at);
+      if (ck.get(dk)) return out_({ ok: true, dup: 1 });
+      ck.put(dk, '1', 21600);
+      results_().appendRow([new Date(), 'game', c_(d.uid), c_(String(d.name || '').slice(0, 60)), '', gp, '', c_(d.g), c_(d.lv), Number(d.wk) || '',
+        Number(d.secs) || '', '', Number(d.at) || Date.now(), JSON.stringify({ c: gc, tour: d.tour ? 1 : 0 }), '', 1]);
+      CacheService.getScriptCache().remove('board');
+      return out_({ ok: true });
+    }
     if (d.pct != null && !(Number(d.pct) >= 0 && Number(d.pct) <= 100)) return out_({ ok: false });
     if (d.total != null && !(Number(d.total) >= 0 && Number(d.total) <= 200)) return out_({ ok: false });
     if (d.correct != null && !(Number(d.correct) >= 0 && Number(d.correct) <= Number(d.total || 200))) return out_({ ok: false });
@@ -172,7 +183,7 @@ function doGet(e) {
     items.sort((x, y) => y.at - x.at);
     return out_({ ok: true, items: items.slice(0, 5) });
   }
-  if (a === 'board') return out_(board_(String(p.uid || '')));
+  if (a === 'board') return out_(board_(String(p.uid || ''), Number(p.wk) || 0));
   if (a === 'assign') return out_({ ok: true, items: assigns_().filter(x => x.active) });
   if (a === 'restore') {
     const sh = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']);
@@ -210,23 +221,36 @@ function assigns_() {
     .filter(x => x.id).reverse();
 }
 
-function board_(uid) {
+function board_(uid, wk) {
   const cache = CacheService.getScriptCache();
-  let all = null;
-  try { all = JSON.parse(cache.get('board') || 'null'); } catch (err) {}
-  if (!all) { all = boardAll_(); try { cache.put('board', JSON.stringify(all), 60); } catch (err) {} }
-  const top = all.slice(0, 50).map(x => ({ name: x.n, pts: x.p, me: x.u === uid }));
+  let B = null;
+  try { B = JSON.parse(cache.get('board') || 'null'); } catch (err) {}
+  if (!B) { B = boardAll_(); try { cache.put('board', JSON.stringify(B), 60); } catch (err) {} }
+  const all = B.all, top = all.slice(0, 50).map(x => ({ name: x.n, pts: x.p, t: x.t, g: x.g, me: x.u === uid }));
   let rank = -1; for (let i = 0; i < all.length; i++) if (all[i].u === uid) { rank = i; break; }
-  return { ok: true, top: top, me: rank >= 0 ? { rank: rank + 1, pts: all[rank].p } : null };
+  const T = (B.tour[String(wk)] || []);
+  const tour = T.slice(0, 20).map(x => ({ name: x.n, c: x.c, me: x.u === uid }));
+  let trank = -1; for (let i = 0; i < T.length; i++) if (T[i].u === uid) { trank = i; break; }
+  return { ok: true, top: top, me: rank >= 0 ? { rank: rank + 1, pts: all[rank].p, t: all[rank].t, g: all[rank].g } : null,
+    tour: tour, tme: trank >= 0 ? { rank: trank + 1, c: T[trank].c } : null };
 }
 
 function boardAll_() {
-  const since = Date.now() - 7 * 864e5, pts = {}, names = {}, pub = {};
+  const since = Date.now() - 7 * 864e5, tp = {}, gp = {}, names = {}, tour = {};
   rows_().forEach(r => {
-    if (r.type === 'attempt' && r.at >= since) { pts[r.uid] = (pts[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; if (r.pub) pub[r.uid] = 1; }
-    if (r.type === 'pub') pub[r.uid] = r.pub ? 1 : 0;
+    if (!r.uid) return;
+    if (r.type === 'attempt' && r.at >= since) { tp[r.uid] = (tp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; }
+    if (r.type === 'game') {
+      if (r.at >= since) { gp[r.uid] = (gp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; }
+      const tt = r.topics || {};
+      if (tt.tour && r.group) { const w = String(r.group), T = tour[w] || (tour[w] = {}); if (!T[r.uid] || tt.c > T[r.uid].c) T[r.uid] = { u: r.uid, n: r.name, c: Number(tt.c) || 0 }; }
+    }
   });
-  return Object.keys(pts).sort((a, b) => pts[b] - pts[a]).slice(0, 2000).map(u => ({ u: u, n: names[u], p: pts[u] }));
+  const ids = Object.keys(names);
+  const all = ids.map(u => ({ u: u, n: names[u], t: tp[u] || 0, g: gp[u] || 0, p: (tp[u] || 0) + (gp[u] || 0) })).sort((a, b) => b.p - a.p).slice(0, 2000);
+  const tourOut = {};
+  Object.keys(tour).forEach(w => { tourOut[w] = Object.keys(tour[w]).map(k => tour[w][k]).sort((a, b) => b.c - a.c).slice(0, 200); });
+  return { all: all, tour: tourOut };
 }
 
 function norm_(v) { return String(v == null ? '' : v).replace(/^'/, '').trim().replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة$/g, 'ه').replace(/ى/g, 'ي').toLowerCase(); }
