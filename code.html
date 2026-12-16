@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noai, noimageai, noarchive"><title>كود Apps Script</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7f6;color:#123}.top{position:sticky;top:0;background:#127C82;color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 button{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:14px;padding:12px 20px;background:#F2B05E;color:#222}pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font-size:12px;background:#fff;margin:12px;padding:12px;border-radius:12px}p{margin:12px 16px;line-height:1.7}</style></head><body>
-<div class="top"><b>كود Apps Script (360 سطر)</b><button id="c">📋 نسخ الكود</button></div>
+<div class="top"><b>كود Apps Script (369 سطر)</b><button id="c">📋 نسخ الكود</button></div>
 <p>1) اضغط «نسخ الكود». 2) في Apps Script اضغط داخل الكود، ثم حدّد الكل واحذفه، والصق. 3) تأكد أن آخر سطر هو <code>}</code> بعد <code>function out_</code>. 4) غيّر كلمة المرور في السطر الأول ثم احفظ وانشر New version.</p>
 <pre id="k">const ADMIN_KEY = &#x27;CHANGE-ME-123&#x27;;
 // إذا كان عندك جدول نتائج قديم: ضع معرّفه هنا (الجزء بين /d/ و /edit في رابط الجدول)
@@ -344,6 +344,15 @@ function book_() {
   if (SHEET_ID) { try { const s0 = SpreadsheetApp.openById(SHEET_ID); p.setProperty(&#x27;SID&#x27;, SHEET_ID); return s0; } catch (err) {} }
   const id = p.getProperty(&#x27;SID&#x27;);
   if (id) { try { return SpreadsheetApp.openById(id); } catch (err) {} }
+  // مشروع جديد؟ ابحث تلقائياً عن جدول النتائج القديم في Drive بدل إنشاء جدول فارغ
+  try {
+    const it = DriveApp.getFilesByName(&#x27;نتائج تعلّم الإنجليزية&#x27;); let best = null, bn = -1;
+    while (it.hasNext()) {
+      const f = it.next(); if (f.isTrashed &amp;&amp; f.isTrashed()) continue;
+      try { const s1 = SpreadsheetApp.openById(f.getId()), r1 = s1.getSheetByName(&#x27;النتائج&#x27;), n = r1 ? r1.getLastRow() : 0; if (n &gt; bn) { bn = n; best = s1; } } catch (err) {}
+    }
+    if (best) { p.setProperty(&#x27;SID&#x27;, best.getId()); return best; }
+  } catch (err) {}
   const ss = SpreadsheetApp.create(&#x27;نتائج تعلّم الإنجليزية&#x27;);
   p.setProperty(&#x27;SID&#x27;, ss.getId());
   return ss;

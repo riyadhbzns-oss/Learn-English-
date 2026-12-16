@@ -339,6 +339,15 @@ function book_() {
   if (SHEET_ID) { try { const s0 = SpreadsheetApp.openById(SHEET_ID); p.setProperty('SID', SHEET_ID); return s0; } catch (err) {} }
   const id = p.getProperty('SID');
   if (id) { try { return SpreadsheetApp.openById(id); } catch (err) {} }
+  // مشروع جديد؟ ابحث تلقائياً عن جدول النتائج القديم في Drive بدل إنشاء جدول فارغ
+  try {
+    const it = DriveApp.getFilesByName('نتائج تعلّم الإنجليزية'); let best = null, bn = -1;
+    while (it.hasNext()) {
+      const f = it.next(); if (f.isTrashed && f.isTrashed()) continue;
+      try { const s1 = SpreadsheetApp.openById(f.getId()), r1 = s1.getSheetByName('النتائج'), n = r1 ? r1.getLastRow() : 0; if (n > bn) { bn = n; best = s1; } } catch (err) {}
+    }
+    if (best) { p.setProperty('SID', best.getId()); return best; }
+  } catch (err) {}
   const ss = SpreadsheetApp.create('نتائج تعلّم الإنجليزية');
   p.setProperty('SID', ss.getId());
   return ss;
