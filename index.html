@@ -35,7 +35,8 @@ button:focus-visible,[tabindex]:focus-visible,select:focus-visible,input:focus-v
 
 <style>
 header{background:linear-gradient(135deg,var(--hd),var(--blue));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 6px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-6px 0 10px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:-6px 0 10px}.tbr{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.upd{position:relative;font-family:inherit;font-weight:600}.upd.new{background:var(--yel);color:#222}.udot{position:absolute;top:-2px;left:-2px;width:10px;height:10px;border-radius:50%;background:#E5615B;border:2px solid #fff}.upd.spin .ui{display:inline-block;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .dev{min-height:32px;padding:0 12px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:500;letter-spacing:.2px}
 .dev:hover{background:rgba(255,255,255,.24)}
 .credit{font-size:12px;color:rgba(255,255,255,.8);font-weight:500}
@@ -55,7 +56,7 @@ nav button[hidden]{display:none}
 </style>
 <header>
   <div class="wrap">
-    <div class="topbar"><button id="alink" class="dev en">Developer Access</button><span class="credit en">Created by Riyadh</span></div>
+    <div class="topbar"><div class="tbr"><button id="alink" class="dev en">Developer Access</button><button id="upd" class="dev upd" aria-label="تحديث التطبيق"><span class="ui">🔄</span> تحديث التطبيق<i class="udot" hidden></i></button></div><span class="credit en">Created by Riyadh</span></div>
     <div class="top">
       <h1>تعلّم الإنجليزية</h1>
       <div class="who" id="who"></div>
@@ -2292,7 +2293,7 @@ const HACT=[['panel','ابدأ اختباراً'],['learn','الحفظ'],['gramm
 const THP=[['فيروزي','#127C82','#0F6B70','#F2B05E'],['أزرق ملكي','#2457C5','#1B3F94','#F5B841'],['بنفسجي','#6C4AB6','#4B2F8F','#F2A65A'],['أخضر','#2E7D32','#1B5E20','#F9A825'],['برتقالي','#D9622B','#A8441A','#2EA3A3'],['وردي','#C2185B','#8E1046','#FFB74D'],['كحلي وذهبي','#1F3A5F','#13263F','#D4A017'],['عُماني','#C8102E','#1B7A43','#2E9E5B']];
 const THF=[['','Rubik (الافتراضي)'],['Cairo','Cairo'],['Tajawal','Tajawal'],['Almarai','Almarai'],['IBM Plex Sans Arabic','IBM Plex Sans Arabic'],['system','خط الجهاز']];
 const LBK=[['t_home','تبويب: الرئيسية','الرئيسية'],['t_test','تبويب: الاختبار','الاختبار'],['t_learn','تبويب: الحفظ','الحفظ'],['t_grammar','تبويب: القواعد','القواعد'],['t_phrases','تبويب: العبارات','العبارات'],['t_stories','تبويب: القصص','القصص'],['t_games','تبويب: التسلية','التسلية'],['t_mine','تبويب: نتائجي','نتائجي'],
- ['hello','كلمة الترحيب قبل الاسم','أهلاً'],['dev','زر دخول المسؤول','Developer Access'],['obt','عنوان رحلتك الأولى','رحلتك الأولى 🚀'],['boardt','عنوان صفحة المتصدرين','المتصدرون'],['start','زر بدء الاختبار','ابدأ الاختبار']];
+ ['hello','كلمة الترحيب قبل الاسم','أهلاً'],['dev','زر دخول المسؤول','Developer Access'],['upd','زر تحديث التطبيق','تحديث التطبيق'],['obt','عنوان رحلتك الأولى','رحلتك الأولى 🚀'],['boardt','عنوان صفحة المتصدرين','المتصدرون'],['start','زر بدء الاختبار','ابدأ الاختبار']];
 const LB=(k,d)=>(CFG.lb&&CFG.lb[k])||d,LE=(k,d)=>esc(LB(k,d));
 const HEXOK=v=>/^#[0-9a-fA-F]{6}$/.test(v||'');
 const ordFix=(a,all)=>{a=Array.isArray(a)?a.filter(k=>all.includes(k)):[];a=[...new Set(a)];all.forEach(k=>{if(!a.includes(k))a.push(k)});return a};
@@ -2339,6 +2340,7 @@ function applyCfg(){
   applyTheme(CFG.th);
   document.querySelectorAll('nav [data-v]').forEach(b=>{if(!b.dataset.def)b.dataset.def=b.textContent;b.textContent=LB('t_'+b.dataset.v,b.dataset.def)});
   const dv=$('#alink');if(dv)dv.textContent=LB('dev','Developer Access');
+  const up=$('#upd');if(up&&!up.classList.contains('new'))up.childNodes[1].textContent=' '+LB('upd','تحديث التطبيق');
 }
 function applyTheme(t){t=t||CFG0.th;const r=document.documentElement;
   if(t.mode=='auto')r.removeAttribute('data-theme');else r.dataset.theme=t.mode;
@@ -4053,6 +4055,17 @@ st.addEventListener('click',e=>{
 });
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* update button */
+const APPVER='learn-english-v25';
+async function latestVer(){try{const r=await timeout(fetch('sw.js?_='+Date.now(),{cache:'no-store'}),8000),t=await r.text(),m=t.match(/CACHE='([^']+)'/);return m?m[1]:null}catch(e){return null}}
+async function checkUpd(){if(!location.protocol.startsWith('http'))return;const v=await latestVer(),b=$('#upd');if(!b||!v)return;const nw=v!==APPVER;b.classList.toggle('new',nw);b.querySelector('.udot').hidden=!nw;b.childNodes[1].textContent=' '+(nw?'تحديث جديد متوفر':LB('upd','تحديث التطبيق'))}
+async function doUpd(){const b=$('#upd');b.classList.add('spin');b.disabled=true;try{syncNow&&syncNow(1)}catch(e){}
+  try{if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs){try{await r.update()}catch(e){}}}}catch(e){}
+  try{if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}}catch(e){}
+  const v=await latestVer();toast(v&&v===APPVER?'التطبيق محدَّث لآخر نسخة ✓':'جارٍ تحميل آخر نسخة…');
+  setTimeout(()=>{const u=new URL(location.href);u.searchParams.set('v',Date.now().toString(36));u.hash='';location.replace(u.toString())},v&&v===APPVER?900:500)}
+$('#upd').addEventListener('click',doUpd);setTimeout(checkUpd,3000);setInterval(checkUpd,30*60000);
+try{const u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
 if('speechSynthesis' in window){loadDV();try{speechSynthesis.onvoiceschanged=loadDV}catch(e){}}
 header();
 connect().finally(async()=>{
