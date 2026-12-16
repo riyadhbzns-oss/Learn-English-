@@ -442,6 +442,11 @@ td .lnk{min-height:32px;padding:0;font-weight:700;text-align:start}
 .fzgp{background:var(--blue2);color:var(--blue);border-radius:12px;padding:8px;font-weight:600;margin:6px 0 10px}
 .fzgs{grid-template-columns:repeat(3,minmax(0,1fr))}.fzg:last-child:nth-child(3n+1){grid-column:2}
 .bsub{display:block;font-weight:500;font-size:12px;color:var(--mut)}.bleg{text-align:center;margin:0 0 6px}.board.tour .pt{color:var(--star)}
+.ig{position:fixed;inset:0;z-index:1001;background:rgba(8,28,30,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.igc{background:var(--card);color:var(--ink);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:8px;animation:shu .3s ease-out;max-height:92vh;overflow:auto}
+.igc h2{margin:0;text-align:center}.igc .lead{text-align:center;margin:0}.igi{width:72px;height:72px;border-radius:18px;align-self:center;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.igw{background:var(--badb);color:var(--bad);border-radius:12px;padding:10px;margin:4px 0;font-weight:600}.btn.big{min-height:56px;font-size:18px}
+.igarrow{text-align:center;font-size:34px;color:var(--blue);animation:bob 1.2s ease-in-out infinite}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <main class="wrap">
@@ -2536,6 +2541,26 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;if(
 window.addEventListener('appinstalled',()=>{DEFER=null;S.instDone=1;save();if(S.view=='home')home()});
 const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+/* first-visit install guide */
+const INAPP=/FBAN|FBAV|FB_IAB|Instagram|Snapchat|Line\/|Twitter|TikTok|musical_ly|WhatsApp|GSA\//i.test(navigator.userAgent);
+const IOS_OTHER=/CriOS|FxiOS|EdgiOS|OPiOS/i.test(navigator.userAgent);
+function instGuide(force){if(isStandalone()||(!force&&(S.instSeen||S.instDone)))return;const old=$('#ig');if(old)old.remove();
+  const ios=isIOS(),d=document.createElement('div');d.id='ig';d.className='ig';d.setAttribute('role','dialog');d.setAttribute('aria-label','تثبيت التطبيق');
+  const steps=INAPP?`<p class="igw">⚠️ أنت تفتح الرابط من داخل تطبيق آخر (مثل واتساب أو إنستغرام)، ولا يمكن التثبيت من هنا.</p>
+     <ol class="isteps"><li>اضغط <b>⋯</b> أو <b>⋮</b> أو أيقونة <b>البوصلة 🧭</b> في أعلى أو أسفل الشاشة</li><li>اختر <b>«فتح في ${ios?'Safari':'Chrome'}»</b></li><li>ستظهر لك خطوات التثبيت هناك</li></ol>
+     <button class="btn wide" data-ig="copy">📋 نسخ الرابط لفتحه في ${ios?'Safari':'المتصفح'}</button>`
+   :DEFER?`<button class="btn p wide big" data-ig="go">📲 ثبّت التطبيق الآن</button><p class="note" style="text-align:center">ضغطة واحدة ثم «تثبيت»، ويظهر التطبيق على شاشتك الرئيسية.</p>`
+   :ios?`<ol class="isteps"><li>اضغط زر المشاركة <span class="ico">⬆︎</span> ${IOS_OTHER?'في شريط المتصفح':'أسفل الشاشة'} <small>(إذا لم يظهر، اضغط <b>⋯</b> أولاً ثم «مشاركة»)</small></li><li>انزل واختر <b>«إضافة إلى الشاشة الرئيسية» ➕</b></li><li>اضغط <b>«إضافة»</b> في الأعلى</li></ol>${IOS_OTHER?'':'<div class="igarrow" aria-hidden="true">⬇︎</div>'}`
+   :`<ol class="isteps"><li>افتح قائمة المتصفح <span class="ico">⋮</span> في الأعلى</li><li>اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b></li><li>اضغط <b>«تثبيت»</b></li></ol>`;
+  d.innerHTML=`<div class="igc"><img src="icon-192.png" alt="" class="igi" onerror="this.remove()"><h2>ثبّت «${esc(CFG.title||'تعلّم الإنجليزية')}» على جوالك</h2>
+   <p class="lead">يفتح مثل التطبيقات العادية، أسرع، ويعمل بملء الشاشة، ويحفظ تقدّمك.</p>${steps}
+   <button class="btn ghost wide" data-ig="skip" style="margin-top:10px">${INAPP?'متابعة هنا بدون تثبيت':'لاحقاً، تابع في المتصفح'}</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',async e=>{const b=e.target.closest('[data-ig]');if(!b)return;const a=b.dataset.ig;
+    if(a=='skip'){S.instSeen=1;save();d.remove()}
+    else if(a=='go'&&DEFER){DEFER.prompt();const c=await DEFER.userChoice.catch(()=>({}));DEFER=null;if(c&&c.outcome=='accepted'){S.instDone=1;save();d.remove()}else{S.instSeen=1;save();d.remove()}}
+    else if(a=='copy'){try{await navigator.clipboard.writeText(APPURL())}catch(_){}b.textContent='✓ تم نسخ الرابط، الصقه في '+(ios?'Safari':'المتصفح')}})}
+window.addEventListener('beforeinstallprompt',()=>{setTimeout(()=>{if($('#ig'))instGuide(true)},50)});
 function installCard(){
   if(isStandalone()||S.instDone||S.instHide)return '';
   const how=DEFER?`<button class="btn p" data-a="instgo">ثبّت التطبيق الآن</button>`
@@ -4057,7 +4082,7 @@ st.addEventListener('click',e=>{
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* update button */
-const APPVER='learn-english-v26';
+const APPVER='learn-english-v27';
 async function latestVer(){try{const r=await timeout(fetch('sw.js?_='+Date.now(),{cache:'no-store'}),8000),t=await r.text(),m=t.match(/CACHE='([^']+)'/);return m?m[1]:null}catch(e){return null}}
 async function checkUpd(){if(!location.protocol.startsWith('http'))return;const v=await latestVer(),b=$('#upd');if(!b||!v)return;const nw=v!==APPVER;b.classList.toggle('new',nw);b.querySelector('.udot').hidden=!nw;b.childNodes[1].textContent=' '+(nw?'تحديث جديد متوفر':LB('upd','تحديث التطبيق'))}
 async function doUpd(){const b=$('#upd');b.classList.add('spin');b.disabled=true;try{syncNow&&syncNow(1)}catch(e){}
@@ -4074,6 +4099,7 @@ connect().finally(async()=>{
   await loadCfg();header();
   if(CFG.maint&&!OWNER)return maintView();
   if(blockedMe())return blockedView();
+  if(location.protocol=='https:'||window.__IGTEST)instGuide();
   if(!S.name&&AUTORS&&ENDPOINT){try{await restore(AUTORS);ME={name:S.name};toast('تم استرجاع تقدّمك تلقائياً ✓')}catch(e){}}
   if(!S.name)return CFG.regOpen?regView():closedView();
   if(ONLINE&&ME&&ME.name!==S.name)S.name=ME.name;
