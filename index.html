@@ -2525,7 +2525,7 @@ function home(){
   <div class="havi">${mascot('happy','book',104)}</div></div>`,ob:()=>obCard(),today:()=>homeTop(),kpis:()=>`<div class="kpis"><div class="kpi"><b>${k}</b><span>كلمة محفوظة من ${TOTAL}</span></div><div class="kpi"><b>${n}</b><span>اختبار</span></div><div class="kpi"><b>${avg}%</b><span>متوسط درجاتك</span></div><div class="kpi"><b>${m}</b><span>كلمة في أخطائي</span></div></div>`,
     acts:()=>`<div class="acts">${CFG.aOrder.map(k=>AB[k]||'').join('')}</div>`,last:()=>`${last?`<h2 class="sec" >آخر اختبار</h2>${histTable([last])}`:''}`};
   st.innerHTML=installCard()+ann+msgCard()+CFG.hOrder.filter(k=>!CFG.hHide.includes(k)).map(k=>`<div class="hb hb-${k}">${B[k]()}</div>`).join('');
-  const AM={panel:'test',learn:'learn',grammar:'grammar',phrases:'phrases',stories:'stories',board:'board',mistlearn:'learn',irr:'verbs',verbs:'verbs'};document.querySelectorAll('.acts .act').forEach(b=>{const k=AM[b.dataset.a];if(k&&!secOn(k))b.remove()});
+  const AM={panel:'test',learn:'learn',grammar:'grammar',phrases:'phrases',stories:'stories',board:'board',games:'games',mistlearn:'learn',irr:'verbs',verbs:'verbs'};document.querySelectorAll('.acts .act').forEach(b=>{const k=AM[b.dataset.a];if(k&&!secOn(k))b.remove()});
   loadAssigns().then(()=>{const b=$('#asbox');if(b&&S.view=='home')b.innerHTML=assignCards()});
   if(!MYMSG)loadMsg().then(()=>{if(MYMSG&&S.view=='home'&&!$('.umsgc')&&msgCard())st.insertAdjacentHTML('afterbegin',msgCard())});
 }
@@ -4043,6 +4043,7 @@ st.addEventListener('click',e=>{
     else if(v=='home')go('home');
     else if(v=='learn')go('learn');
     else if(v=='mine')go('mine');
+    else if(v=='games')go('games');
     else if(v=='instgo'){if(DEFER){DEFER.prompt();DEFER.userChoice.finally(()=>{DEFER=null;home()})}}
     else if(v=='insthide'){S.instHide=1;save();home()}
     else if(v=='grammar')go('grammar');
@@ -4056,7 +4057,7 @@ st.addEventListener('click',e=>{
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* update button */
-const APPVER='learn-english-v25';
+const APPVER='learn-english-v26';
 async function latestVer(){try{const r=await timeout(fetch('sw.js?_='+Date.now(),{cache:'no-store'}),8000),t=await r.text(),m=t.match(/CACHE='([^']+)'/);return m?m[1]:null}catch(e){return null}}
 async function checkUpd(){if(!location.protocol.startsWith('http'))return;const v=await latestVer(),b=$('#upd');if(!b||!v)return;const nw=v!==APPVER;b.classList.toggle('new',nw);b.querySelector('.udot').hidden=!nw;b.childNodes[1].textContent=' '+(nw?'تحديث جديد متوفر':LB('upd','تحديث التطبيق'))}
 async function doUpd(){const b=$('#upd');b.classList.add('spin');b.disabled=true;try{syncNow&&syncNow(1)}catch(e){}
