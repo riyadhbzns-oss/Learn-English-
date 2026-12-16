@@ -46,6 +46,52 @@ function linkOldData() {
   Logger.log('عدد الجداول التي وُجدت: ' + books.length + ' | نتائج مدموجة: ' + added + ' | تقدّم مدموج: ' + prog);
 }
 
+function content_() {
+  const v = tab_('المحتوى', ['المعرّف', 'النوع', 'البيانات', 'مخفي', 'التاريخ']).getDataRange().getValues(), out = [];
+  for (let r = 1; r < v.length; r++) { let d = {}; try { d = JSON.parse(String(v[r][2]).replace(/^'/, '')); } catch (err) {} out.push({ id: Number(v[r][0]), t: String(v[r][1]), d: d, h: v[r][3] ? 1 : 0 }); }
+  return out.sort((a, b) => a.id - b.id);
+}
+
+// نسخة احتياطية في Drive (تحتفظ بآخر 8 نسخ)
+function backup_() {
+  const name = 'نسخ احتياطية - تعلّم الإنجليزية';
+  const it = DriveApp.getFoldersByName(name), folder = it.hasNext() ? it.next() : DriveApp.createFolder(name);
+  const src = DriveApp.getFileById(book_().getId());
+  const copy = src.makeCopy('نسخة ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'), folder);
+  const files = [], fi = folder.getFiles(); while (fi.hasNext()) files.push(fi.next());
+  files.sort((a, b) => b.getDateCreated() - a.getDateCreated()).slice(8).forEach(f => f.setTrashed(true));
+  return copy.getUrl();
+}
+
+// أرشفة النتائج الأقدم من سنة إلى جدول منفصل (يُبقي الجدول الأساسي سريعاً)
+function archiveOld_() {
+  const sh = results_(), v = sh.getDataRange().getValues(), cut = Date.now() - 365 * 864e5, old = [], keep = [v[0]];
+  for (let r = 1; r < v.length; r++) ((Number(v[r][12]) || new Date(v[r][0]).getTime()) < cut ? old : keep).push(v[r]);
+  if (!old.length) return 0;
+  const name = 'أرشيف نتائج تعلّم الإنجليزية', it = DriveApp.getFilesByName(name);
+  const ar = it.hasNext() ? SpreadsheetApp.open(it.next()) : SpreadsheetApp.create(name), as = ar.getSheets()[0];
+  if (as.getLastRow() === 0) as.appendRow(v[0]);
+  const w = Math.max.apply(null, old.map(r => r.length));
+  as.getRange(as.getLastRow() + 1, 1, old.length, w).setValues(old.map(r => r.concat(Array(w - r.length).fill(''))));
+  const kw = Math.max.apply(null, keep.map(r => r.length));
+  sh.clearContents(); sh.getRange(1, 1, keep.length, kw).setValues(keep.map(r => r.concat(Array(kw - r.length).fill(''))));
+  CacheService.getScriptCache().remove('board');
+  return old.length;
+}
+
+// تعمل تلقائياً كل أسبوع بعد تشغيل setupBackup مرة واحدة
+function weeklyBackup() {
+  backup_();
+  if (new Date().getMonth() === 0 && new Date().getDate() <= 7) archiveOld_();
+}
+
+// شغّلها مرة واحدة من المحرر لتفعيل النسخ الاحتياطي الأسبوعي
+function setupBackup() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'weeklyBackup').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('weeklyBackup').timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.FRIDAY).atHour(3).create();
+  Logger.log('تم تفعيل النسخ الاحتياطي الأسبوعي (كل جمعة 3 فجراً). أول نسخة: ' + backup_());
+}
+
 function setup() {
   Logger.log('جدول النتائج: ' + book_().getUrl());
 }
@@ -109,6 +155,27 @@ function doPost(e) {
       if (t === 'msg') sh.appendRow([c_(d.uid), c_(String(d.text || '').slice(0, 300)), new Date(), Number(d.at) || Date.now()]);
       return out_({ ok: true });
     }
+    if (t === 'content') {
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
+      const sh = tab_('المحتوى', ['المعرّف', 'النوع', 'البيانات', 'مخفي', 'التاريخ']), v = sh.getDataRange().getValues();
+      const data = JSON.stringify(d.d || {}).slice(0, 20000);
+      if (d.op === 'add') {
+        if (['word', 'sent', 'story'].indexOf(d.t) < 0) return out_({ ok: false });
+        let mx = 0; for (let r = 1; r < v.length; r++) mx = Math.max(mx, Number(v[r][0]) || 0);
+        sh.appendRow([mx + 1, d.t, data, 0, new Date()]);
+      } else {
+        for (let r = 1; r < v.length; r++) if (Number(v[r][0]) === Number(d.id)) {
+          if (d.op === 'edit') sh.getRange(r + 1, 3).setValue(data);
+          if (d.op === 'hide') sh.getRange(r + 1, 4).setValue(d.h ? 1 : 0);
+        }
+      }
+      CacheService.getScriptCache().remove('content');
+      return out_({ ok: true, items: content_() });
+    }
+    if (t === 'backup') {
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
+      return out_({ ok: true, url: backup_() });
+    }
     if (t === 'assign' || t === 'unassign') {
       if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
       const sh = tab_('الواجبات', ['المعرّف', 'العنوان', 'المحتوى', 'العدد', 'الصعوبة', 'آخر موعد', 'نشط', 'أُنشئ']);
@@ -128,7 +195,7 @@ function doPost(e) {
       if (ck.get(dk)) return out_({ ok: true, dup: 1 });
       ck.put(dk, '1', 21600);
       results_().appendRow([new Date(), 'game', c_(d.uid), c_(String(d.name || '').slice(0, 60)), '', gp, '', c_(d.g), c_(d.lv), Number(d.wk) || '',
-        Number(d.secs) || '', '', Number(d.at) || Date.now(), JSON.stringify({ c: gc, tour: d.tour ? 1 : 0 }), '', 1]);
+        Number(d.secs) || '', '', Number(d.at) || Date.now(), JSON.stringify({ c: gc, tour: d.tour ? 1 : 0 }), '', 1, c_(String(d.nick || '').slice(0, 20))]);
       CacheService.getScriptCache().remove('board');
       return out_({ ok: true });
     }
@@ -145,7 +212,7 @@ function doPost(e) {
       d.pct != null ? Number(d.pct) : '', d.correct != null ? Number(d.correct) : '', d.total != null ? Number(d.total) : '',
       c_(Array.isArray(d.modes) ? d.modes.join(',') : (d.mode || '')), c_(d.level), c_(d.group),
       d.secs != null ? Number(d.secs) : '', c_(Array.isArray(d.wrong) ? d.wrong.join(' | ') : ''), Number(d.at) || Date.now(),
-      d.topics ? c_(JSON.stringify(d.topics)) : '', c_(d.assign), d.pub ? 1 : ''
+      d.topics ? c_(JSON.stringify(d.topics)) : '', c_(d.assign), d.pub ? 1 : '', c_(String(d.nick || '').slice(0, 20))
     ]);
     if (t === 'attempt' || t === 'pub') CacheService.getScriptCache().remove('board');
     return out_({ ok: true });
@@ -183,6 +250,13 @@ function doGet(e) {
     items.sort((x, y) => y.at - x.at);
     return out_({ ok: true, items: items.slice(0, 5) });
   }
+  if (a === 'content') {
+    const cc = CacheService.getScriptCache().get('content');
+    if (cc) return ContentService.createTextOutput(cc).setMimeType(ContentService.MimeType.JSON);
+    const body = JSON.stringify({ ok: true, items: content_() });
+    try { CacheService.getScriptCache().put('content', body, 300); } catch (err) {}
+    return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+  }
   if (a === 'board') return out_(board_(String(p.uid || ''), Number(p.wk) || 0));
   if (a === 'assign') return out_({ ok: true, items: assigns_().filter(x => x.active) });
   if (a === 'restore') {
@@ -203,7 +277,7 @@ function rows_() {
       type: r[1], uid: r[2], name: r[3], pct: r[4], correct: r[5], total: r[6],
       modes: String(r[7]).split(',').filter(String), level: r[8], group: r[9], secs: r[10],
       wrong: String(r[11]).split(' | ').filter(String), at: Number(r[12]) || new Date(r[0]).getTime(),
-      topics: topics, assign: r[14] || '', pub: r[15] ? 1 : 0
+      topics: topics, assign: r[14] || '', pub: r[15] ? 1 : 0, nick: r.length > 16 ? String(r[16] || '').replace(/^'/, '') : ''
     };
   });
 }
@@ -236,9 +310,10 @@ function board_(uid, wk) {
 }
 
 function boardAll_() {
-  const since = Date.now() - 7 * 864e5, tp = {}, gp = {}, names = {}, tour = {};
+  const since = Date.now() - 7 * 864e5, tp = {}, gp = {}, names = {}, tour = {}, nk = {};
   rows_().forEach(r => {
     if (!r.uid) return;
+    if (r.type === 'pub') { if (r.nick) nk[r.uid] = r.nick === '-' ? '' : r.nick; return; }
     if (r.type === 'attempt' && r.at >= since) { tp[r.uid] = (tp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; }
     if (r.type === 'game') {
       if (r.at >= since) { gp[r.uid] = (gp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; }
@@ -246,6 +321,8 @@ function boardAll_() {
       if (tt.tour && r.group) { const w = String(r.group), T = tour[w] || (tour[w] = {}); if (!T[r.uid] || tt.c > T[r.uid].c) T[r.uid] = { u: r.uid, n: r.name, c: Number(tt.c) || 0 }; }
     }
   });
+  Object.keys(nk).forEach(u => { if (names[u] && nk[u]) names[u] = nk[u]; });
+  Object.keys(tour).forEach(w => Object.keys(tour[w]).forEach(u => { if (nk[u]) tour[w][u].n = nk[u]; }));
   const ids = Object.keys(names);
   const all = ids.map(u => ({ u: u, n: names[u], t: tp[u] || 0, g: gp[u] || 0, p: (tp[u] || 0) + (gp[u] || 0) })).sort((a, b) => b.p - a.p).slice(0, 2000);
   const tourOut = {};
