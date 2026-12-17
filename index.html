@@ -16,7 +16,8 @@
 <title>تعلّم الإنجليزية</title>
 <meta name="description" content="An Arabic-English vocabulary trainer for 1100 common English words with pictures of household tools, nature, electronics, sports, school and daily routines, where each learner registers a name, flips talking flashcards, and takes configurable tests of 1 to 100 words mixing any chosen picture, listening, meaning, fill-in-the-blank, sentence, spelling, matching or true-or-false modes with star ratings. Learners see their own results; the owner sees an admin panel of every learner and attempt. Soft periwinkle and pale yellow, right-to-left, like a classroom quiz app with a teacher dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#F4F7F6,#0D1719);--hd:light-dark(#0F6B70,#0E2A2D);--ink:light-dark(#17262B,#E7F0EF);--mut:light-dark(#5E7177,#9DB2B3);--blue:light-dark(#127C82,#3DB2B5);--blue2:light-dark(#E3F1F0,#1A3134);--yel:light-dark(#F2B05E,#F2B866);--star:light-dark(#E89B2D,#F2B866);--line:light-dark(#DCE7E5,#24393C);--ok:light-dark(#23935F,#4FCB8D);--okb:light-dark(#E2F4EA,#143326);--bad:light-dark(#D9534F,#F07B76);--badb:light-dark(#FBE9E8,#3A1E1E);--card:light-dark(#FFFFFF,#142326)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -4413,7 +4414,7 @@ st.addEventListener('click',e=>{
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* update button */
-const APPVER='learn-english-v35';
+const APPVER='learn-english-v36';
 async function latestVer(){try{const r=await timeout(fetch('sw.js?_='+Date.now(),{cache:'no-store'}),8000),t=await r.text(),m=t.match(/CACHE='([^']+)'/);return m?m[1]:null}catch(e){return null}}
 async function checkUpd(){if(!location.protocol.startsWith('http'))return;const v=await latestVer(),b=$('#upd');if(!b||!v)return;const nw=v!==APPVER;b.classList.toggle('new',nw);b.querySelector('.udot').hidden=!nw;b.childNodes[1].textContent=' '+(nw?'تحديث جديد متوفر':LB('upd','تحديث التطبيق'))}
 async function doUpd(){const b=$('#upd');b.classList.add('spin');b.disabled=true;try{syncNow&&syncNow(1)}catch(e){}
@@ -4427,15 +4428,20 @@ if('speechSynthesis' in window){loadDV();try{speechSynthesis.onvoiceschanged=loa
 header();
 connect().finally(async()=>{
   header();
-  await loadCfg();header();
-  if(CFG.maint&&!OWNER)return maintView();
-  if(blockedMe())return blockedView();
+  // open instantly with the saved settings; fetch fresh settings from the sheet in the background
+  const cfgP=loadCfg(),hadCfg=(()=>{try{return !!localStorage.getItem('v320c')}catch(e){return false}})();
+  if(!hadCfg)await Promise.race([cfgP,new Promise(r=>setTimeout(r,2500))]);
+  header();
+  const startView=()=>{if(CFG.maint&&!OWNER)return maintView();if(blockedMe())return blockedView();
+    if(!S.name)return CFG.regOpen?regView():closedView();if(ONLINE&&ME&&ME.name!==S.name)S.name=ME.name;go(FZIN?'games':(S.view||'home'))};
   if(location.protocol=='https:'||window.__IGTEST)instGuide();
-  loadContent();
   if(!S.name&&AUTORS&&ENDPOINT){try{await restore(AUTORS);ME={name:S.name};toast('تم استرجاع تقدّمك تلقائياً ✓')}catch(e){}}
-  if(!S.name)return CFG.regOpen?regView():closedView();
-  if(ONLINE&&ME&&ME.name!==S.name)S.name=ME.name;
-  go(FZIN?'games':(S.view||'home'));
+  const before=JSON.stringify(CFG);startView();
+  setTimeout(()=>loadContent(),1500);
+  await cfgP;if(JSON.stringify(CFG)===before)return;header();
+  if(CFG.maint&&!OWNER)return maintView();if(blockedMe())return blockedView();
+  if(!S.name){if(!CFG.regOpen&&!$('#nm')?.value)closedView();return}
+  if(['home','learnhub','me'].includes(S.view)||(S.view=='games'&&!FZ))go(S.view);
 });
 window.__T=()=>({W,R,XR,S,FZ,LS});
 }
