@@ -477,6 +477,20 @@ td .lnk{min-height:32px;padding:0;font-weight:700;text-align:start}
 .h2cta{min-height:58px;font-size:19px;margin:12px 0;border-radius:18px}
 .h2row{width:100%;display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:16px;padding:10px 14px;margin:8px 0;text-align:right;cursor:pointer}.h2row span{font-size:26px}.h2row div{flex:1}.h2row small{display:block;color:var(--mut)}.h2row i{font-style:normal;font-size:22px;color:var(--mut)}
 .h2row.tour{border-color:var(--yel);background:color-mix(in srgb,var(--yel) 14%,var(--card))}
+.jmcard{width:100%;display:flex;align-items:center;gap:10px;border:2px solid var(--blue);background:linear-gradient(135deg,var(--blue2),var(--card));color:inherit;font:inherit;border-radius:18px;padding:8px 12px;margin:0 0 12px;text-align:right;cursor:pointer}
+.jmcard b{font-size:17px;display:block}.jmcard small{color:var(--mut);display:block;margin-bottom:5px}.jmci{flex:none}.jmgo{font-style:normal;font-size:24px;color:var(--blue)}
+.jmap{position:relative;overflow:hidden;padding:10px 0 30px;background:repeating-linear-gradient(transparent 0 14px,var(--line) 14px 22px) center/4px 100% no-repeat}
+.jmsec{position:relative;z-index:1;margin:22px auto 10px;width:max-content;max-width:90%;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:700;display:flex;gap:6px;align-items:center}
+.jmrow{position:relative;display:flex;flex-direction:column;align-items:center;margin:10px 0;transform:translateX(var(--x))}
+.jmn{width:68px;height:68px;border-radius:50%;border:0;cursor:pointer;font-size:28px;display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .15s}
+.jmn.open{background:var(--blue);color:#fff}.jmn.done{background:var(--ok);color:#fff}.jmn.lock{background:var(--line);color:var(--mut);cursor:default;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.jmn.gift.open,.jmn.gift.done{background:#F2B05E}.jmn.boss{width:84px;height:84px;font-size:36px}.jmn.boss.open,.jmn.boss.done{background:#E5615B}
+.jmn.cur{animation:jmp 1.4s ease-in-out infinite;outline:4px solid color-mix(in srgb,var(--blue) 35%,transparent);outline-offset:4px}@keyframes jmp{50%{transform:scale(1.08)}}
+.jmn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}.jml{display:flex;flex-direction:column;align-items:center;font-size:12px;margin-top:4px}.jml i{font-style:normal;font-size:11px;letter-spacing:-2px}
+.jmme{position:absolute;inset-inline-end:calc(50% + 46px);top:0}
+.jmw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:150px;overflow:auto}.jmw span{background:var(--bg);border-radius:999px;padding:4px 10px;font-size:14px}
+.jmres{display:flex;flex-direction:column;align-items:center;gap:4px;border-radius:16px;padding:10px;margin-bottom:10px}.jmres.ok{background:var(--okb)}.jmres.no{background:var(--badb)}.jmres small{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.jmn.cur{animation:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <main class="wrap">
@@ -2339,7 +2353,7 @@ async function loadAttempts(id){return (AD.rows||[]).filter(r=>r.uid==id&&r.type
 
 /* ---------- global settings (admin) ---------- */
 const CFG0={title:'تعلّم الإنجليزية',credit:'Created by Riyadh',welcome:'ماذا تريد أن تفعل اليوم؟',announce:'',
-  sec:{test:1,learn:1,grammar:1,verbs:1,phrases:1,stories:1,board:1,review:1,place:1,cert:1,share:1,nameRestore:1,games:1,daily:1},
+  sec:{test:1,learn:1,grammar:1,verbs:1,phrases:1,stories:1,board:1,review:1,place:1,cert:1,share:1,nameRestore:1,games:1,daily:1,journey:1},jmPass:70,
   autoSec:7,maxQ:100,defLevel:'mid',easySec:0,midSec:0,hardSec:15,matchSec:40,userTimer:1,regOpen:1,blocked:[],
   maint:0,maintMsg:'التطبيق في صيانة، نعود قريباً.',lockLv:0,lockPct:70,goal:0,fixTest:0,fixN:20,fixLevel:'mid',hOrder:['hero','ob','today','kpis','acts','last'],hHide:[],aOrder:['panel','games','learn','grammar','phrases','stories','board','mine','mistlearn'],th:{p:'',h:'',a:'',mode:'auto',font:'',fs:16,rad:'',cols:2,mascot:1,heroSt:'grad'},lb:{}};
 const HBLK=[['hero','بطاقة الترحيب والشخصية'],['ob','رحلتك الأولى (للجدد)'],['today','هدف اليوم والواجبات'],['kpis','إحصائيات المستخدم'],['acts','أزرار الأقسام'],['last','آخر اختبار']];
@@ -2351,12 +2365,13 @@ const LBK=[['t_home','تبويب: الرئيسية','الرئيسية'],['t_test
 const LB=(k,d)=>(CFG.lb&&CFG.lb[k])||d,LE=(k,d)=>esc(LB(k,d));
 const HEXOK=v=>/^#[0-9a-fA-F]{6}$/.test(v||'');
 const ordFix=(a,all)=>{a=Array.isArray(a)?a.filter(k=>all.includes(k)):[];a=[...new Set(a)];all.forEach(k=>{if(!a.includes(k))a.push(k)});return a};
-const SECN=[['test','الاختبار'],['learn','الحفظ'],['grammar','القواعد'],['verbs','الأفعال الشاذة'],['phrases','العبارات'],['stories','القصص'],['games','التسلية والألعاب'],['daily','درس اليوم'],['board','المتصدرون'],['review','المراجعة الذكية'],['place','اختبار تحديد المستوى'],['cert','الشهادات'],['share','زر مشاركة الرابط'],['nameRestore','استرجاع التقدّم بالاسم عند التسجيل']];
+const SECN=[['test','الاختبار'],['learn','الحفظ'],['grammar','القواعد'],['verbs','الأفعال الشاذة'],['phrases','العبارات'],['stories','القصص'],['games','التسلية والألعاب'],['daily','درس اليوم'],['journey','خريطة الرحلة'],['board','المتصدرون'],['review','المراجعة الذكية'],['place','اختبار تحديد المستوى'],['cert','الشهادات'],['share','زر مشاركة الرابط'],['nameRestore','استرجاع التقدّم بالاسم عند التسجيل']];
 let CFG=JSON.parse(JSON.stringify(CFG0));
 function mergeCfg(o){if(!o||typeof o!=='object')return;const c=JSON.parse(JSON.stringify(CFG0));
   ['title','credit','welcome','announce'].forEach(k=>{if(typeof o[k]=='string')c[k]=o[k].slice(0,k=='announce'?600:80)});
   if(o.sec&&typeof o.sec=='object')Object.keys(c.sec).forEach(k=>{if(o.sec[k]!=null)c.sec[k]=o.sec[k]?1:0});
   [['autoSec',3,30],['maxQ',5,100],['matchSec',15,120]].forEach(([k,a,b])=>{const v=parseInt(o[k]);if(!isNaN(v))c[k]=Math.min(b,Math.max(a,v))});
+  {const jp=parseInt(o.jmPass);c.jmPass=[50,60,70,80,90].includes(jp)?jp:70}
   ['easySec','midSec','hardSec'].forEach(k=>{const v=parseInt(o[k]);if(!isNaN(v))c[k]=v<=0?0:Math.min(60,Math.max(5,v))});c.userTimer=o.userTimer===0||o.userTimer===false?0:1;
   if(['easy','mid','hard'].includes(o.defLevel))c.defLevel=o.defLevel;c.regOpen=o.regOpen===0||o.regOpen===false?0:1;
   if(Array.isArray(o.blocked))c.blocked=o.blocked.map(String).slice(0,500);
@@ -2445,6 +2460,7 @@ function adminSettingsHTML(){const c=CFG;
     <div class="fld" style="flex:1"><label for="cHm">متوسط</label><input type="text" inputmode="numeric" id="cHm" value="${c.midSec}"></div>
     <div class="fld" style="flex:1"><label for="cH">مهاري</label><input type="text" inputmode="numeric" id="cH" value="${c.hardSec}"></div></div>
    <div class="fld"><label for="cM">ثواني شاشة التوصيل (عند تفعيل المؤقّت)</label><input type="text" inputmode="numeric" id="cM" value="${c.matchSec}"></div>
+   <div class="fld"><label for="cJP">🗺️ نسبة النجاح لفتح محطات خريطة الرحلة</label><select id="cJP">${[50,60,70,80,90].map(v=>`<option value="${v}" ${(c.jmPass||70)==v?'selected':''}>${v}%</option>`).join('')}</select></div>
    <label class="tog"><input type="checkbox" id="cUT" ${c.userTimer?'checked':''}> السماح للمستخدم بتعديل المؤقّت بين 15 و30 ثانية</label>
    <div class="fld"><label for="cL">الصعوبة الافتراضية للمستخدمين الجدد</label><select id="cL">${Object.entries(LV).map(([k,t])=>`<option value="${k}" ${c.defLevel==k?'selected':''}>${t}</option>`).join('')}</select></div>
    <label class="tog"><input type="checkbox" id="cF" ${c.fixTest?'checked':''}> تثبيت إعدادات الاختبار للجميع (لا يغيّرها المستخدم)</label>
@@ -2504,7 +2520,7 @@ function adminSettingsBind(){const f=$('#cfgf');if(!f)return;const d=f.closest('
   f.addEventListener('submit',async e=>{e.preventDefault();
     const sec={};f.querySelectorAll('[data-sec]').forEach(x=>sec[x.dataset.sec]=x.checked?1:0);
     const o={title:$('#cT').value.trim()||CFG0.title,credit:$('#cC').value.trim(),welcome:$('#cW').value.trim()||CFG0.welcome,announce:$('#cA').value.trim(),sec,
-      autoSec:$('#cS').value,maxQ:$('#cQ').value,easySec:$('#cHe').value,midSec:$('#cHm').value,hardSec:$('#cH').value,matchSec:$('#cM').value,userTimer:$('#cUT').checked?1:0,defLevel:$('#cL').value,regOpen:$('#cR').checked?1:0,blocked:CFG.blocked,
+      autoSec:$('#cS').value,maxQ:$('#cQ').value,easySec:$('#cHe').value,midSec:$('#cHm').value,hardSec:$('#cH').value,matchSec:$('#cM').value,userTimer:$('#cUT').checked?1:0,jmPass:+$('#cJP').value,defLevel:$('#cL').value,regOpen:$('#cR').checked?1:0,blocked:CFG.blocked,
       fixTest:$('#cF').checked?1:0,fixN:$('#cFN').value,fixLevel:$('#cFL').value,lockLv:$('#cK').checked?1:0,lockPct:$('#cKP').value,goal:$('#cG').value,maint:$('#cX').checked?1:0,maintMsg:$('#cXM').value,hOrder:HD.h,hHide:HD.hide,aOrder:HD.a,th:{...TD},lb:Object.fromEntries([...document.querySelectorAll('#cfgf [data-lb]')].map(x=>[x.dataset.lb,x.value.trim()]).filter(x=>x[1]))};
     await saveCfg(o,'#cfgmsg')})}
 async function saveCfg(o,msgSel){const m=msgSel&&$(msgSel);if(m)m.textContent='جارٍ الحفظ…';
@@ -2535,7 +2551,7 @@ function header(){
   prog();if(typeof bnavSync=='function')bnavSync();
 }
 function go(v){if({test:1,learn:1,grammar:1,phrases:1,stories:1,board:1,games:1}[v]&&!secOn(v))v='home';if(v!='games'&&typeof fzStop=='function'){fzStop();FZ=null}if(v!='admin')applyTheme(CFG.th);stopTimers();LS=null;if(typeof TUT!=='undefined')TUT=null;if(typeof XR!=='undefined')XR=null;if(typeof GR!=='undefined')GR=null;if(!S.name)return regView();if(v=='admin'&&!OWNER){S.view='admin';header();return adminLogin()}S.view=v;save();header();
-  if({learn:1,grammar:1,phrases:1,stories:1,games:1,test:1}[v])S.lastV=v;(({home,test:panel,learn,grammar,phrases,stories,games,board,mine,admin,learnhub,me})[v]||home)();window.scrollTo({top:0})}
+  if({learn:1,grammar:1,phrases:1,stories:1,games:1,test:1}[v])S.lastV=v;(({home,test:panel,learn,grammar,phrases,stories,games,board,mine,admin,learnhub,me,journey})[v]||home)();window.scrollTo({top:0})}
 
 /* register */
 function regView(){
@@ -2797,6 +2813,7 @@ function lmark(ok){
   LS.i++;startWord();
 }
 function learnDone(){
+  if(LS&&LS.jm!=null){const i=LS.jm,N=LS.words.length;LS=null;st.innerHTML=`<div class="q res"><div class="mres">${mascot('cheer','',110)}<p>${GX('رائع! راجعت','رائع! راجعتِ')} ${N} كلمات 🎉</p></div><p style="color:var(--mut)">جاهز للتحدّي؟ اجتزه لتفتح المحطة التالية.</p><div class="row2"><button class="btn p" data-jma="test" data-i="${i}">⚡ ابدأ التحدّي</button><button class="btn" data-a="journey">🗺️ الخريطة</button></div></div>`;sndWin();return}
   if(LS&&LS.dl){const N=LS.words.length;LS=null;dlMark('l');st.innerHTML=`<div class="q res"><div class="mres">${mascot('cheer','',110)}<p>${GX('رائع! تعلّمت','رائع! تعلّمتِ')} ${N} كلمات جديدة 🎉</p></div><div class="row2"><button class="btn p" data-a="home">العودة لدرس اليوم</button></div></div>`;sndWin();confetti();return}
   if(LS.ob){S.ob.s=Math.max(S.ob.s,1);save();const N=LS.words.length,P=LS.pts||0,K=LS.done;LS=null;st.innerHTML=`<div class="q res"><div class="mres">${mascot('cheer','trophy',110)}<p>${GX('رائع! تعلّمت','رائع! تعلّمتِ')} ${N} كلمات جديدة 🎉</p></div><div class="score">⭐ ${P}</div><p style="color:var(--mut);margin:4px 0">نقطة من ${N*25} · أتقنت ${K} من ${N} كلمات</p><p style="color:var(--mut)">الخطوة التالية: ⚡ تحدّي الصور، أسئلة متنوعة مع مؤقّت!</p><div class="row2"><button class="btn p" data-a="obgo">التالي ←</button><button class="btn" data-a="home">الصفحة الرئيسية</button></div></div>`;sndWin();confetti();return}
   const N=LS.words.length;
@@ -3002,6 +3019,7 @@ async function gFinish(){
    <div class="row3"><button class="btn p" data-a="gagain">الإعادة بنفس الإعدادات</button><button class="btn" data-a="gpanel">اختبار جديد</button><button class="btn" data-a="glist">دروس القواعد</button></div></div>`;
   celebrate(pct);
   if(TAG.review||TAG.dl)dlMark('r');
+  if(TAG.jm)jmDone(TAG.jm,pct);
   if(TAG.ob){S.ob.s=Math.max(S.ob.s,2);save();const b=$('.res .row3');if(b)b.insertAdjacentHTML('beforebegin',`<div class="row2 one"><button class="btn p" data-a="obgo">الخطوة الأخيرة: قصة الباندا 🐼</button></div>`)}
   const ok=await saveAttempt(a);const sv=$('#sv');if(sv)sv.textContent=ok?'حُفظت النتيجة ✓':'حُفظت النتيجة على جهازك، وستُرسل تلقائياً عند توفر الاتصال.';
 }
@@ -3272,12 +3290,12 @@ function startAssign(id){const a=(ASSIGNS||[]).find(x=>String(x.id)==id);if(!a)r
   else{S.view='test';header();startTest({g:src,f:'all',modes:MIDS.slice(),n,level:LV[a.lv]?a.lv:'mid',tag})}window.scrollTo({top:0})}
 
 /* ---- sync & restore ---- */
-function packS(){const o={gender:S.gender||'',k:S.k,x:S.x,seen:Object.keys(S.seen),srs:S.srs,gp:S.gp,pp:S.pp,sp:S.sp,day:S.day,goal:S.goal,sbest:S.sbest,place:S.place||null,adone:S.adone,cert:S.cert,pub:S.pub||0,h:S.h.slice(0,40)};
+function packS(){const o={jm:S.jm||{},jmBoss:S.jmBoss||0,gender:S.gender||'',k:S.k,x:S.x,seen:Object.keys(S.seen),srs:S.srs,gp:S.gp,pp:S.pp,sp:S.sp,day:S.day,goal:S.goal,sbest:S.sbest,place:S.place||null,adone:S.adone,cert:S.cert,pub:S.pub||0,h:S.h.slice(0,40)};
   let s=JSON.stringify(o);if(s.length>45000){o.h=S.h.slice(0,8);s=JSON.stringify(o)}return s}
 let SYP=0;const syncNow=ka=>{SYP=0;clearTimeout(SYT);if(!ENDPOINT||!S.name)return;post({type:'sync',uid,name:S.name,data:packS(),at:Date.now()},ka)};
 function syncSoon(){if(!ENDPOINT||!S.name)return;clearTimeout(SYT);SYP=1;SYT=setTimeout(()=>syncNow(),2500)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&SYP)syncNow(1)});addEventListener('pagehide',()=>{if(SYP)syncNow(1)});
-function applyPack(d){S.ob={done:1,old:1};if(d.gender)S.gender=d.gender;['k','x','srs','gp','pp','sp','day','adone','cert'].forEach(k=>{if(d[k]&&typeof d[k]=='object')S[k]=d[k]});
+function applyPack(d){S.ob={done:1,old:1};if(d.jm)S.jm=d.jm;if(d.jmBoss)S.jmBoss=d.jmBoss;if(d.gender)S.gender=d.gender;['k','x','srs','gp','pp','sp','day','adone','cert'].forEach(k=>{if(d[k]&&typeof d[k]=='object')S[k]=d[k]});
   S.seen={};(d.seen||[]).forEach(n=>S.seen[n]=1);if(d.goal)S.goal=d.goal;if(d.sbest)S.sbest=d.sbest;if(d.place)S.place=d.place;S.pub=d.pub||0;if(Array.isArray(d.h))S.h=d.h}
 async function restore(code){const r=await timeout(fetch(ENDPOINT+'?action=restore&uid='+encodeURIComponent(code)),15000),j=await r.json();
   if(!j||!j.ok||!j.data)throw new Error('notfound');applyPack(JSON.parse(j.data));S.uid=code;uid=code;setCk(code);S.name=String(j.name||S.name||'');save()}
@@ -3654,7 +3672,7 @@ const BDG=[['first','🎯','أول اختبار',()=>S.h.length>=1],['t10','📝
  ['w50','📚','50 كلمة',()=>Object.keys(S.k).length>=50],['w200','🧠','200 كلمة',()=>Object.keys(S.k).length>=200],['w500','🏛️','500 كلمة',()=>Object.keys(S.k).length>=500],
  ['g1','🎮','أول لعبة',()=>(S.gmn||0)>=1],['g25','🕹️','25 لعبة',()=>(S.gmn||0)>=25],['win','⚔️','فزت بتحدٍّ',()=>(S.wins||0)>=1],['tour','🏆','شاركت في البطولة',()=>Object.keys(S.tour||{}).length>=1],
  ['d1','📅','أول درس يومي',()=>Object.values(S.dl||{}).some(d=>d.done)],['d7','🗓️','7 دروس يومية',()=>Object.values(S.dl||{}).filter(d=>d.done).length>=7],
- ['rec','🎙️','سجّلت صوتك 5 مرات',()=>(S.recN||0)>=5],['dict','✍️','أول إملاء',()=>((S.gm||{}).dict||0)>0],['lv5','⭐','وصلت المستوى 5',()=>lvOf(S.xp||0)>=4]];
+ ['rec','🎙️','سجّلت صوتك 5 مرات',()=>(S.recN||0)>=5],['dict','✍️','أول إملاء',()=>((S.gm||{}).dict||0)>0],['lv5','⭐','وصلت المستوى 5',()=>lvOf(S.xp||0)>=4],['jm5','🗺️','5 محطات في الخريطة',()=>Object.keys(S.jm||{}).length>=5],['jmboss','🏰','هزمت محطة البطل',()=>(S.jmBoss||0)>=1]];
 function checkBadges(){S.bdg=S.bdg||{};const nw=BDG.filter(b=>!S.bdg[b[0]]&&(()=>{try{return b[3]()}catch(e){return false}})());if(!nw.length)return;
   nw.forEach(b=>S.bdg[b[0]]=Date.now());save();setTimeout(()=>{if(S.snd)sndCombo&&sndCombo();pop(`<span style="font-size:26px">${nw[0][1]}</span><span>🏅 وسام جديد: ${nw[0][2]}${nw.length>1?' +'+(nw.length-1):''}</span>`,'combo')},900)}
 function badgesHTML(){S.bdg=S.bdg||{};return `<div class="bdgs">${BDG.map(b=>`<div class="bdg${S.bdg[b[0]]?' on':''}" title="${b[2]}"><span>${S.bdg[b[0]]?b[1]:'🔒'}</span><small>${b[2]}</small></div>`).join('')}</div>`}
@@ -3966,14 +3984,14 @@ document.addEventListener('click',async e=>{let b;if(b=e.target.closest('[data-u
 
 /* ---------- UI v2: bottom navigation, hubs, focused home ---------- */
 const UI2=!window.__UI1;
-const BTAB={home:'home',learnhub:'learnhub',learn:'learnhub',grammar:'learnhub',phrases:'learnhub',stories:'learnhub',games:'games',test:'test',mine:'me',board:'me',me:'me'};
+const BTAB={home:'home',journey:'learnhub',learnhub:'learnhub',learn:'learnhub',grammar:'learnhub',phrases:'learnhub',stories:'learnhub',games:'games',test:'test',mine:'me',board:'me',me:'me'};
 const VLBL={learn:['🧠','الحفظ'],grammar:['📐','القواعد'],phrases:['💬','العبارات'],stories:['📖','القصص'],games:['🎮','التسلية'],test:['📝','الاختبار']};
 function bnavSync(){const b=$('#bnav');if(!b)return;const t=BTAB[S.view]||'home';b.querySelectorAll('[data-v]').forEach(x=>{x.setAttribute('aria-current',x.dataset.v==t?'page':'false');x.hidden=(x.dataset.v=='games'&&!secOn('games'))||(x.dataset.v=='test'&&!secOn('test'))});b.hidden=!S.name}
 if(UI2){document.documentElement.classList.add('ui2');const n=document.createElement('nav');n.id='bnav';n.setAttribute('aria-label','التنقل الرئيسي');
   n.innerHTML=[['home','🏠','الرئيسية'],['learnhub','📚','تعلّم'],['games','🎮','العب'],['test','📝','اختبر'],['me','👤','أنا']].map(([v,i,t])=>`<button data-v="${v}"><span aria-hidden="true">${i}</span><b>${t}</b></button>`).join('');
   document.body.appendChild(n);n.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)})}
 function learnhub(){const L=[['learn','🧠','الحفظ','بطاقات وتكرار وتهجئة'],['grammar','📐','القواعد',GT.length+' درساً بتمارين'],['verbs','🔁','الأفعال الشاذة','جدول واختبار'],['phrases','💬','العبارات',PH.length+' موقفاً يومياً'],['stories','📖','القصص',STO.length+' قصة مع أسئلة']].filter(x=>secOn(x[0]));
-  st.innerHTML=`<div class="ghero"><div><h2>📚 تعلّم</h2><p>اختر ما تريد تعلّمه اليوم.</p></div><div class="havi" style="margin:-10px 0 -24px">${mascot('happy','book',92)}</div></div>${dlCard()}
+  st.innerHTML=`<div class="ghero"><div><h2>📚 تعلّم</h2><p>اختر ما تريد تعلّمه اليوم.</p></div><div class="havi" style="margin:-10px 0 -24px">${mascot('happy','book',92)}</div></div>${jmCard()}${dlCard()}
   <div class="hubg">${L.map(([v,i,t,d])=>`<button class="hubc" data-hub="${v}"><span>${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>`}
 function me(){const k=Object.keys(S.k).length,n=S.h.length;
   st.innerHTML=`<div class="mehero"><div class="meav" data-mea="avatar">${mascot('happy','',104)}</div><div style="flex:1;min-width:0"><h2 style="margin:0">${esc(S.nick||S.name)}</h2><small>${k} كلمة · ${n} اختبار · 🔥 ${streakNow()} يوم</small></div></div>${lvCard()}
@@ -3988,6 +4006,7 @@ function homeV2(){const t=S.day[dk()]||0,g=goalV(),pc=Math.min(100,Math.round(t/
    <small>${pc>=100?'أنجزت هدف اليوم 🎉':`باقي ${Math.max(0,g-t)} نشاط لهدف اليوم`} · 🔥 ${streakNow()} · ⭐ م${lvInfo().lv}</small><div class="bar sm"><i style="width:${pc}%"></i></div></div></div>
   <button class="btn p wide h2cta" data-a="${cta[0]}">${cta[1]} ${cta[2]}</button>
   ${ob?obCard():secOn('daily')&&!d.done?dlCard():''}
+  ${ob?'':jmCard()}
   ${lv?`<button class="h2row" data-a="golast" data-v2="${lv}"><span>${VLBL[lv][0]}</span><div><small>تابع من حيث توقفت</small><b>${VLBL[lv][1]}</b></div><i>‹</i></button>`:''}
   ${secOn('games')?`<button class="h2row tour" data-a="tourgo"><span>🏆</span><div><small>بطولة الأسبوع</small><b>${FZG[T.g][1]}${tb?` · أفضل نتيجتك ${tb}`:''}</b></div><i>‹</i></button>
   <h3 class="fzh">العب الآن</h3><div class="hubg">${['ord','mem','hang','rush'].map(k=>`<button class="hubc sm" data-a="qgame" data-g="${k}"><span>${FZG[k][0]}</span><b>${FZG[k][1]}</b></button>`).join('')}</div>`:''}`;
@@ -4000,6 +4019,49 @@ document.addEventListener('click',e=>{let b;
   else if(a=='gogames'){e.stopPropagation();go('games')}
   else if(a=='golast'){e.stopPropagation();go(b.dataset.v2)}
   else if(a=='qgame'){e.stopPropagation();fzStart(b.dataset.g,'easy',fzSeed())}},true);
+
+/* ---------- journey map ---------- */
+let JMC=null;
+function jmStations(){if(JMC)return JMC;const ids=CATS.cats.map(c=>c[0]).filter(id=>!['newd','custom','hidden'].includes(id));ids.push('newd','custom');
+  const nm=Object.fromEntries(CATS.cats.map(c=>[c[0],[c[1],c[2]]])),out=[];
+  ids.forEach(cid=>{const ws=W.filter(x=>x.c==cid&&!x.hid);for(let i=0;i*10<ws.length;i++){const part=ws.slice(i*10,i*10+10);if(part.length<4&&i>0){out[out.length-1].words.push(...part);continue}
+    out.push({key:cid+'-'+i,cid,part:i+1,name:(nm[cid]||['كلمات','📘'])[0],ic:(nm[cid]||['','📘'])[1],words:part})}});
+  out.forEach((s,i)=>{s.i=i;s.kind=(i+1)%10==0?'boss':(i+1)%5==0?'gift':'norm'});return JMC=out}
+const jmPass=()=>CFG.jmPass||70;
+const jmStars=k=>(S.jm||{})[k]||0;
+function jmOpenIdx(){const L=jmStations();let i=0;while(i<L.length&&jmStars(L[i].key)>0)i++;return Math.min(i,L.length-1)}
+function jmTotalStars(){return Object.values(S.jm||{}).reduce((a,b)=>a+(+b||0),0)}
+function jmCard(){if(!secOn('journey'))return '';const L=jmStations(),cur=jmOpenIdx(),s=L[cur];
+  return `<button class="jmcard" data-a="journey"><div class="jmci">${mascot('happy','',64)}</div><div style="flex:1;min-width:0"><b>🗺️ خريطة الرحلة</b><small>المحطة ${cur+1} من ${L.length}: ${s.ic} ${esc(s.name)} · ⭐ ${jmTotalStars()}</small><div class="bar sm"><i style="width:${Math.round(cur/L.length*100)}%"></i></div></div><i class="jmgo">‹</i></button>`}
+function journey(){header();const L=jmStations(),cur=jmOpenIdx();let last='',h='';
+  L.forEach((s,i)=>{if(s.cid!==last){h+=`<div class="jmsec"><span>${s.ic}</span>${esc(s.name)}</div>`;last=s.cid}
+    const st=jmStars(s.key),open=i<=cur,x=[0,42,62,42,0,-42,-62,-42][i%8];
+    const icon=s.kind=='boss'?'🏆':s.kind=='gift'?'🎁':st?'✓':open?s.ic:'🔒';
+    h+=`<div class="jmrow" style="--x:${x}px">${i==cur?`<div class="jmme">${mascot('cheer','',58)}</div>`:''}<button class="jmn ${st?'done':open?'open':'lock'} ${s.kind}${i==cur?' cur':''}" data-jm="${i}" ${open?'':'aria-disabled="true"'} aria-label="المحطة ${i+1}: ${esc(s.name)} ${s.part}${st?'، '+st+' نجوم':open?'':'، مقفلة'}"><span>${icon}</span></button>
+     <div class="jml"><b>${i+1}</b>${st?'<i>'+'⭐'.repeat(st)+'</i>':''}</div></div>`});
+  st.innerHTML=`<div class="ghero"><div><h2>🗺️ خريطة الرحلة</h2><p>أكمل كل محطة لتفتح التي بعدها · ⭐ ${jmTotalStars()} نجمة</p></div><div class="havi" style="margin:-10px 0 -24px">${mascot('happy','',90)}</div></div>
+  <div class="jmap">${h}</div>`;
+  setTimeout(()=>{const c=document.querySelector('.jmn.cur');if(c)c.scrollIntoView({block:'center',behavior:'smooth'})},120)}
+function jmSheet(i){const L=jmStations(),s=L[i];if(i>jmOpenIdx())return toast('🔒 أكمل المحطة السابقة أولاً');const stz=jmStars(s.key),boss=s.kind=='boss';
+  let d=$('#jms');if(d)d.remove();d=document.createElement('div');d.id='jms';d.className='shs';
+  d.innerHTML=`<div class="shc"><div style="font-size:42px">${boss?'🏆':s.kind=='gift'?'🎁':s.ic}</div><h3>المحطة ${i+1}: ${esc(s.name)}${L.filter(x=>x.cid==s.cid).length>1?' '+s.part:''}</h3>
+   ${boss?'<p class="lead" style="text-align:center;margin:0">محطة البطل: تحدٍّ شامل لكلمات المحطات السابقة. الفوز يعطي +60 خبرة.</p>':s.kind=='gift'?'<p class="lead" style="text-align:center;margin:0">محطة كنز 🎁: أكملها واحصل على +30 خبرة.</p>':''}
+   <div class="jmw en">${s.words.map(x=>`<span>${x.p||'🔤'} ${esc(x.w)}</span>`).join('')}</div>
+   ${stz?`<p style="margin:0">أفضل نتيجة: ${'⭐'.repeat(stz)}${'☆'.repeat(3-stz)}</p>`:`<p class="note" style="margin:0">تحتاج ${jmPass()}% على الأقل لتفتح المحطة التالية.</p>`}
+   <button class="btn wide" data-jma="learn" data-i="${i}">🧠 تعلّم الكلمات أولاً</button><button class="btn p wide" data-jma="test" data-i="${i}">⚡ ابدأ التحدّي</button><button class="btn ghost wide" data-jma="close">إغلاق</button></div>`;
+  document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target==d)d.remove()})}
+function jmWordsFor(i){const L=jmStations(),s=L[i];if(s.kind!='boss')return s.words;const prev=L.slice(Math.max(0,i-9),i+1).flatMap(x=>x.words);return shuf(prev).slice(0,15)}
+function jmLearn(i){const s=jmStations()[i];S.view='learn';header();LS={words:s.words.slice(),i:0,cfg:{...S.lc,opts:['rep'],rep:2},steps:['rep','spell'],spN:1,spShow:1,done:0,jm:i,pts:0};startWord();window.scrollTo({top:0})}
+function jmTest(i){const s=jmStations()[i],ws=jmWordsFor(i);S.view='test';header();startTest({items:shuf(ws),modes:['mean','pic','listen','spell','tf'],n:ws.length,level:'mid',tag:{jm:s.key,jmi:i}});window.scrollTo({top:0})}
+function jmDone(key,pct){const L=jmStations(),i=L.findIndex(s=>s.key==key);if(i<0)return;const s=L[i],old=jmStars(key),pass=pct>=jmPass(),stz=pass?(pct==100?3:pct>=85?2:1):0;
+  S.jm=S.jm||{};if(stz>old)S.jm[key]=stz;save();
+  if(pass&&!old){if(s.kind=='gift')addXP(30);if(s.kind=='boss'){addXP(60);S.jmBoss=(S.jmBoss||0)+1}checkBadges();
+    setTimeout(()=>{sndWin();confetti();pop(`${mascot('cheer','trophy',46)}<span>${s.kind=='boss'?'🏆 هزمت محطة البطل! +60 خبرة':s.kind=='gift'?'🎁 فتحت الكنز! +30 خبرة':'🗺️ فُتحت المحطة '+(i+2)+'!'}</span>`,'combo')},900)}
+  const r=$('.res');if(r)r.insertAdjacentHTML('afterbegin',`<div class="jmres ${pass?'ok':'no'}"><b>${pass?'⭐'.repeat(stz)+' اجتزت المحطة '+(i+1):'لم تجتز المحطة بعد'}</b><small>${pass?'':'تحتاج '+jmPass()+'% · حاول مرة أخرى، تقدر!'}</small><button class="btn ${pass?'p':''}" data-a="journey">🗺️ العودة للخريطة</button></div>`)}
+document.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-jm]')){e.stopPropagation();return jmSheet(+b.dataset.jm)}
+  if(b=e.target.closest('[data-jma]')){e.stopPropagation();const a=b.dataset.jma,i=+b.dataset.i,d=$('#jms');if(d)d.remove();if(a=='learn')jmLearn(i);else if(a=='test')jmTest(i);return}
+  if(b=e.target.closest('[data-a=journey]')){e.stopPropagation();S.view='journey';return journey()}},true);
 
 /* ---------- test runner ---------- */
 let R=null,LASTRES='';
@@ -4145,6 +4207,7 @@ async function finish(){
 </div>`;
   celebrate(pct);
   if(TAG.review||TAG.dl)dlMark('r');
+  if(TAG.jm)jmDone(TAG.jm,pct);
   if(TAG.ob){S.ob.s=Math.max(S.ob.s,2);save();const b=$('.res .row3');if(b)b.insertAdjacentHTML('beforebegin',`<div class="row2 one"><button class="btn p" data-a="obgo">الخطوة الأخيرة: قصة الباندا 🐼</button></div>`)}
   const ok=await saveAttempt(a);
   if(!ok){const box=$('.res .row3');if(box){box.insertAdjacentHTML('beforebegin',`<div class="row2 one"><button class="btn y" data-a="copyres">نسخ النتيجة لإرسالها</button></div>`);LASTRES=`اختبار تعلّم الإنجليزية\nالاسم: ${S.name}\nالنتيجة: ${a.correct}/${a.total} (${a.pct}%) · ${rate(a.pct)}\nالأنواع: ${modesLabel(a)} · المستوى: ${LV[a.level]||''}\nالكلمات: ${a.group}\nالتاريخ: ${fmtD(a.at)}`}}
@@ -4340,7 +4403,7 @@ st.addEventListener('click',e=>{
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* update button */
-const APPVER='learn-english-v33';
+const APPVER='learn-english-v34';
 async function latestVer(){try{const r=await timeout(fetch('sw.js?_='+Date.now(),{cache:'no-store'}),8000),t=await r.text(),m=t.match(/CACHE='([^']+)'/);return m?m[1]:null}catch(e){return null}}
 async function checkUpd(){if(!location.protocol.startsWith('http'))return;const v=await latestVer(),b=$('#upd');if(!b||!v)return;const nw=v!==APPVER;b.classList.toggle('new',nw);b.querySelector('.udot').hidden=!nw;b.childNodes[1].textContent=' '+(nw?'تحديث جديد متوفر':LB('upd','تحديث التطبيق'))}
 async function doUpd(){const b=$('#upd');b.classList.add('spin');b.disabled=true;try{syncNow&&syncNow(1)}catch(e){}
