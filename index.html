@@ -3965,7 +3965,7 @@ document.addEventListener('click',async e=>{let b;if(b=e.target.closest('[data-u
     if(m)m.innerHTML=ok?`✓ تمت النسخة${url?` · <a href="${esc(url)}" target="_blank" rel="noopener">فتحها</a>`:''}`:'تعذّر النسخ. تأكد من تحديث كود الجدول.'}},true);
 
 /* ---------- UI v2: bottom navigation, hubs, focused home ---------- */
-const UI2=!!window.__UI2;
+const UI2=!window.__UI1;
 const BTAB={home:'home',learnhub:'learnhub',learn:'learnhub',grammar:'learnhub',phrases:'learnhub',stories:'learnhub',games:'games',test:'test',mine:'me',board:'me',me:'me'};
 const VLBL={learn:['🧠','الحفظ'],grammar:['📐','القواعد'],phrases:['💬','العبارات'],stories:['📖','القصص'],games:['🎮','التسلية'],test:['📝','الاختبار']};
 function bnavSync(){const b=$('#bnav');if(!b)return;const t=BTAB[S.view]||'home';b.querySelectorAll('[data-v]').forEach(x=>{x.setAttribute('aria-current',x.dataset.v==t?'page':'false');x.hidden=(x.dataset.v=='games'&&!secOn('games'))||(x.dataset.v=='test'&&!secOn('test'))});b.hidden=!S.name}
@@ -4340,7 +4340,7 @@ st.addEventListener('click',e=>{
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* update button */
-const APPVER='learn-english-v32';
+const APPVER='learn-english-v33';
 async function latestVer(){try{const r=await timeout(fetch('sw.js?_='+Date.now(),{cache:'no-store'}),8000),t=await r.text(),m=t.match(/CACHE='([^']+)'/);return m?m[1]:null}catch(e){return null}}
 async function checkUpd(){if(!location.protocol.startsWith('http'))return;const v=await latestVer(),b=$('#upd');if(!b||!v)return;const nw=v!==APPVER;b.classList.toggle('new',nw);b.querySelector('.udot').hidden=!nw;b.childNodes[1].textContent=' '+(nw?'تحديث جديد متوفر':LB('upd','تحديث التطبيق'))}
 async function doUpd(){const b=$('#upd');b.classList.add('spin');b.disabled=true;try{syncNow&&syncNow(1)}catch(e){}
