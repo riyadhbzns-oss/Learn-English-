@@ -6,3 +6,15 @@ Pyramid|هرم|The pyramid is very old.
 Microscope|مجهر|We used a microscope in science class.
 Parachute|مظلة هبوط|He jumped from the plane with a parachute.
 Lighthouse|منارة|The lighthouse helps ships at night.
+Oasis|واحة|We rested under the palm trees at the oasis.
+Pharmacist|صيدلي|The pharmacist explained how to take the medicine.
+Thermometer|ميزان الحرارة|Mom checked my temperature with a thermometer.
+Referee|حَكَم|The referee blew the whistle to start the match.
+Magnet|مغناطيس|The magnet picked up all the small nails.
+Frankincense|لُبان|Oman is famous for its frankincense trees.
+Harbor|ميناء|Many fishing boats are in the harbor today.
+Sandstorm|عاصفة رملية|We stayed inside because of the sandstorm.
+Stapler|دبّاسة|Please use the stapler to join these papers.
+Plumber|سبّاك|The plumber fixed the leaking pipe in the kitchen.
+Fossil|أحفورة|We found a fossil of a sea shell in the rock.
+Relieved|مرتاح البال|I felt relieved when I passed the exam.
