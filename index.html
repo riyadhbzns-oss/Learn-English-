@@ -466,6 +466,17 @@ td .lnk{min-height:32px;padding:0;font-weight:700;text-align:start}
 .rept td b{font-size:inherit}#rep .rept td,#rep .rept th{font-size:14px;color:#111;background:#fff}
 #rep h1,#rep h2,#rep p{color:#111}.ctf input,#nick{border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--card);color:var(--ink);min-height:44px}
 .chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:8px;margin-bottom:8px}.cho{border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:16px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;cursor:pointer}.cho.on{border-color:var(--blue);background:var(--blue2);box-shadow:0 4px 12px rgba(18,124,130,.18)}.cho b{font-size:13px}
+.ui2 #nav,.ui2 .prog,.ui2 #who{display:none}.ui2 header .top{margin:0}.ui2 header{padding-bottom:10px}.ui2 header .top h1{font-size:22px}.ui2 main{padding-bottom:96px}
+#bnav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+#bnav button{border:0;background:none;color:var(--mut);font:inherit;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;cursor:pointer;border-radius:12px}
+#bnav button span{font-size:22px;line-height:1.1;filter:grayscale(.6);opacity:.75}#bnav button[aria-current=page]{color:var(--blue)}#bnav button[aria-current=page] span{filter:none;opacity:1;transform:scale(1.12)}#bnav button[hidden]{display:none}
+.hubg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.hubc{border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;cursor:pointer}
+.hubc span{font-size:32px}.hubc b{font-size:16px}.hubc small{color:var(--mut);font-size:12px}.hubc.sm{padding:10px 6px}.hubc.sm span{font-size:26px}.hubc:active{transform:scale(.97)}
+.mehero{display:flex;align-items:center;gap:12px;background:var(--blue2);border-radius:20px;padding:12px 14px;margin-bottom:6px}.mehero small{color:var(--mut)}.meav,.h2a{cursor:pointer;flex:none}
+.h2c{display:flex;align-items:center;gap:12px;background:var(--blue2);border-radius:20px;padding:10px 14px}.h2c b{font-size:19px;display:block}.h2c small{color:var(--mut);display:block;margin-bottom:6px}
+.h2cta{min-height:58px;font-size:19px;margin:12px 0;border-radius:18px}
+.h2row{width:100%;display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:16px;padding:10px 14px;margin:8px 0;text-align:right;cursor:pointer}.h2row span{font-size:26px}.h2row div{flex:1}.h2row small{display:block;color:var(--mut)}.h2row i{font-style:normal;font-size:22px;color:var(--mut)}
+.h2row.tour{border-color:var(--yel);background:color-mix(in srgb,var(--yel) 14%,var(--card))}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <main class="wrap">
@@ -2381,7 +2392,7 @@ function applyCfg(){
   Object.entries(tabMap).forEach(([k,v])=>{const b=document.querySelector(`nav [data-v="${v}"]`);if(b)b.hidden=!secOn(k)});
   if(!S.lvlSet&&S.cfg&&CFG.defLevel)S.cfg.level=CFG.defLevel;
   applyTheme(CFG.th);
-  document.querySelectorAll('nav [data-v]').forEach(b=>{if(!b.dataset.def)b.dataset.def=b.textContent;b.textContent=LB('t_'+b.dataset.v,b.dataset.def)});
+  document.querySelectorAll('#nav [data-v]').forEach(b=>{if(!b.dataset.def)b.dataset.def=b.textContent;b.textContent=LB('t_'+b.dataset.v,b.dataset.def)});
   const dv=$('#alink');if(dv)dv.textContent=LB('dev','Developer Access');
   const up=$('#upd');if(up&&!up.classList.contains('new'))up.childNodes[1].textContent=' '+LB('upd','تحديث التطبيق');
 }
@@ -2520,11 +2531,11 @@ function header(){
   applyCfg();
   $('#who').innerHTML=S.name?`مرحباً، <b>${esc(S.name)}</b> <button data-a="rename">تغيير الاسم</button> <button data-a="users">👥 المستخدمون</button>`:'';
   document.querySelector('[data-v=admin]').hidden=!OWNER;
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==S.view));
-  prog();
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==S.view));
+  prog();if(typeof bnavSync=='function')bnavSync();
 }
 function go(v){if({test:1,learn:1,grammar:1,phrases:1,stories:1,board:1,games:1}[v]&&!secOn(v))v='home';if(v!='games'&&typeof fzStop=='function'){fzStop();FZ=null}if(v!='admin')applyTheme(CFG.th);stopTimers();LS=null;if(typeof TUT!=='undefined')TUT=null;if(typeof XR!=='undefined')XR=null;if(typeof GR!=='undefined')GR=null;if(!S.name)return regView();if(v=='admin'&&!OWNER){S.view='admin';header();return adminLogin()}S.view=v;save();header();
-  (({home,test:panel,learn,grammar,phrases,stories,games,board,mine,admin})[v]||home)();window.scrollTo({top:0})}
+  if({learn:1,grammar:1,phrases:1,stories:1,games:1,test:1}[v])S.lastV=v;(({home,test:panel,learn,grammar,phrases,stories,games,board,mine,admin,learnhub,me})[v]||home)();window.scrollTo({top:0})}
 
 /* register */
 function regView(){
@@ -2559,6 +2570,7 @@ function foundView(name,L){header();const d=t=>{try{return new Date(t).toLocaleD
   st.querySelector('[data-a=frnew]').addEventListener('click',async e=>{e.stopPropagation();await register(name);afterReg()},true)}
 /* home */
 function home(){
+  if(UI2)return homeV2();
   const h=S.h,k=Object.keys(S.k).length,m=Object.keys(S.x).length,n=h.length,avg=n?Math.round(h.reduce((s,a)=>s+(+a.pct||0),0)/n):0,last=h[0];
   const ann=`${CFG.announce?`<div class="announce"><b>📢 إعلان</b><p>${esc(CFG.announce)}</p></div>`:''}`;
   const AI=k=>LB('a_'+k+'_i','')?`<i class="aic" aria-hidden="true">${esc(LB('a_'+k+'_i',''))}</i>`:'';
@@ -3952,6 +3964,43 @@ document.addEventListener('click',async e=>{let b;if(b=e.target.closest('[data-u
     try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify({type:'backup',key:AKEY})}),60000),j=await r.json();ok=j&&j.ok;url=j&&j.url||''}catch(err){}
     if(m)m.innerHTML=ok?`✓ تمت النسخة${url?` · <a href="${esc(url)}" target="_blank" rel="noopener">فتحها</a>`:''}`:'تعذّر النسخ. تأكد من تحديث كود الجدول.'}},true);
 
+/* ---------- UI v2: bottom navigation, hubs, focused home ---------- */
+const UI2=!!window.__UI2;
+const BTAB={home:'home',learnhub:'learnhub',learn:'learnhub',grammar:'learnhub',phrases:'learnhub',stories:'learnhub',games:'games',test:'test',mine:'me',board:'me',me:'me'};
+const VLBL={learn:['🧠','الحفظ'],grammar:['📐','القواعد'],phrases:['💬','العبارات'],stories:['📖','القصص'],games:['🎮','التسلية'],test:['📝','الاختبار']};
+function bnavSync(){const b=$('#bnav');if(!b)return;const t=BTAB[S.view]||'home';b.querySelectorAll('[data-v]').forEach(x=>{x.setAttribute('aria-current',x.dataset.v==t?'page':'false');x.hidden=(x.dataset.v=='games'&&!secOn('games'))||(x.dataset.v=='test'&&!secOn('test'))});b.hidden=!S.name}
+if(UI2){document.documentElement.classList.add('ui2');const n=document.createElement('nav');n.id='bnav';n.setAttribute('aria-label','التنقل الرئيسي');
+  n.innerHTML=[['home','🏠','الرئيسية'],['learnhub','📚','تعلّم'],['games','🎮','العب'],['test','📝','اختبر'],['me','👤','أنا']].map(([v,i,t])=>`<button data-v="${v}"><span aria-hidden="true">${i}</span><b>${t}</b></button>`).join('');
+  document.body.appendChild(n);n.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)})}
+function learnhub(){const L=[['learn','🧠','الحفظ','بطاقات وتكرار وتهجئة'],['grammar','📐','القواعد',GT.length+' درساً بتمارين'],['verbs','🔁','الأفعال الشاذة','جدول واختبار'],['phrases','💬','العبارات',PH.length+' موقفاً يومياً'],['stories','📖','القصص',STO.length+' قصة مع أسئلة']].filter(x=>secOn(x[0]));
+  st.innerHTML=`<div class="ghero"><div><h2>📚 تعلّم</h2><p>اختر ما تريد تعلّمه اليوم.</p></div><div class="havi" style="margin:-10px 0 -24px">${mascot('happy','book',92)}</div></div>${dlCard()}
+  <div class="hubg">${L.map(([v,i,t,d])=>`<button class="hubc" data-hub="${v}"><span>${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>`}
+function me(){const k=Object.keys(S.k).length,n=S.h.length;
+  st.innerHTML=`<div class="mehero"><div class="meav" data-mea="avatar">${mascot('happy','',104)}</div><div style="flex:1;min-width:0"><h2 style="margin:0">${esc(S.nick||S.name)}</h2><small>${k} كلمة · ${n} اختبار · 🔥 ${streakNow()} يوم</small></div></div>${lvCard()}
+  <div class="hubg">${[['mine','📊','نتائجي','سجل الاختبارات'],['avatar','👕','شخصيتي','ملابس وإكسسوارات'],secOn('board')?['board','🏆','المتصدرون','ترتيب الأسبوع']:null,['users','👥','المستخدمون','إضافة وتبديل'],['rename','✏️','تغيير الاسم','اسمك في التطبيق'],secOn('share')?['share','📤','شارك التطبيق','مع زملائك']:null].filter(Boolean).map(([v,i,t,d])=>`<button class="hubc" data-mea="${v}"><span>${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+  <h2 class="sec" style="margin-top:22px">🏅 أوسمتي</h2>${badgesHTML()}`}
+function homeV2(){const t=S.day[dk()]||0,g=goalV(),pc=Math.min(100,Math.round(t/g*100)),d=dlToday(),ob=S.ob&&!S.ob.done&&!S.ob.hide,T=fzTour(),tb=(S.tour||{})[T.wk];
+  const nxt=['r','l','g'].find(x=>!d[x]);let cta;
+  if(ob)cta=['obgo','🚀',GX('ابدأ رحلتك الأولى','ابدئي رحلتك الأولى')];else if(secOn('daily')&&nxt)cta=['dlnext','▶️',d.r||d.l||d.g?'أكمل درس اليوم':'ابدأ درس اليوم'];else cta=['gogames','🎮','العب وتحدَّ أصدقاءك'];
+  const lv=S.lastV&&VLBL[S.lastV]?S.lastV:null;
+  st.innerHTML=installCard()+(CFG.announce?`<div class="announce"><b>📢 إعلان</b><p>${esc(CFG.announce)}</p></div>`:'')+msgCard()+`
+  <div class="h2c"><div class="h2a" data-mea="avatar">${mascot(pc>=100?'cheer':'happy','',84)}</div><div style="flex:1;min-width:0"><b>${esc(LB('hello','أهلاً'))} ${esc(S.name)}</b>
+   <small>${pc>=100?'أنجزت هدف اليوم 🎉':`باقي ${Math.max(0,g-t)} نشاط لهدف اليوم`} · 🔥 ${streakNow()} · ⭐ م${lvInfo().lv}</small><div class="bar sm"><i style="width:${pc}%"></i></div></div></div>
+  <button class="btn p wide h2cta" data-a="${cta[0]}">${cta[1]} ${cta[2]}</button>
+  ${ob?obCard():secOn('daily')&&!d.done?dlCard():''}
+  ${lv?`<button class="h2row" data-a="golast" data-v2="${lv}"><span>${VLBL[lv][0]}</span><div><small>تابع من حيث توقفت</small><b>${VLBL[lv][1]}</b></div><i>‹</i></button>`:''}
+  ${secOn('games')?`<button class="h2row tour" data-a="tourgo"><span>🏆</span><div><small>بطولة الأسبوع</small><b>${FZG[T.g][1]}${tb?` · أفضل نتيجتك ${tb}`:''}</b></div><i>‹</i></button>
+  <h3 class="fzh">العب الآن</h3><div class="hubg">${['ord','mem','hang','rush'].map(k=>`<button class="hubc sm" data-a="qgame" data-g="${k}"><span>${FZG[k][0]}</span><b>${FZG[k][1]}</b></button>`).join('')}</div>`:''}`;
+  if(typeof dueWords=='function'&&dueWords().length&&secOn('review'))st.insertAdjacentHTML('beforeend',`<button class="h2row" data-a="review"><span>🔁</span><div><small>مراجعة ذكية</small><b>${dueWords().length} كلمة تحتاج مراجعة</b></div><i>‹</i></button>`)}
+document.addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-hub]')){e.stopPropagation();const v=b.dataset.hub;if(v=='verbs'){S.view='grammar';header();verbs();window.scrollTo({top:0})}else go(v);return}
+  if(b=e.target.closest('[data-mea]')){e.stopPropagation();const v=b.dataset.mea;if(v=='avatar')avatarStudio();else if(v=='users')usersView();else if(v=='rename'){R=null;LS=null;regView()}else if(v=='share')shareApp();else go(v);return}
+  if(!(b=e.target.closest('#stage [data-a]')))return;const a=b.dataset.a;
+  if(a=='dlnext'){e.stopPropagation();const d=dlToday();dlGo(['r','l','g'].find(x=>!d[x])||'g')}
+  else if(a=='gogames'){e.stopPropagation();go('games')}
+  else if(a=='golast'){e.stopPropagation();go(b.dataset.v2)}
+  else if(a=='qgame'){e.stopPropagation();fzStart(b.dataset.g,'easy',fzSeed())}},true);
+
 /* ---------- test runner ---------- */
 let R=null,LASTRES='';
 function startTest(ov){
@@ -4291,7 +4340,7 @@ st.addEventListener('click',e=>{
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* update button */
-const APPVER='learn-english-v31';
+const APPVER='learn-english-v32';
 async function latestVer(){try{const r=await timeout(fetch('sw.js?_='+Date.now(),{cache:'no-store'}),8000),t=await r.text(),m=t.match(/CACHE='([^']+)'/);return m?m[1]:null}catch(e){return null}}
 async function checkUpd(){if(!location.protocol.startsWith('http'))return;const v=await latestVer(),b=$('#upd');if(!b||!v)return;const nw=v!==APPVER;b.classList.toggle('new',nw);b.querySelector('.udot').hidden=!nw;b.childNodes[1].textContent=' '+(nw?'تحديث جديد متوفر':LB('upd','تحديث التطبيق'))}
 async function doUpd(){const b=$('#upd');b.classList.add('spin');b.disabled=true;try{syncNow&&syncNow(1)}catch(e){}

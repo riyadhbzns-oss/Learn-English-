@@ -10,6 +10,7 @@ Live app: https://riyadhbzns-oss.github.io/Learn-English-/  (GitHub Pages, branc
   - Emoji line: `Word:🙂`
 - `dev/endpoint.txt` — the live Apps Script Web App URL.
 - `Code.gs` + `code.html` — Google Apps Script backend (the owner pastes it manually; avoid changing it in automatic runs).
+- `preview.html` — built automatically with the new layout (bottom navigation, `window.__UI2=1`); test file `dev/test_ui2.html`.
 - `sw.js` — bump `CACHE='learn-english-vNN'` on every release so users get the update.
 
 ## Build and test
