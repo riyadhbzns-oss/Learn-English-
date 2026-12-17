@@ -1,0 +1,13 @@
+const fs=require('fs');const vm=require('vm');
+function Sheet(n){this.d=[];}Sheet.prototype={appendRow(r){this.d.push(r.slice())},getLastRow(){return this.d.length},setFrozenRows(){},getDataRange(){const s=this;return{getValues:()=>s.d.map(r=>r.slice())}},getRange(r,c,nr,nc){const s=this;return{getValues:()=>s.d.slice(r-1,r-1+nr).map(x=>x.slice(c-1,c-1+nc)),setValues:v=>{v.forEach((row,i)=>row.forEach((x,j)=>{s.d[r-1+i][c-1+j]=x}))}}},deleteRow(i){this.d.splice(i-1,1)}};
+const sh={};const ss={getSheetByName:n=>sh[n],insertSheet:n=>(sh[n]=new Sheet(n)),getUrl:()=>'u',getName:()=>'b',getId:()=>'I'};let props={},cache={};
+const ctx={SpreadsheetApp:{openById:()=>ss,create:()=>ss},PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null,setProperty:(k,v)=>props[k]=v})},CacheService:{getScriptCache:()=>({get:k=>cache[k]||null,put:(k,v)=>cache[k]=v,remove:k=>delete cache[k],removeAll:ks=>ks.forEach(k=>delete cache[k])})},LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>{}})},ContentService:{createTextOutput:t=>({t,setMimeType(){return this}}),MimeType:{JSON:1}},Utilities:{sleep:()=>{}},Session:{getScriptTimeZone:()=>'UTC'},Logger:{log:()=>{}},console};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(process.argv[2],'utf8'),ctx);
+const P=o=>JSON.parse(ctx.doPost({postData:{contents:JSON.stringify(o)}}).t),G=p=>JSON.parse(ctx.doGet({parameter:p}).t);const now=Date.now();
+P({type:'attempt',uid:'a',name:'أحمد',pct:80,correct:8,total:10,at:now});P({type:'attempt',uid:'b',name:'سارة',pct:100,correct:10,total:10,at:now+1});
+P({type:'game',uid:'a',name:'أحمد',g:'cw',lv:'mid',c:1200,pts:12,secs:60,tour:1,wk:202651,at:now+2});
+P({type:'game',uid:'a',name:'أحمد',g:'cw',lv:'mid',c:900,pts:9,secs:60,tour:1,wk:202651,at:now+3});
+P({type:'game',uid:'c',name:'خالد',g:'mem',lv:'easy',c:500,pts:5,secs:30,tour:0,wk:202651,at:now+4});
+P({type:'game',uid:'b',name:'سارة',g:'cw',lv:'mid',c:1300,pts:13,secs:50,tour:1,wk:202651,at:now+5});
+console.log('dup',P({type:'game',uid:'b',name:'سارة',g:'cw',c:1300,pts:13,at:now+5}).dup,'bad',P({type:'game',uid:'x',c:99999,pts:1}).ok);
+const B=G({action:'board',uid:'a',wk:'202651'});console.log(JSON.stringify(B));

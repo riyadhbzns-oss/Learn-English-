@@ -1,0 +1,7 @@
+const fs=require('fs');const vm=require('vm');
+function Sheet(){this.d=[];}Sheet.prototype={appendRow(r){this.d.push(r.slice())},getLastRow(){return this.d.length},setFrozenRows(){},getDataRange(){const s=this;return{getValues:()=>s.d.map(r=>r.slice())}}};
+const B={};const mk=(id,n)=>{const sh={};const o={sh,getSheetByName:k=>sh[k],insertSheet:k=>(sh[k]=new Sheet()),getId:()=>id,getUrl:()=>id,getName:()=>id};if(n){const r=o.insertSheet('النتائج');for(let i=0;i<n;i++)r.appendRow([i])}B[id]=o;return o};
+mk('OLD',50);mk('MID',10);let created=0,props={};
+const ctx={DriveApp:{getFilesByName:()=>{const L=['MID','OLD'].map(id=>({getId:()=>id,isTrashed:()=>false}));let i=0;return{hasNext:()=>i<L.length,next:()=>L[i++]}}},SpreadsheetApp:{openById:id=>B[id],create:()=>{created++;return mk('NEW',0)}},PropertiesService:{getScriptProperties:()=>({getProperty:k=>props[k]||null,setProperty:(k,v)=>props[k]=v})},CacheService:{getScriptCache:()=>({get:()=>null,put(){},remove(){}})},LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},ContentService:{createTextOutput:t=>({t,setMimeType(){return this}}),MimeType:{JSON:1}},Utilities:{sleep(){}},Session:{getScriptTimeZone:()=>'UTC'},Logger:{log(){}},console};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(process.argv[2],'utf8'),ctx);
+console.log('new project picks:',ctx.book_().getId(),'| created new:',created,'| SID saved:',props.SID);

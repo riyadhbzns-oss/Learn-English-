@@ -1,0 +1,1100 @@
+Able|قادر|She is able to swim well.
+Above|فوق|The lamp is above the table.
+Afraid|خائف|My little brother is afraid of dogs.
+Again|مرة أخرى|Please say that again.
+Age|عمر|What is your age?
+Agree|يوافق|I agree with you.
+All|كل، جميع|All the students passed the test.
+Also|أيضاً|I like tea, and I also like coffee.
+Am|أكون (للمتكلم)|I am a student.
+And|واو العطف|I have a cat and a dog.
+Answer|إجابة، يجيب|Please answer the question.
+Appear|يظهر، يبدو|Stars appear at night.
+Are|يكون (للجمع)|They are my friends.
+As|مثل، كأن|He is as tall as his father.
+Baby|رضيع، صغير|The baby is sleeping.
+Bad|سيئ، رديء|The weather is bad today.
+Banana|موزة|I eat a banana every morning.
+Bar|شريط، قطعة مستطيلة|I bought a bar of chocolate.
+Bat|مضرب، خفاش|He hit the ball with a bat.
+Bear|يحمل، يتحمل، تلد|I can't bear this noise.
+Beauty|جمال، وسامة|The beauty of the sea is amazing.
+Before|قبل، أمام|Wash your hands before you eat.
+Behind|خلف، وراء|The cat is behind the door.
+Best|الأحسن، أفضل ما يكون|She is my best friend.
+Between|بين، وسط|The bank is between the school and the park.
+Bird|طائر|A bird is singing in the tree.
+Blood|دم|Blood is red.
+Board|لوح خشبي، سبورة|The teacher wrote on the board.
+Body|جسم|Exercise is good for your body.
+Book|كتاب، يحجز غرفة|I want to book a room at the hotel.
+Bother|يزعج|Please don't bother me now.
+Boy|ولد، صبي|The boy is playing football.
+Break|يكسر|Be careful, don't break the glass.
+Bring|يحضر|Please bring me some water.
+Brown|بني|He has brown eyes.
+Burn|يحترق، يشتعل، يحرق|Don't burn your hand on the stove.
+But|لكن، غير، سوى|I am tired, but I am happy.
+About|تقريباً، حول|It is about five o'clock.
+Add|يضيف|Add some sugar to the tea.
+After|بعد|We play after school.
+Against|ضد|They played against a strong team.
+Ago|منذ|I met him two years ago.
+Air|هواء|We need fresh air.
+Allow|يسمح|My father doesn't allow me to stay out late.
+Always|دائماً|She always smiles.
+Among|بين، وسط|He sat among his friends.
+Anger|غضب، يغضب|He could not hide his anger.
+Any|أي، أيما|Do you have any questions?
+Apple|تفاحة|An apple a day is good for you.
+Arrive|يصل|The train will arrive at six.
+Ask|يسأل، يطلب|Can I ask you a question?
+Back|خلف، ظهر|My back is in pain.
+Ball|كرة|The children kicked the ball.
+Bank|بنك، ضفة|I keep my money in the bank.
+Base|أساس، قاعدة|The base of the lamp is heavy.
+Be|يكون، يصبح|I want to be a doctor.
+Beat|يضرب، يهزم، يتغلب|Our team will beat them.
+Bed|سرير، فراش|I go to bed at ten.
+Begin|يبدأ|The class will begin soon.
+Believe|يؤمن، يصدق|I believe what you said.
+Better|أحسن، أفضل من|This phone is better than that one.
+Big|كبير|They live in a big house.
+Black|أسود|She has a black cat.
+Blue|أزرق|The sky is blue.
+Boat|قارب، زورق، مركب|We went fishing in a small boat.
+Bone|عظم|The dog is eating a bone.
+Both|كلا، كلاهما|Both of my sisters are teachers.
+Box|صندوق|Put the toys in the box.
+Bread|خبز|I bought fresh bread.
+Breathe|يتنفس|Breathe slowly and relax.
+Brother|أخ|My brother is older than me.
+Build|يبني|They want to build a new school.
+Busy|مشغول|I am busy today.
+By|بجانب، بواسطة|I go to work by car.
+Buy|يشتري|I want to buy a new bag.
+Can|يستطيع، يقدر، علبة|I can speak English.
+Car|سيارة|My father has a white car.
+Care|يعتني، يهتم|Nurses care for sick people.
+Case|حقيبة، علبة، حالة|Put your glasses in the case.
+Catch|يمسك، يقبض على|Try to catch the ball!
+Center|مركز، وسط، محور|The shop is in the center of the city.
+Change|يغير، يبدل، يصرف|I want to change my phone.
+Cheat|غشاش، يغش، يحتال|Never cheat in an exam.
+Child|طفل|The child is drawing a picture.
+Circle|حلقة، دائرة، يدور|Draw a circle on the paper.
+Class|درجة، طبقة، فصل|There are thirty students in my class.
+Clear|واضح، صافٍ|The water is clear.
+Close|يغلق، يقفل|Please close the window.
+Cold|بارد، زكام|It is cold today.
+Come|يأتي، يجيء|Come here, please.
+Compare|يقارن|Compare your answers with your friend.
+Cook|يطبخ|My mother likes to cook rice.
+Copy|ينسخ، نسخة|Copy the words into your notebook.
+Corner|زاوية|The shop is on the corner.
+Cost|ثمن، كلفة، يكلّف|How much does this shirt cost?
+Country|بلد، وطن|Oman is a beautiful country.
+Cow|بقرة|The cow gives us milk.
+Crime|جريمة|Stealing is a crime.
+Cry|يصيح، يبكي|Babies cry when they are hungry.
+Cut|يقص، يقطع|Cut the bread with a knife.
+Danger|خطر|Danger! Do not enter.
+Day|يوم|Have a nice day.
+Deep|عميق|The sea is very deep.
+Degree|درجة، شهادة|She has a degree in science.
+Depend|يتوقف على، يعتمد على|You can depend on me.
+Describe|يصف|Describe your house.
+Design|تصميم، يصمم|I like the design of this dress.
+Dictionary|قاموس|Look up the word in the dictionary.
+Different|مختلف|We are twins, but we are different.
+Direct|مباشر، يوجه|Is there a direct flight to London?
+Divide|يقسم|Divide the cake into eight pieces.
+Doctor|دكتور، طبيب|You should see a doctor.
+Door|باب، مدخل|Open the door, please.
+Doubt|شك، يشك، يرتاب|I have no doubt about it.
+Draw|يسحب، يرسم|Can you draw a horse?
+Call|نداء، ينادي، يتصل|I will call you tonight.
+Capital|عاصمة، رأس المال|Muscat is the capital of Oman.
+Card|بطاقة، ورقة لعب|I sent her a birthday card.
+Carry|يحمل|Can you carry this bag?
+Cat|قطة|The cat is drinking milk.
+Cause|سبب، يسبب|Smoking can cause illness.
+Chance|فرصة|Give me another chance.
+Charge|يشحن، يتهم|I need to charge my phone.
+Chicken|دجاجة|We had chicken for dinner.
+Choose|يختار|Choose the correct answer.
+City|مدينة|Dubai is a big city.
+Clean|نظيف، ينظف|Keep your room clean.
+Clock|ساعة حائط|The clock on the wall is slow.
+Cloud|سحابة|There is a dark cloud in the sky.
+Color|لون، يلون|What color is your car?
+Company|شركة، رفقة|He works for a big company.
+Complete|يكمل، كامل|Complete the sentence.
+Cool|معتدل البرودة، بارد|The evening is cool.
+Corn|ذرة|We eat corn in summer.
+Correct|يصحح، صحيح|Your answer is correct.
+Count|يعد، يحصي|Can you count to ten in English?
+Cover|غطاء، يغطي|Cover the food, please.
+Create|يصنع، يخلق|Artists create beautiful things.
+Cross|صليب، يعبر|Look both ways before you cross the road.
+Cup|فنجان، كوب|Would you like a cup of tea?
+Dance|رقصة، يرقص|They dance at weddings.
+Dark|داكن، قاتم، مظلم|It gets dark at seven.
+Decide|يقرر|I can't decide what to wear.
+Defeat|يهزم، هزيمة|They tried to defeat the other team.
+Delay|يؤجل، تأخير|The flight had a two-hour delay.
+Deposit|يودع، عربون|I want to deposit money in my account.
+Desert|صحراء|Camels live in the desert.
+Develop|يطور|We need to develop our skills.
+Die|يموت|Plants die without water.
+Difficult|صعب|This exercise is difficult.
+Discuss|يناقش|Let's discuss the plan.
+Do|يفعل، يعمل|I do my homework every day.
+Dog|كلب|The dog is barking.
+Double|مزدوج، مضاعف|I want a double room.
+Down|تحت، أسفل|Sit down, please.
+Dream|حلم، يحلم|I had a strange dream last night.
+Drink|مشروب، يشرب|Drink a lot of water.
+Dry|جاف، يجف|The clothes are dry now.
+Ear|أذن|She whispered in my ear.
+East|شرق|The sun rises in the east.
+Eat|يأكل|We eat lunch at one o'clock.
+Eight|ثمانية|I wake up at eight.
+Empty|فارغ، يفرغ|The bottle is empty.
+Enemy|خصم، عدو|The soldiers saw the enemy.
+Equal|يساوي، مساوٍ|Two plus two is equal to four.
+Evening|مساء|Good evening, everyone.
+Eye|عين|She has something in her eye.
+Fall|الخريف، يسقط|Be careful, don't fall!
+Far|بعيد|My school is not far from my house.
+Fat|سمين|The cat is very fat.
+Fill|يملأ، يحشو|Fill the glass with water.
+Find|يجد|I can't find my keys.
+Finish|ينهي|I will finish my work soon.
+First|أول|This is my first visit to Salalah.
+Fit|يلائم، مناسب لـ|These shoes fit me well.
+Fix|يصلح|Can you fix my bike?
+Fly|ذبابة، يطير|Birds can fly.
+Foot|قدم|I hurt my foot.
+Fork|شوكة|Eat with a fork.
+Free|حر، يحرر، مجاني|The museum is free on Fridays.
+Future|مستقبل|What are your plans for the future?
+Give|يعطي|Give me your hand.
+Gold|ذهب|She wears a gold ring.
+Grey|رمادي|My grandfather has grey hair.
+Green|أخضر|The grass is green.
+Hair|شعر|She has long hair.
+Happy|سعيد|I am happy to see you.
+Hat|قبعة|Wear a hat in the sun.
+He|هو|He is my uncle.
+Hear|يسمع|Can you hear me?
+Here|هنا|Wait for me here.
+Hole|ثقب، حفرة|There is a hole in my sock.
+Hope|أمل، يأمل|I hope you feel better soon.
+Hospital|مستشفى|She works in a hospital.
+Hotel|فندق|We stayed in a nice hotel.
+House|بيت، منزل|Their house has a garden.
+Hurt|يؤلم، يجرح|Did you hurt yourself?
+Drive|يقود، يسوق|Can you drive a car?
+During|أثناء، خلال|Don't talk during the lesson.
+Early|مبكر|I get up early.
+Easy|سهل|English is easy if you practice.
+Egg|بيضة|I had an egg for breakfast.
+Either|أي من، إحداهما|You can take either bus.
+End|نهاية، ينهي|This is the end of the story.
+Enough|كافٍ، يكفي|We have enough food.
+Even|حتى|Even children know that.
+Explain|يشرح|Can you explain this word?
+Face|وجه، يواجه|Wash your face.
+False|زائف، خاطئ|Is this sentence true or false?
+Farm|مزرعة|My uncle has a farm.
+Female|أنثى|The female lion hunts for food.
+Final|نهائي|This is the final exam.
+Finger|إصبع|I cut my finger.
+Fire|نار|Don't play with fire.
+Fish|سمكة|We had fish for lunch.
+Five|خمسة|I have five cousins.
+Flag|راية، علم|The flag of Oman is red, white and green.
+Food|طعام|The food is delicious.
+Forget|ينسى|Don't forget your book.
+Four|أربعة|A cat has four legs.
+Full|ممتلئ|The bus is full.
+Girl|فتاة|The girl is reading a story.
+Go|يذهب|I go to school by bus.
+Good|جيد|Good morning!
+Great|عظيم، رائع|That's a great idea.
+Gun|بندقية، مسدس|The police officer has a gun.
+Hand|يد|Raise your hand.
+Hard|صعب، صلب|The test was hard.
+Have|يملك|I have two sisters.
+Head|رأس|Put the cap on your head.
+Heart|قلب|Exercise keeps your heart healthy.
+High|عالٍ|The mountain is very high.
+Home|بيت، منزل|I am going home.
+Horse|حصان|He rides a horse.
+Hot|حار|The tea is too hot.
+Hour|ساعة (60 دقيقة)|The lesson lasts one hour.
+How|كيف، كم|How are you?
+I|أنا|I love my family.
+Ice|ثلج|Put some ice in my drink.
+Important|مهم|Sleep is important for health.
+Island|جزيرة|Masirah is an island in Oman.
+Job|عمل، شغل، وظيفة|She found a new job.
+Key|مفتاح|I lost my key.
+Kind|لطيف، نوع|My teacher is very kind.
+Knife|سكين|Be careful with the knife.
+Lady|سيدة|The old lady sat on the bench.
+Language|لغة|Arabic is my first language.
+Learn|يتعلم|I want to learn English.
+Left|يسار|Turn left at the corner.
+Less|أقل|Eat less sugar.
+Line|خط|Draw a straight line.
+Listen|يصغي، ينصت|Listen to the teacher.
+Live|يعيش، يقيم، يسكن|I live in Muscat.
+Look|ينظر، يراقب|Look at the board.
+Loud|عالٍ، مرتفع (صوت)|The music is too loud.
+Low|منخفض|The table is very low.
+Male|ذكر|The male bird has bright feathers.
+Many|كثير، العديد|I have many friends.
+May|ربما، يجوز|It may rain tomorrow.
+Moon|قمر|The moon is bright tonight.
+Most|أكثر، معظم|Most students like sports.
+Mouth|فم|Open your mouth, please.
+Must|يجب، يتوجب|You must wear a seatbelt.
+Narrow|ضيق، يضيق|The street is very narrow.
+Necessary|ضروري|Water is necessary for life.
+Need|حاجة، يحتاج|I need your help.
+New|جديد|I have a new phone.
+Nine|تسعة|The shop opens at nine.
+Noon|الظهر، منتصف النهار|We have lunch at noon.
+North|شمال|Musandam is in the north of Oman.
+Nothing|لا شيء|There is nothing in the box.
+Number|رقم، عدد|What is your phone number?
+Oil|زيت، نفط|Fry the eggs in oil.
+One|واحد|I have one brother.
+Open|يفتح|Open your books.
+Or|أو|Tea or coffee?
+Other|آخر، غير، خلاف|Where is the other shoe?
+Past|ماضٍ|Forget the past.
+Pen|قلم|Can I borrow your pen?
+Ill|مريض|He is ill, so he stayed at home.
+Is|يكون (للمفرد)|She is a nurse.
+It|ضمير مفرد لغير العاقل|It is raining.
+Join|يربط، يصل، يلتحق بـ|Do you want to join our team?
+Kill|يقتل|Smoking can kill you.
+Knee|ركبة|I fell and hurt my knee.
+Know|يعرف|I know the answer.
+Land|أرض، يهبط|The plane will land soon.
+Last|آخر، الأخير|This is the last page.
+Leave|يغادر|We leave at seven.
+Leg|ساق|He broke his leg.
+Like|مثل، يحب|I like ice cream.
+Lip|شفة|She bit her lip.
+Little|قليل، صغير|I speak a little English.
+Long|طويل|It was a long day.
+Lose|يخسر، يضيع|Don't lose your ticket.
+Love|حب، يحب|I love my mother.
+Make|يعمل، يصنع|Let's make a cake.
+Man|رجل|That man is a pilot.
+Marry|يتزوج|He wants to marry her.
+Mix|مزيج، يمزج، يخلط|Mix the flour with milk.
+Morning|صباح|I drink coffee in the morning.
+Mother|أم|My mother is a teacher.
+Much|كثير (لغير المعدود)|How much is this?
+Nail|ظفر، مسمار|Hit the nail with a hammer.
+Near|قريب، يقترب|The mosque is near my house.
+Neck|رقبة|The giraffe has a long neck.
+Net|شبكة|The fisherman threw his net.
+Night|ليل|I study at night.
+No|لا|No, thank you.
+Normal|عادي، طبيعي|It is normal to feel nervous.
+Nose|أنف|I have a cold and my nose is red.
+Now|الآن|I am busy now.
+Office|مكتب|My father is in his office.
+Old|كبير في السن، قديم|My grandmother is old.
+Only|فقط، مجرد|I have only ten riyals.
+Opposite|عكس، مقابل|The bank is opposite the school.
+Orange|برتقال، برتقالي|I drink orange juice.
+Pass|يمر، يتجاوز، ينجح|I hope I pass the exam.
+Pay|يدفع|I will pay by card.
+Pencil|قلم رصاص|Write your name with a pencil.
+Father|أب|My father works in a bank.
+Sister|أخت|My sister is ten years old.
+Son|ابن|Their son is a pilot.
+Daughter|ابنة|She has one daughter.
+Family|عائلة|We are a big family.
+Friend|صديق|Ali is my best friend.
+Teacher|معلم|Our teacher is very kind.
+Student|طالب|He is a good student.
+People|ناس، أشخاص|Many people live in this city.
+Woman|امرأة|That woman is a doctor.
+Husband|زوج|Her husband is a teacher.
+Wife|زوجة|His wife is from Sur.
+Uncle|عم، خال|My uncle lives in Nizwa.
+Aunt|عمة، خالة|My aunt makes delicious food.
+Neighbor|جار|Our neighbor is very friendly.
+Room|غرفة|My room is small but clean.
+Kitchen|مطبخ|My mother is in the kitchen.
+Window|نافذة|Open the window, please.
+Table|طاولة|The keys are on the table.
+Chair|كرسي|Sit on the chair.
+Wall|جدار|There is a picture on the wall.
+Floor|أرضية، طابق|The floor is wet.
+Garden|حديقة|We have a small garden.
+Bathroom|حمام|The bathroom is upstairs.
+Phone|هاتف|My phone is on the desk.
+Computer|حاسوب|I use the computer for homework.
+Bag|شنطة|My bag is heavy.
+Shirt|قميص|This shirt is too big.
+Shoes|حذاء|I need new shoes.
+Dress|فستان|She bought a red dress.
+Glass|كأس، زجاج|Can I have a glass of water?
+Plate|صحن|Put the rice on the plate.
+Bottle|زجاجة|Bring a bottle of water.
+Money|مال، نقود|I don't have much money.
+Gift|هدية|Thank you for the gift.
+Picture|صورة|Look at this picture.
+Light|ضوء، خفيف|Turn on the light.
+Street|شارع|I live on this street.
+Market|سوق|We buy vegetables at the market.
+School|مدرسة|I walk to school.
+Water|ماء|Drink more water.
+Milk|حليب|I drink milk every morning.
+Tea|شاي|Would you like some tea?
+Coffee|قهوة|Omani coffee is famous.
+Rice|أرز|We eat rice with fish.
+Meat|لحم|I don't eat much meat.
+Sugar|سكر|Add a little sugar.
+Salt|ملح|Pass me the salt, please.
+Fruit|فاكهة|Eat fruit every day.
+Vegetable|خضار|A carrot is a vegetable.
+Cake|كعكة|We made a cake for her birthday.
+Breakfast|فطور|I eat breakfast at seven.
+Lunch|غداء|What's for lunch?
+Dinner|عشاء|We have dinner at eight.
+Hungry|جائع|I am hungry.
+Thirsty|عطشان|I am thirsty, I need water.
+Sun|شمس|The sun is very hot today.
+Star|نجمة|I can see a bright star.
+Sky|سماء|The sky is clear tonight.
+Rain|مطر|I like the sound of rain.
+Wind|رياح|The wind is strong today.
+Snow|ثلج (يتساقط)|Children love playing in the snow.
+Sea|بحر|We swim in the sea.
+River|نهر|The river is very long.
+Mountain|جبل|Jebel Shams is a high mountain.
+Tree|شجرة|The bird is in the tree.
+Flower|زهرة|She gave me a flower.
+Grass|عشب|The grass is green.
+Rock|صخرة|He sat on a big rock.
+Sand|رمل|The sand is hot in summer.
+Summer|صيف|It is very hot in summer.
+Winter|شتاء|Winter in Oman is nice.
+Weather|طقس|How is the weather today?
+Animal|حيوان|The camel is a strong animal.
+Camel|جمل|The camel lives in the desert.
+Lion|أسد|The lion is the king of the jungle.
+Sheep|خروف|The farmer has many sheep.
+Goat|ماعز|The goat is eating grass.
+Monkey|قرد|The monkey is climbing the tree.
+Elephant|فيل|An elephant is very big.
+Read|يقرأ|I read a book every week.
+Write|يكتب|Write your name here.
+Speak|يتكلم|Do you speak English?
+Say|يقول|What did you say?
+Tell|يخبر|Tell me the truth.
+Sleep|ينام|I sleep eight hours.
+Walk|يمشي|I walk to the mosque.
+Run|يركض|He can run very fast.
+Swim|يسبح|I can swim.
+Jump|يقفز|The cat can jump high.
+Sit|يجلس|Please sit here.
+Stand|يقف|Stand up, please.
+Play|يلعب|The kids play in the park.
+Watch|يشاهد، ساعة يد|I watch TV at night.
+See|يرى|I can see the sea.
+Think|يفكر|I think you are right.
+Understand|يفهم|Do you understand the lesson?
+Remember|يتذكر|I remember your name.
+Help|يساعد، مساعدة|Can you help me?
+Wait|ينتظر|Wait for me, please.
+Send|يرسل|I will send you a message.
+Get|يحصل على|Where can I get a taxi?
+Take|يأخذ|Take an umbrella with you.
+Put|يضع|Put the book on the table.
+Show|يُري، يعرض|Show me your ticket.
+Sell|يبيع|They sell fresh fish.
+Wash|يغسل|Wash your hands.
+Try|يحاول، يجرب|Try one more time.
+Use|يستخدم|Can I use your phone?
+Want|يريد|I want some water.
+Start|يبدأ، بداية|The match will start at five.
+Stop|يتوقف، يوقف|Stop the car!
+Win|يفوز|I hope we win the match.
+Travel|يسافر|I want to travel to Japan.
+Visit|يزور|We visit my grandmother on Friday.
+Smile|يبتسم، ابتسامة|She has a beautiful smile.
+Laugh|يضحك|The joke made me laugh.
+Study|يدرس|I study English every day.
+Work|يعمل، عمل|My father goes to work early.
+Feel|يشعر|I feel tired.
+Small|صغير|This room is small.
+Short|قصير|My sister is short.
+Tall|طويل القامة|He is very tall.
+Beautiful|جميل|What a beautiful garden!
+Ugly|قبيح|The old building is ugly.
+Fast|سريع|This car is very fast.
+Slow|بطيء|The turtle is slow.
+Strong|قوي|He is very strong.
+Weak|ضعيف|I feel weak today.
+Rich|غني|He is a rich man.
+Poor|فقير|They help poor families.
+Young|صغير السن، شاب|My mother looks young.
+Cheap|رخيص|This bag is cheap.
+Expensive|غالٍ|Gold is expensive.
+Heavy|ثقيل|This box is heavy.
+Wet|مبلل|My shoes are wet.
+Sad|حزين|Why are you sad?
+Angry|غاضب|My teacher was angry.
+Tired|متعب|I am tired after work.
+Sick|مريض|She is sick today.
+Quiet|هادئ|The library is quiet.
+Dirty|متسخ|My hands are dirty.
+Safe|آمن|This place is safe.
+Funny|مضحك|He told a funny story.
+Bored|يشعر بالملل|I am bored at home.
+Ready|جاهز|Are you ready?
+Sure|متأكد|Are you sure?
+True|صحيح، حقيقي|Is it true?
+Wrong|خطأ، خاطئ|Your answer is wrong.
+Same|نفس، مماثل|We are in the same class.
+Right|يمين، صحيح|Turn right at the corner.
+Red|أحمر|I like red roses.
+White|أبيض|Snow is white.
+Yellow|أصفر|Bananas are yellow.
+Pink|وردي|She has a pink bag.
+Purple|بنفسجي|Grapes can be purple.
+Clever|ذكي|She is a clever girl.
+Lazy|كسول|Don't be lazy.
+Polite|مؤدب|Be polite to others.
+Famous|مشهور|He is a famous player.
+Time|وقت|What time is it?
+Today|اليوم|Today is Saturday.
+Tomorrow|غداً|See you tomorrow.
+Yesterday|أمس|I was sick yesterday.
+Week|أسبوع|I go to the gym three times a week.
+Month|شهر|Ramadan is a holy month.
+Year|سنة، عام|Happy New Year!
+Weekend|عطلة نهاية الأسبوع|What are you doing this weekend?
+Minute|دقيقة|Wait a minute.
+Soon|قريباً|The bus will come soon.
+Late|متأخر|Don't be late.
+Never|أبداً|I never drink soda.
+Sometimes|أحياناً|I sometimes walk to school.
+Usually|عادةً|I usually wake up early.
+Airport|مطار|We arrived at the airport.
+Mosque|مسجد|We pray in the mosque.
+Library|مكتبة|I borrow books from the library.
+Restaurant|مطعم|Let's eat at a restaurant.
+Park|حديقة عامة، يركن|Children play in the park.
+Beach|شاطئ|We went to the beach.
+Bus|حافلة|I take the bus to work.
+Train|قطار|The train is fast.
+Plane|طائرة|The plane is in the sky.
+Ticket|تذكرة|I bought a ticket.
+Road|طريق|The road is busy.
+Ten|عشرة|I have ten fingers.
+Hundred|مئة|There are a hundred students.
+Two|اثنان|I have two cats.
+Three|ثلاثة|She has three children.
+Six|ستة|The shop closes at six.
+Seven|سبعة|There are seven days in a week.
+Question|سؤال|I have a question.
+Idea|فكرة|That's a good idea.
+Problem|مشكلة|There is a problem with my car.
+Story|قصة|Grandma told us a story.
+Song|أغنية|I like this song.
+Game|لعبة|Let's play a game.
+Letter|رسالة، حرف|I wrote a letter to my friend.
+World|العالم|I want to travel around the world.
+Thank|يشكر|I want to thank you.
+Spoon|ملعقة|Eat the soup with a spoon.
+Bowl|وعاء، زبدية|I had a bowl of soup.
+Pan|مقلاة|Fry the eggs in a pan.
+Kettle|غلاية|Put the kettle on for tea.
+Fridge|ثلاجة|The milk is in the fridge.
+Oven|فرن|The bread is in the oven.
+Sofa|أريكة|We sat on the sofa.
+Lamp|مصباح، أباجورة|Turn off the lamp.
+Mirror|مرآة|She looked in the mirror.
+Broom|مكنسة|Sweep the floor with a broom.
+Bucket|دلو|Fill the bucket with water.
+Soap|صابون|Wash your hands with soap.
+Towel|منشفة|Dry your face with a towel.
+Toothbrush|فرشاة أسنان|I need a new toothbrush.
+Scissors|مقص|Cut the paper with scissors.
+Hammer|مطرقة|He used a hammer.
+Screwdriver|مفك براغي|Pass me the screwdriver.
+Ladder|سُلّم متنقل|He climbed the ladder.
+Candle|شمعة|Light the candle.
+Basket|سلة|Put the fruit in the basket.
+Pillow|وسادة|My pillow is soft.
+Blanket|بطانية|It's cold, give me a blanket.
+Curtain|ستارة|Close the curtain.
+Carpet|سجادة|The carpet is red.
+Umbrella|مظلة|Take an umbrella, it's raining.
+Needle|إبرة|She sews with a needle.
+Thread|خيط|I need a needle and thread.
+Plug|قابس، يوصل بالكهرباء|Pull out the plug.
+Lock|قفل، يقفل|Lock the door at night.
+Shower|دش، يستحم|I take a shower every morning.
+Toilet|مرحاض|Where is the toilet?
+Sink|حوض المغسلة|Put the dishes in the sink.
+Jar|برطمان، مرطبان|Open the jar of honey.
+Sponge|إسفنجة|Clean the table with a sponge.
+Trash|قمامة|Take out the trash.
+Fan|مروحة|Turn on the fan.
+Shelf|رف|The books are on the shelf.
+Rope|حبل|Tie it with a rope.
+Roof|سقف، سطح|The cat is on the roof.
+Stairs|درج، سلالم|Go up the stairs.
+Lake|بحيرة|We swam in the lake.
+Forest|غابة|Many animals live in the forest.
+Leaf|ورقة شجر|A leaf fell from the tree.
+Wave|موجة، يلوّح|Wave goodbye to your friends.
+Volcano|بركان|The volcano is active.
+Rainbow|قوس قزح|Look at the rainbow!
+Lightning|برق|I saw lightning in the sky.
+Storm|عاصفة|The storm was strong.
+Fog|ضباب|Drive slowly in the fog.
+Planet|كوكب|Earth is our planet.
+Sunrise|شروق الشمس|We woke up early to see the sunrise.
+Cactus|صبار|A cactus grows in the desert.
+Mushroom|فطر|I like mushroom soup.
+Palm|نخلة، كف اليد|There is a palm tree in our garden.
+Field|حقل، مجال|The farmer works in the field.
+Wood|خشب|The table is made of wood.
+Spring|الربيع، نبع|Flowers grow in spring.
+Tiger|نمر|The tiger is a big cat.
+Wolf|ذئب|The wolf lives in the forest.
+Fox|ثعلب|The fox is clever.
+Rabbit|أرنب|The rabbit eats carrots.
+Mouse|فأر، فأرة الحاسوب|A mouse is in the kitchen.
+Snake|ثعبان|Be careful, there's a snake!
+Frog|ضفدع|The frog can jump.
+Turtle|سلحفاة|The turtle swims in the sea.
+Duck|بطة|The duck is in the lake.
+Owl|بومة|The owl sleeps in the day.
+Eagle|نسر|The eagle flies high.
+Shark|قرش|The shark has sharp teeth.
+Whale|حوت|The whale is very big.
+Dolphin|دلفين|The dolphin is smart.
+Butterfly|فراشة|A butterfly is on the flower.
+Bee|نحلة|The bee makes honey.
+Ant|نملة|An ant is very small.
+Spider|عنكبوت|There is a spider on the wall.
+Deer|غزال|The deer runs fast.
+Zebra|حمار وحشي|A zebra has black and white stripes.
+Giraffe|زرافة|The giraffe has a long neck.
+Parrot|ببغاء|The parrot can talk.
+Crab|سلطعون، سرطان البحر|I found a crab on the beach.
+Television|تلفاز|We watch television after dinner.
+Laptop|حاسوب محمول|My laptop is new.
+Keyboard|لوحة مفاتيح|Type on the keyboard.
+Screen|شاشة|The screen is too bright.
+Camera|كاميرا|Take a photo with the camera.
+Battery|بطارية|My phone battery is low.
+Internet|الإنترنت|The internet is slow today.
+Robot|روبوت|The robot can clean the floor.
+Printer|طابعة|The printer is out of paper.
+Headphones|سماعات رأس|I listen to music with headphones.
+Radio|مذياع، راديو|My father listens to the radio.
+Microphone|ميكروفون|Speak into the microphone.
+Video|فيديو|Watch this video.
+Message|رسالة نصية|I got a message from Ali.
+Email|بريد إلكتروني|Send me an email.
+Password|كلمة المرور|Don't share your password.
+Button|زر|Press the red button.
+Satellite|قمر صناعي|The satellite moves around the Earth.
+Charger|شاحن|Where is my phone charger?
+Tablet|جهاز لوحي، قرص دواء|I read books on my tablet.
+Football|كرة القدم|We play football on Friday.
+Basketball|كرة السلة|He is tall, so he plays basketball.
+Tennis|تنس|She plays tennis well.
+Team|فريق|Our team won the match.
+Player|لاعب|He is a good player.
+Coach|مدرب|The coach is very strict.
+Goal|هدف|He scored a goal.
+Medal|ميدالية|She won a gold medal.
+Race|سباق|He won the race.
+Bicycle|دراجة هوائية|I ride my bicycle to school.
+Gym|نادٍ رياضي|I go to the gym every day.
+Stadium|ملعب، استاد|The stadium is full.
+Score|نتيجة المباراة، يسجّل|What is the score?
+Boxing|ملاكمة|Boxing is a hard sport.
+Golf|غولف|My uncle plays golf.
+Chess|شطرنج|Do you play chess?
+Fishing|صيد السمك|We go fishing at the weekend.
+Climb|يتسلق|Can you climb that tree?
+Kick|يركل|Kick the ball hard.
+Throw|يرمي|Throw the ball to me.
+Classroom|فصل دراسي|Our classroom is big.
+Lesson|درس|The lesson starts at eight.
+Homework|واجب منزلي|I finished my homework.
+Exam|امتحان|I have an exam tomorrow.
+Notebook|دفتر|Write it in your notebook.
+Eraser|ممحاة|Can I borrow your eraser?
+Ruler|مسطرة|Draw a line with a ruler.
+Calculator|آلة حاسبة|Use a calculator for this.
+Map|خريطة|Look at the map.
+Science|علوم|I love science.
+Math|رياضيات|Math is my favorite subject.
+History|تاريخ|We study the history of Oman.
+Art|فن، رسم|We have art on Monday.
+Music|موسيقى|I listen to music every day.
+Desk|طاولة دراسة|My desk is near the window.
+Backpack|حقيبة ظهر|My backpack is heavy.
+Paper|ورق|Write on this paper.
+Paint|يدهن، يلوّن، طلاء|Let's paint the wall.
+Grade|درجة الامتحان، صف دراسي|I got a good grade.
+Uniform|زي موحد|We wear a uniform at school.
+Wake|يستيقظ|I wake up at six.
+Brush|يفرّش، فرشاة|Brush your teeth twice a day.
+Pray|يصلي|We pray five times a day.
+Shop|يتسوق، متجر|Let's shop at the mall.
+Rest|يرتاح، راحة|You need to rest.
+Relax|يسترخي|Sit down and relax.
+Exercise|تمرين، يتمرن|Exercise is good for you.
+Iron|يكوي، حديد|I iron my clothes.
+Sweep|يكنس|Sweep the floor, please.
+Hug|عناق، يعانق|Give me a hug.
+Bake|يخبز|My sister likes to bake cookies.
+Tidy|يرتّب، مرتّب|Tidy your room.
+Shave|يحلق|He has to shave every morning.
+Nap|قيلولة|I take a nap after lunch.
+Chat|يدردش، محادثة|We chat on the phone.
+Feed|يطعم|Feed the cat, please.
+Return|يعود، يرجع|I will return at five.
+Order|يطلب، طلب|Let's order pizza.
+Fold|يطوي|Fold your clothes.
+Hang|يعلّق|Hang your coat here.
+Arm|ذراع|He broke his arm.
+Shoulder|كتف|My shoulder is in pain.
+Tooth|سن، ضرس|I have a bad tooth.
+Tongue|لسان|Show me your tongue.
+Brain|دماغ، مخ|The brain controls the body.
+Stomach|معدة، بطن|My stomach hurts.
+Skin|جلد، بشرة|Use sunscreen to protect your skin.
+Thumb|إبهام|I hurt my thumb.
+Beard|لحية|My grandfather has a white beard.
+Glasses|نظارة|I wear glasses to read.
+Jacket|سترة، جاكيت|Wear your jacket, it's cold.
+Socks|جوارب|My socks are wet.
+Gloves|قفازات|Wear gloves in the kitchen.
+Scarf|وشاح|She wears a warm scarf.
+Ring|خاتم، يرن|He gave her a ring.
+Belt|حزام|This belt is too long.
+Cap|قبعة كاب|He wears a cap.
+Boots|حذاء طويل|Wear boots in the rain.
+Pocket|جيب|The key is in my pocket.
+Wallet|محفظة|I lost my wallet.
+Medicine|دواء|Take this medicine after dinner.
+Nurse|ممرض، ممرضة|The nurse checked my temperature.
+Fever|حمّى|The child has a high fever.
+Cough|سعال، يسعل|I have a bad cough.
+Pain|ألم|I feel pain in my back.
+Healthy|صحي، بصحة جيدة|Vegetables are healthy.
+Bandage|ضمادة|The nurse put a bandage on my arm.
+Dentist|طبيب أسنان|I visit the dentist twice a year.
+Sneeze|يعطس|Dust makes me sneeze.
+Throat|حلق|My throat is sore.
+Cheek|خد|She kissed her baby's cheek.
+Eyebrow|حاجب|He raised one eyebrow.
+Wrist|معصم|She wears a watch on her wrist.
+Ankle|كاحل|I twisted my ankle.
+Coat|معطف|Put on your coat, it's cold.
+Skirt|تنورة|She is wearing a long skirt.
+Sweater|كنزة صوفية|This sweater is very warm.
+Trousers|بنطال|These trousers are too long.
+Sandals|صندل|I wear sandals at the beach.
+Pajamas|ملابس النوم|The kids are in their pajamas.
+Engineer|مهندس|My brother is an engineer.
+Pilot|طيار|The pilot landed the plane safely.
+Farmer|مزارع|The farmer grows dates.
+Driver|سائق|The bus driver is very kind.
+Police|شرطة|Call the police!
+Firefighter|رجل إطفاء|The firefighter saved the cat.
+Chef|طاهٍ، رئيس طهاة|The chef cooks delicious food.
+Waiter|نادل|The waiter brought our food.
+Artist|فنان|The artist painted a beautiful picture.
+Writer|كاتب|She is a famous writer.
+Singer|مغنٍّ|He is a good singer.
+Lawyer|محامٍ|You should talk to a lawyer.
+Judge|قاضٍ، يحكم|The judge listened carefully.
+Soldier|جندي|The soldier protects his country.
+Scientist|عالِم|The scientist made a discovery.
+Mechanic|ميكانيكي|The mechanic fixed my car.
+Baker|خبّاز|The baker makes fresh bread.
+Barber|حلّاق|I go to the barber every month.
+Builder|بنّاء|The builder is working on the roof.
+Manager|مدير|The manager has a meeting.
+Boss|رئيس العمل|My boss is very friendly.
+Worker|عامل|Every worker gets a break.
+Salary|راتب|He gets his salary every month.
+Meeting|اجتماع|The meeting starts at nine.
+Interview|مقابلة|I have a job interview tomorrow.
+Career|مسيرة مهنية|She wants a career in medicine.
+Business|عمل تجاري|My uncle has a small business.
+Customer|زبون|The customer asked for a discount.
+Price|سعر|The price is too high.
+Bill|فاتورة|Can I have the bill, please?
+Receipt|إيصال|Keep the receipt.
+Factory|مصنع|My father works in a factory.
+Contract|عقد|He signed the contract.
+Project|مشروع|We finished the project on time.
+Report|تقرير|Write a report about your trip.
+Skill|مهارة|Reading is an important skill.
+Experience|خبرة، تجربة|She has a lot of experience.
+Colleague|زميل عمل|My colleague helped me today.
+Tool|أداة|A hammer is a useful tool.
+Hire|يوظّف|The company will hire new workers.
+Passport|جواز سفر|Don't forget your passport.
+Luggage|أمتعة|My luggage is very heavy.
+Suitcase|حقيبة سفر|Pack your suitcase tonight.
+Trip|رحلة|We had a great trip to Salalah.
+Journey|رحلة طويلة|The journey took ten hours.
+Tourist|سائح|Every tourist loves the beaches here.
+Guide|مرشد، دليل|Our guide spoke three languages.
+Flight|رحلة طيران|My flight is at midnight.
+Seat|مقعد|Please take a seat.
+Taxi|سيارة أجرة|Let's take a taxi.
+Ship|سفينة|The ship sailed across the sea.
+Truck|شاحنة|The truck carries sand.
+Motorcycle|دراجة نارية|He rides a motorcycle to work.
+Station|محطة|The train is at the station.
+Bridge|جسر|We walked across the bridge.
+Traffic|حركة المرور|The traffic is bad today.
+Highway|طريق سريع|Drive carefully on the highway.
+Fuel|وقود|The car needs fuel.
+Helmet|خوذة|Always wear a helmet.
+Visa|تأشيرة|Do I need a visa?
+Border|حدود|We crossed the border.
+Abroad|في الخارج|She studies abroad.
+Destination|وجهة|Our destination is Dubai.
+Arrival|وصول|The arrival time is 5 pm.
+Departure|مغادرة|The departure was delayed.
+Holiday|عطلة|We went to the beach on holiday.
+Vacation|إجازة|Where will you go on vacation?
+Souvenir|تذكار|I bought a souvenir for my mother.
+Tent|خيمة|We slept in a tent.
+Picnic|نزهة|Let's have a picnic in the park.
+Adventure|مغامرة|The trip was a big adventure.
+Explore|يستكشف|We want to explore the old city.
+Pack|يحزم|Pack your bag before bed.
+Ferry|عبّارة|We took the ferry to Masirah.
+Route|طريق، مسار|This is the fastest route.
+Camp|مخيّم، يخيّم|We camp in the desert in winter.
+Compass|بوصلة|Use a compass to find north.
+Cruise|رحلة بحرية|They went on a cruise.
+Airline|شركة طيران|Which airline are you flying with?
+Customs|الجمارك|We waited at customs.
+Proud|فخور|I am proud of you.
+Shy|خجول|My little sister is shy.
+Brave|شجاع|The firefighter was very brave.
+Nervous|متوتر|I feel nervous before exams.
+Excited|متحمس|The children are excited about the trip.
+Worried|قلق|My mother is worried about me.
+Surprised|متفاجئ|I was surprised by the gift.
+Calm|هادئ البال|Stay calm and listen.
+Jealous|غيور|He is jealous of his brother.
+Lonely|وحيد|She feels lonely at night.
+Honest|صادق، أمين|He is an honest man.
+Generous|كريم|Our neighbor is very generous.
+Selfish|أناني|Don't be selfish, share with others.
+Patient|صبور، مريض|Be patient, the bus is coming.
+Rude|وقح|It is rude to shout.
+Friendly|ودود|The people here are friendly.
+Serious|جاد|This is a serious problem.
+Curious|فضولي|Cats are curious animals.
+Confident|واثق|She is confident in class.
+Careful|حذر|Be careful with the knife.
+Careless|مهمل|He made a careless mistake.
+Gentle|لطيف، رقيق|Be gentle with the baby.
+Wise|حكيم|My grandfather is a wise man.
+Silly|سخيف|That's a silly idea.
+Cruel|قاسٍ|It is cruel to hurt animals.
+Grateful|ممتن|I am grateful for your help.
+Embarrassed|محرج|I felt embarrassed when I fell.
+Upset|منزعج|She was upset about the news.
+Relaxed|مسترخٍ|I feel relaxed at the beach.
+Hopeful|متفائل|We are hopeful about the future.
+Cheerful|مبتهج|She is always cheerful.
+Fair|عادل|The teacher is fair to everyone.
+Loyal|مخلص، وفي|A dog is a loyal friend.
+Humble|متواضع|He is rich but humble.
+Smart|ذكي، أنيق|You look smart in that suit.
+Strict|صارم|Our coach is strict.
+Noisy|مزعج، صاخب|The street is very noisy.
+Gloomy|كئيب|The sky looks gloomy today.
+Lucky|محظوظ|You are lucky to have good friends.
+Hardworking|مجتهد|She is a hardworking student.
+Accept|يقبل|Please accept my apology.
+Achieve|يحقق|You can achieve your dreams.
+Admire|يُعجب بـ|I admire my father.
+Advise|ينصح|I advise you to rest.
+Afford|يستطيع تحمّل الكلفة|I can't afford a new car.
+Apologize|يعتذر|You should apologize to her.
+Argue|يتجادل|They argue about football.
+Attack|يهاجم|The lion will attack the zebra.
+Avoid|يتجنب|Avoid fast food.
+Borrow|يستعير|Can I borrow your pen?
+Lend|يُقرض، يُعير|Can you lend me five riyals?
+Celebrate|يحتفل|We celebrate Eid with our family.
+Collect|يجمع|He likes to collect stamps.
+Communicate|يتواصل|We communicate by email.
+Complain|يشتكي|Don't complain about the food.
+Consider|يفكر في، يعتبر|Please consider my idea.
+Continue|يستمر، يواصل|Continue reading, please.
+Deliver|يوصل، يسلّم|They deliver pizza at night.
+Destroy|يدمر|Storms can destroy houses.
+Disappear|يختفي|Watch the sun disappear behind the clouds.
+Discover|يكتشف|Scientists discover new things every year.
+Earn|يكسب|He wants to earn more money.
+Encourage|يشجع|My parents encourage me to read.
+Enter|يدخل|Please enter the room quietly.
+Exchange|يبادل|Can I exchange this shirt?
+Expect|يتوقع|I expect good results.
+Fail|يفشل، يرسب|Don't worry if you fail.
+Fight|يتشاجر، يقاتل|The boys started to fight.
+Follow|يتبع|Follow me, please.
+Forgive|يسامح|Please forgive me.
+Grow|ينمو، يزرع|Plants grow fast in spring.
+Guess|يخمّن|Guess what I have!
+Hate|يكره|I hate waiting.
+Hide|يختبئ، يخفي|The cat likes to hide under the bed.
+Imagine|يتخيل|Imagine a world without war.
+Improve|يحسّن|I want to improve my English.
+Include|يتضمن|Does the price include breakfast?
+Invite|يدعو|I will invite my friends.
+Lead|يقود|She will lead the team.
+Mention|يذكر|He didn't mention the price.
+Notice|يلاحظ|Did you notice the new sign?
+Obey|يطيع|Children should obey their parents.
+Offer|يعرض، عرض|Can I offer you some tea?
+Organize|ينظم|We organize a party every year.
+Own|يملك، خاص|I own a small car.
+Prefer|يفضّل|I prefer tea to coffee.
+Prepare|يحضّر، يجهّز|Prepare for the exam.
+Promise|يَعِد، وعد|I promise to call you.
+Protect|يحمي|Sunscreen can protect your skin.
+Prove|يثبت|Can you prove it?
+Provide|يوفّر|The school will provide the books.
+Push|يدفع|Push the door to open it.
+Pull|يسحب|Pull the rope hard.
+Reach|يصل إلى|Can you reach the top shelf?
+Receive|يستلم|Did you receive my message?
+Recognize|يتعرّف على|I didn't recognize you!
+Reduce|يقلل|Reduce the sugar in your tea.
+Refuse|يرفض|Never refuse to help a friend.
+Repeat|يكرر|Repeat after me.
+Replace|يستبدل|Replace the old battery.
+Reply|يرد|Please reply to my email.
+Respect|يحترم، احترام|Respect your teachers.
+Save|يحفظ، يدّخر، ينقذ|Save money for the future.
+Search|يبحث|Search for the keys.
+Share|يشارك|Share your food with your brother.
+Shout|يصرخ|Don't shout in the library.
+Solve|يحل|Can you solve this problem?
+Spend|يقضي، ينفق|I spend a lot of time reading.
+Succeed|ينجح|If you work hard, you will succeed.
+Suggest|يقترح|I suggest we leave early.
+Support|يدعم|My family will always support me.
+Surprise|مفاجأة، يفاجئ|We have a surprise for you.
+Teach|يعلّم|She likes to teach math.
+Touch|يلمس|Don't touch the hot pan.
+Trust|يثق، ثقة|I trust my best friend.
+Wear|يرتدي|I wear a uniform at school.
+Whisper|يهمس|Please whisper in the library.
+Worry|يقلق|Don't worry, be happy.
+Pick|يختار، يقطف|Pick a card.
+Pour|يصب|Pour the milk into the glass.
+Environment|البيئة|We must protect the environment.
+Pollution|تلوث|Pollution is bad for our health.
+Plastic|بلاستيك|Plastic bags harm the sea.
+Recycle|يعيد التدوير|We recycle paper and bottles.
+Energy|طاقة|The sun gives us energy.
+Electricity|كهرباء|The electricity went off.
+Solar|شمسي|They use solar panels.
+Climate|مناخ|The climate is changing.
+Temperature|درجة الحرارة|The temperature is 40 degrees.
+Earthquake|زلزال|The earthquake shook the city.
+Flood|فيضان|The flood damaged many houses.
+Ocean|محيط|The ocean is very deep.
+Village|قرية|My grandparents live in a village.
+Town|بلدة|It is a small town.
+Government|حكومة|The government built new schools.
+Law|قانون|Everyone must follow the law.
+Rule|قاعدة، يحكم|This is the first rule.
+Citizen|مواطن|Every citizen has rights.
+Culture|ثقافة|I love Omani culture.
+Tradition|تقليد، عادة|It is an old tradition.
+Religion|دين|Islam is our religion.
+Festival|مهرجان|The festival starts tomorrow.
+Wedding|حفل زفاف|We went to my cousin's wedding.
+Guest|ضيف|We have a guest tonight.
+Community|مجتمع|Our community is very kind.
+Volunteer|متطوع، يتطوع|She is a volunteer at the hospital.
+Charity|جمعية خيرية، صدقة|They give money to charity.
+Peace|سلام|We all want peace.
+War|حرب|War destroys cities.
+Freedom|حرية|Freedom is important.
+Population|عدد السكان|The population of Oman is growing.
+Health|صحة|Health is more important than money.
+Education|تعليم|Education opens doors.
+Nature|الطبيعة|I love walking in nature.
+Wildlife|الحياة البرية|We must protect wildlife.
+Oxygen|أكسجين|Trees give us oxygen.
+Resource|مورد|Water is a precious resource.
+Waste|نفايات، يهدر|Don't waste water.
+Disaster|كارثة|The flood was a disaster.
+Drought|جفاف|The drought killed the crops.
+Opinion|رأي|What is your opinion?
+Reason|سبب|Tell me the reason.
+Result|نتيجة|The result was great.
+Example|مثال|Give me an example.
+Fact|حقيقة|That is a fact.
+Information|معلومات|I need more information.
+Knowledge|معرفة|Knowledge is power.
+Memory|ذاكرة، ذكرى|She has a good memory.
+Mistake|خطأ|Everyone makes mistakes. I made a mistake.
+Choice|اختيار|You have a choice.
+Decision|قرار|It was a hard decision.
+Difference|فرق|What is the difference?
+Advantage|ميزة|Speaking English is an advantage.
+Disadvantage|عيب|The disadvantage is the price.
+Purpose|هدف، غرض|What is the purpose of this?
+Method|طريقة|This method is easy.
+Solution|حل|We found a solution.
+Effect|تأثير|Sleep has a big effect on health.
+Habit|عادة|Reading is a good habit.
+Aim|هدف، يهدف|My aim is to speak fluently.
+Success|نجاح|Hard work brings success.
+Failure|فشل|Failure is a lesson.
+Progress|تقدّم|You are making good progress.
+Practice|تدريب، يتدرّب|Practice makes perfect.
+Effort|جهد|Thank you for your effort.
+Ability|قدرة|He has the ability to learn fast.
+Situation|موقف، وضع|It was a difficult situation.
+Condition|حالة، شرط|The car is in good condition.
+Quality|جودة|This bag is good quality.
+Quantity|كمية|We need a large quantity of water.
+Amount|مقدار|Add a small amount of salt.
+Average|متوسط|The average score was 80.
+Percent|بالمئة|Ninety percent of students passed.
+Total|المجموع|The total is ten riyals.
+Part|جزء|This is the best part of the film.
+Whole|كامل، كل|I ate the whole cake.
+Detail|تفصيل|Tell me every detail.
+Topic|موضوع|What is the topic of the lesson?
+Subject|مادة دراسية، موضوع|Math is my favorite subject.
+Sentence|جملة|Write a sentence with this word.
+Pizza|بيتزا|We eat pizza on Friday night.
+Burger|برجر|I want a chicken burger, please.
+Donut|دونات|This donut is very sweet.
+Popcorn|فشار|Let's eat popcorn and watch a movie.
+Chocolate|شوكولاتة|She loves dark chocolate.
+Cookie|بسكويتة|Can I have a cookie?
+Candy|حلوى|Too much candy is bad for your teeth.
+Juice|عصير|I drink orange juice every morning.
+Sandwich|شطيرة|He made a cheese sandwich.
+Watermelon|بطيخ|Watermelon is perfect in summer.
+Grapes|عنب|These grapes are sweet.
+Lemon|ليمون|Add some lemon to the fish.
+Pineapple|أناناس|I like pineapple juice.
+Avocado|أفوكادو|Avocado is good for you.
+Carrot|جزر|Rabbits love carrots. I eat a carrot every day.
+Potato|بطاطس|I like fried potato.
+Tomato|طماطم|Cut the tomato into pieces.
+Onion|بصل|Onions make me cry. Chop the onion.
+Cucumber|خيار|I put cucumber in my salad.
+Honey|عسل|Omani honey is delicious.
+Cheese|جبن|I love cheese on my pizza.
+Butter|زبدة|Put some butter on the bread.
+Noodles|نودلز|He eats noodles with chopsticks.
+Salad|سلطة|A green salad is healthy.
+Pancake|فطيرة محلاة|Mom made a pancake for me.
+Panda|باندا|The panda is eating bamboo.
+Koala|كوالا|The koala sleeps a lot.
+Penguin|بطريق|A penguin can't fly, but it can swim.
+Dinosaur|ديناصور|The dinosaur lived millions of years ago.
+Octopus|أخطبوط|An octopus has eight arms.
+Kangaroo|كنغر|The kangaroo jumps very high.
+Hippo|فرس النهر|The hippo is in the river.
+Squirrel|سنجاب|The squirrel is eating a nut.
+Hedgehog|قنفذ|A hedgehog has sharp spines.
+Flamingo|طائر الفلامنغو|The flamingo stands on one leg.
+Ladybug|دعسوقة|A ladybug is red with black spots.
+Dragon|تنين|The dragon in the story can breathe fire.
+Unicorn|حصان وحيد القرن الخيالي|My sister loves unicorn stories.
+Peacock|طاووس|The peacock has beautiful feathers.
+Puppy|جرو|The puppy wants to play.
+Kitten|قطة صغيرة|The kitten is sleeping in a box.
+Seal|فقمة|The seal is swimming in the cold sea.
+Guitar|غيتار|He plays the guitar.
+Piano|بيانو|She practices the piano every day.
+Drum|طبل|The drum is very loud.
+Balloon|بالون|The child has a red balloon.
+Kite|طائرة ورقية|We fly a kite on the beach.
+Magic|سحر|The magic show was amazing.
+Rocket|صاروخ|The rocket went to space.
+Astronaut|رائد فضاء|I want to be an astronaut.
+Alien|كائن فضائي|The film is about a friendly alien.
+Ghost|شبح|There is no ghost in the house!
+Pirate|قرصان|The pirate found a treasure map.
+Castle|قلعة|We visited an old castle.
+Crown|تاج|The king wears a gold crown.
+Treasure|كنز|They found a box of treasure.
+Skateboard|لوح تزلج|He rides his skateboard in the park.
+Scooter|سكوتر|I go to my friend's house by scooter.
+Selfie|صورة ذاتية|Let's take a selfie!
+Toy|لعبة أطفال|The baby has a new toy.
+Movie|فيلم|Let's watch a movie tonight.
+Cinema|سينما|We went to the cinema on Thursday.
+Party|حفلة|The party starts at seven.
+Karate|كاراتيه|He has a black belt in karate.
+Surfing|ركوب الأمواج|Surfing is fun but difficult.
+Diving|الغوص|Diving in Daymaniyat is beautiful.
+Bowling|البولينغ|We played bowling with our friends.
+Archery|الرماية بالقوس|Archery needs a lot of focus.
+Sunflower|عباد الشمس|The sunflower is tall and yellow.
+Rose|وردة|He gave his mother a red rose.
+Comet|مذنّب|We saw a comet in the sky.
+Joke|نكتة|Tell me a funny joke!
+Riddle|لغز|Can you solve this riddle?
+Hobby|هواية|My hobby is drawing.
+Cartoon|رسوم متحركة|The children are watching a cartoon.
+Comic|قصة مصورة|I read a comic every week.
+Emoji|رمز تعبيري|She sent me a heart emoji.
+Podcast|بودكاست|I listen to an English podcast.
+Puzzle|أحجية|This puzzle has 500 pieces.
+Marathon|ماراثون|He ran a marathon last year.
+Champion|بطل|She is the chess champion.
+Hero|بطل|My father is my hero.
+Prize|جائزة|She won the first prize.
+Lollipop|مصاصة|The child is eating a lollipop.
+Fireworks|ألعاب نارية|We watched the fireworks on National Day.
+Sandcastle|قلعة رملية|The kids built a sandcastle.
+Snowman|رجل الثلج|They made a snowman in the mountains.
+Waffle|وافل|I had a waffle with honey.
+Zoo|حديقة الحيوان|We saw lions at the zoo.
+Aquarium|حوض أسماك|The aquarium has sharks.
+Museum|متحف|The museum has old coins.
+Playground|ملعب أطفال|The kids are at the playground.
+Mall|مركز تسوّق|Let's go to the mall.
+Waterpark|مدينة ألعاب مائية|We had fun at the waterpark.
+Camping|التخييم|We love camping in winter.
+Trampoline|ترامبولين|The kids are jumping on the trampoline.
+Backyard|فناء خلفي|We have a small backyard.
+Hamster|هامستر|My hamster runs on its wheel.
+Giggle|يقهقه، ضحكة خفيفة|The babies giggle when they play.
+Treehouse|بيت الشجرة|They built a treehouse.

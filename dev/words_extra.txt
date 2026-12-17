@@ -1,0 +1,8 @@
+Igloo|بيت الإسكيمو الجليدي|They built an igloo from snow.
+Lantern|فانوس|We lit a lantern in the tent.
+Telescope|تلسكوب|I saw the moon through a telescope.
+Jellyfish|قنديل البحر|Do not touch the jellyfish!
+Pyramid|هرم|The pyramid is very old.
+Microscope|مجهر|We used a microscope in science class.
+Parachute|مظلة هبوط|He jumped from the plane with a parachute.
+Lighthouse|منارة|The lighthouse helps ships at night.
