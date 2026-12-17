@@ -23,7 +23,7 @@ Screenshots go to `dev/out/` (git-ignored). `window.__T()` exposes `{W,R,XR,S,FZ
 
 ## Rules for content
 - Words: single English word, letters only, not already present (case-insensitive) in base or extra; example sentence contains the word (whole word); no `|` or backtick; emoji not already used by another word if possible (combine two emoji to make it unique).
-- Game sentences: `const FZS={"easy":[...],"mid":[...],"hard":[...]}` in tpl.html, items `["English sentence.","الترجمة العربية."]`. easy 7–9 words, mid 10–12, hard 13–16. No double quotes inside sentences. No duplicates.
+- Game sentences (sentence ordering + dictation pick unseen sentences per user via `fzPickSents`; more sentences = fewer repeats, so keep adding): `const FZS={"easy":[...],"mid":[...],"hard":[...]}` in tpl.html, items `["English sentence.","الترجمة العربية."]`. easy 7–9 words, mid 10–12, hard 13–16. No double quotes inside sentences. No duplicates.
 - Stories: `const STO=[...]` objects `{id,lv,ic,ar,en,s:[[en,ar]...8],q:[[سؤال,صحيح,خطأ,خطأ,خطأ]...4]}`; id must be new and unique. Phrases: `const PH=[...]`.
 - Keep Arabic correct and natural; English correct (American spelling), age-appropriate, culturally appropriate for Oman (no pork, alcohol, dating).
 
