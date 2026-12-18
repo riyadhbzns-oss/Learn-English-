@@ -18,3 +18,13 @@ Stapler|دبّاسة|Please use the stapler to join these papers.
 Plumber|سبّاك|The plumber fixed the leaking pipe in the kitchen.
 Fossil|أحفورة|We found a fossil of a sea shell in the rock.
 Relieved|مرتاح البال|I felt relieved when I passed the exam.
+Falcon|صقر|The falcon flew high above the desert.
+Architect|مهندس معماري|The architect drew a plan for our new house.
+Recipe|وصفة طعام|My aunt gave me her recipe for chicken soup.
+Pomegranate|رمّان|We picked a ripe pomegranate in Jebel Akhdar.
+Goalkeeper|حارس مرمى|The goalkeeper caught the ball with both hands.
+Highlighter|قلم تظليل|I mark important words with a yellow highlighter.
+Waterfall|شلال|We took a photo in front of the waterfall.
+Gravity|الجاذبية|Gravity pulls everything down to the ground.
+Passenger|راكب|Every passenger must wear a seat belt.
+Disappointed|خائب الأمل|He was disappointed because the trip was canceled.
