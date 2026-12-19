@@ -28,3 +28,13 @@ Waterfall|شلال|We took a photo in front of the waterfall.
 Gravity|الجاذبية|Gravity pulls everything down to the ground.
 Passenger|راكب|Every passenger must wear a seat belt.
 Disappointed|خائب الأمل|He was disappointed because the trip was canceled.
+Carpenter|نجّار|The carpenter made a wooden table for our kitchen.
+Saffron|زعفران|Grandma adds saffron to the rice and coffee.
+Binoculars|منظار مقرّب|We watched the birds through binoculars.
+Eclipse|كسوف|The sky became dark during the solar eclipse.
+Librarian|أمين المكتبة|The librarian helped me find a book about space.
+Beehive|خلية نحل|The farmer collected fresh honey from the beehive.
+Canoe|زورق تجديف|We crossed the calm lake in a small canoe.
+Homesick|مشتاق إلى الوطن|He felt homesick during his first week abroad.
+Gazelle|غزال|A gazelle ran quickly across the sandy plain.
+Coconut|جوز الهند|We drank fresh coconut water in Salalah.
