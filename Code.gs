@@ -66,7 +66,7 @@ function backup_() {
 // أرشفة النتائج الأقدم من سنة إلى جدول منفصل (يُبقي الجدول الأساسي سريعاً)
 function archiveOld_() {
   const sh = results_(), v = sh.getDataRange().getValues(), cut = Date.now() - 365 * 864e5, old = [], keep = [v[0]];
-  for (let r = 1; r < v.length; r++) ((Number(v[r][12]) || new Date(v[r][0]).getTime()) < cut ? old : keep).push(v[r]);
+  for (let r = 1; r < v.length; r++) (v[r][1] !== 'pub' && (Number(v[r][12]) || new Date(v[r][0]).getTime()) < cut ? old : keep).push(v[r]);
   if (!old.length) return 0;
   const name = 'أرشيف نتائج تعلّم الإنجليزية', it = DriveApp.getFilesByName(name);
   const ar = it.hasNext() ? SpreadsheetApp.open(it.next()) : SpreadsheetApp.create(name), as = ar.getSheets()[0];
@@ -75,6 +75,7 @@ function archiveOld_() {
   as.getRange(as.getLastRow() + 1, 1, old.length, w).setValues(old.map(r => r.concat(Array(w - r.length).fill(''))));
   const kw = Math.max.apply(null, keep.map(r => r.length));
   sh.clearContents(); sh.getRange(1, 1, keep.length, kw).setValues(keep.map(r => r.concat(Array(kw - r.length).fill(''))));
+  addBalances_(old);
   CacheService.getScriptCache().remove('board');
   return old.length;
 }
@@ -146,6 +147,9 @@ function doPost(e) {
         const ps = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']), pv = ps.getDataRange().getValues();
         for (let r = pv.length - 1; r >= 1; r--) if (String(pv[r][0]) === id) ps.deleteRow(r + 1);
       }
+      const bs = balances_(), bv = bs.getDataRange().getValues();
+      for (let r = bv.length - 1; r >= 1; r--) if (String(bv[r][0]) === id) { if (d.mode === 'delete') bs.deleteRow(r + 1); else bs.getRange(r + 1, 3).setValue(0); }
+      CacheService.getScriptCache().remove('board');
       return out_({ ok: true });
     }
     if (t === 'msg' || t === 'unmsg') {
@@ -194,7 +198,7 @@ function doPost(e) {
       const ck = CacheService.getScriptCache(), dk = 'g:' + String(d.uid).slice(0, 40) + ':' + Number(d.at);
       if (ck.get(dk)) return out_({ ok: true, dup: 1 });
       ck.put(dk, '1', 21600);
-      results_().appendRow([new Date(), 'game', c_(d.uid), c_(String(d.name || '').slice(0, 60)), '', gp, '', c_(d.g), c_(d.lv), Number(d.wk) || '',
+      append_(dk, [new Date(), 'game', c_(d.uid), c_(String(d.name || '').slice(0, 60)), '', gp, '', c_(d.g), c_(d.lv), Number(d.wk) || '',
         Number(d.secs) || '', '', Number(d.at) || Date.now(), JSON.stringify({ c: gc, tour: d.tour ? 1 : 0 }), '', 1, c_(String(d.nick || '').slice(0, 20))]);
       CacheService.getScriptCache().remove('board');
       return out_({ ok: true });
@@ -202,12 +206,13 @@ function doPost(e) {
     if (d.pct != null && !(Number(d.pct) >= 0 && Number(d.pct) <= 100)) return out_({ ok: false });
     if (d.total != null && !(Number(d.total) >= 0 && Number(d.total) <= 200)) return out_({ ok: false });
     if (d.correct != null && !(Number(d.correct) >= 0 && Number(d.correct) <= Number(d.total || 200))) return out_({ ok: false });
+    let ak = '';
     if (t === 'attempt' && d.at) {
-      const ck = CacheService.getScriptCache(), dk = 'a:' + String(d.uid).slice(0, 40) + ':' + Number(d.at);
+      const ck = CacheService.getScriptCache(), dk = ak = 'a:' + String(d.uid).slice(0, 40) + ':' + Number(d.at);
       if (ck.get(dk)) return out_({ ok: true, dup: 1 });
       ck.put(dk, '1', 21600);
     }
-    results_().appendRow([
+    append_(ak, [
       new Date(), c_(t), c_(d.uid), c_(String(d.name || '').slice(0, 60)),
       d.pct != null ? Number(d.pct) : '', d.correct != null ? Number(d.correct) : '', d.total != null ? Number(d.total) : '',
       c_(Array.isArray(d.modes) ? d.modes.join(',') : (d.mode || '')), c_(d.level), c_(d.group),
@@ -235,7 +240,7 @@ function doGet(e) {
     const m = msgs_()[String(p.uid || '')];
     return out_({ ok: true, msg: m || null });
   }
-  if (a === 'ver') return out_({ ok: true, ver: 3, sheet: book_().getName() });
+  if (a === 'ver') return out_({ ok: true, ver: 4, sheet: book_().getName() });
   if (a === 'find') {
     const nm = norm_(p.name);
     if (nm.length < 2) return out_({ ok: true, items: [] });
@@ -305,18 +310,23 @@ function board_(uid, wk) {
   const T = (B.tour[String(wk)] || []);
   const tour = T.slice(0, 20).map(x => ({ name: x.n, c: x.c, me: x.u === uid }));
   let trank = -1; for (let i = 0; i < T.length; i++) if (T[i].u === uid) { trank = i; break; }
-  return { ok: true, top: top, me: rank >= 0 ? { rank: rank + 1, pts: all[rank].p, t: all[rank].t, g: all[rank].g } : null,
+  return { ok: true, total: 1, top: top, me: rank >= 0 ? { rank: rank + 1, pts: all[rank].p, t: all[rank].t, g: all[rank].g } : null,
     tour: tour, tme: trank >= 0 ? { rank: trank + 1, c: T[trank].c } : null };
 }
 
 function boardAll_() {
-  const since = Date.now() - 7 * 864e5, tp = {}, gp = {}, names = {}, tour = {}, nk = {};
+  // الترتيب العام منذ البداية (بدون حدّ 7 أيام): نقاط النتائج الحالية + الأرصدة المؤرشفة
+  const tp = {}, gp = {}, names = {}, tour = {}, nk = {}, bal = balances_().getDataRange().getValues();
+  for (let i = 1; i < bal.length; i++) {
+    const u = bal[i][0]; if (!u) continue;
+    tp[u] = (tp[u] || 0) + (Number(bal[i][2]) || 0); gp[u] = (gp[u] || 0) + (Number(bal[i][3]) || 0); names[u] = String(bal[i][1]);
+  }
   rows_().forEach(r => {
     if (!r.uid) return;
     if (r.type === 'pub') { if (r.nick) nk[r.uid] = r.nick === '-' ? '' : r.nick; return; }
-    if (r.type === 'attempt' && r.at >= since) { tp[r.uid] = (tp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; }
+    if (r.type === 'attempt') { tp[r.uid] = (tp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; }
     if (r.type === 'game') {
-      if (r.at >= since) { gp[r.uid] = (gp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; }
+      gp[r.uid] = (gp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name;
       const tt = r.topics || {};
       if (tt.tour && r.group) { const w = String(r.group), T = tour[w] || (tour[w] = {}); if (!T[r.uid] || tt.c > T[r.uid].c) T[r.uid] = { u: r.uid, n: r.name, c: Number(tt.c) || 0 }; }
     }
@@ -328,6 +338,26 @@ function boardAll_() {
   const tourOut = {};
   Object.keys(tour).forEach(w => { tourOut[w] = Object.keys(tour[w]).map(k => tour[w][k]).sort((a, b) => b.c - a.c).slice(0, 200); });
   return { all: all, tour: tourOut };
+}
+
+// نقاط النتائج التي نُقلت إلى الأرشيف، حتى لا تنقص من لوحة المتصدرين
+function balances_() { return tab_('أرصدة المتصدرين', ['المعرّف', 'الاسم', 'نقاط الاختبارات', 'نقاط الألعاب']); }
+
+function addBalances_(rows) {
+  const sh = balances_(), v = sh.getDataRange().getValues(), idx = {};
+  for (let i = 1; i < v.length; i++) idx[String(v[i][0])] = i;
+  rows.forEach(r => {
+    const u = String(r[2] || ''), g = r[1] === 'game';
+    if (!u || (!g && r[1] !== 'attempt')) return;
+    if (idx[u] == null) { idx[u] = v.length; v.push([r[2], r[3], 0, 0]); }
+    const b = v[idx[u]]; b[1] = r[3]; b[g ? 3 : 2] = (Number(b[g ? 3 : 2]) || 0) + (Number(r[5]) || 0);
+  });
+  if (v.length > 1) sh.getRange(1, 1, v.length, 4).setValues(v.map(x => x.slice(0, 4)));
+}
+
+// إذا فشل الحفظ في الجدول يُلغى قفل منع التكرار حتى تُقبل إعادة الإرسال
+function append_(dk, row) {
+  try { results_().appendRow(row); } catch (err) { if (dk) CacheService.getScriptCache().remove(dk); throw err; }
 }
 
 function norm_(v) { return String(v == null ? '' : v).replace(/^'/, '').trim().replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة$/g, 'ه').replace(/ى/g, 'ي').toLowerCase(); }
