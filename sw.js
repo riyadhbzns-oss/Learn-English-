@@ -1,4 +1,4 @@
-const CACHE='learn-english-v41';
+const CACHE='learn-english-v42';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png'])).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // Fresh copy when the network is quick; the saved copy after 1.5 s on a slow network (the fresh one still updates the cache).

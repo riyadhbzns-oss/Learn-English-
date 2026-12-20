@@ -477,6 +477,8 @@ td .lnk{min-height:32px;padding:0;font-weight:700;text-align:start}
 .h2c{display:flex;align-items:center;gap:12px;background:var(--blue2);border-radius:20px;padding:10px 14px}.h2c b{font-size:19px;display:block}.h2c small{color:var(--mut);display:block;margin-bottom:6px}
 .h2cta{min-height:58px;font-size:19px;margin:12px 0;border-radius:18px}
 .h2row{width:100%;display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--card);color:inherit;font:inherit;border-radius:16px;padding:10px 14px;margin:8px 0;text-align:right;cursor:pointer}.h2row span{font-size:26px}.h2row div{flex:1}.h2row small{display:block;color:var(--mut)}.h2row i{font-style:normal;font-size:22px;color:var(--mut)}
+.h2row.inv{border-color:var(--red,#d9534f);background:color-mix(in srgb,var(--red,#d9534f) 10%,var(--card));animation:pulse 2s 3}
+.fzpaste{margin:14px 0 4px;text-align:center}.fzpaste summary{cursor:pointer;color:var(--muted,#567);font-weight:700}.fzpaste form{display:flex;gap:8px;margin-top:8px}.fzpaste input{flex:1;min-width:0;font:inherit;padding:10px;border:2px solid var(--line);border-radius:12px;direction:ltr}
 .h2row.tour{border-color:var(--yel);background:color-mix(in srgb,var(--yel) 14%,var(--card))}
 .jmcard{width:100%;display:flex;align-items:center;gap:10px;border:2px solid var(--blue);background:linear-gradient(135deg,var(--blue2),var(--card));color:inherit;font:inherit;border-radius:18px;padding:8px 12px;margin:0 0 12px;text-align:right;cursor:pointer}
 .jmcard b{font-size:17px;display:block}.jmcard small{color:var(--mut);display:block;margin-bottom:5px}.jmci{flex:none}.jmgo{font-style:normal;font-size:24px;color:var(--blue)}
@@ -2463,6 +2465,39 @@ function exportUsers(){dlCSV('users.csv',[['الاسم','عدد الاختبار
 let MYMSG=null;
 async function loadMsg(){if(!ENDPOINT)return;try{const r=await timeout(fetch(ENDPOINT+'?action=msg&uid='+encodeURIComponent(uid)),10000),j=await r.json();MYMSG=j&&j.ok&&j.msg&&j.msg.text?j.msg:null}catch(e){}}
 const msgCard=()=>MYMSG&&String(S.msgSeen)!==String(MYMSG.at)?`<div class="umsgc"><b>💌 رسالة من المسؤول</b><p>${esc(MYMSG.text)}</p><button class="btn" data-a="msgok">تم</button></div>`:'';
+/* in-app challenge invites */
+let INV=[],INVT=0;try{INV=JSON.parse(localStorage.getItem('v320i')||'[]')||[]}catch(e){}
+const invList=()=>(Array.isArray(INV)?INV:[]).filter(x=>x&&x.o&&!(S.invSeen||[]).includes(x.id)&&FZG[x.o.g]&&FZL[x.o.lv]);
+const invCard=()=>{const L=invList();if(!L.length||!secOn('games'))return '';const x=L[0],r=x.o.rn!=null;
+  return `<button class="h2row inv" data-a="invgo" data-i="${esc(x.id)}"><span>${r?'🎯':'⚔️'}</span><div><small>${r?'نتيجة تحدٍّ وصلتك':'دعوة تحدٍّ'}${L.length>1?` · ${L.length} دعوات`:''}</small><b>${esc(x.from)} ${r?'ردّ على تحدّيك':'يتحدّاك'} في «${FZG[x.o.g][1]}»</b></div><i>‹</i></button>`};
+function invShow(){const c=invCard();const old=$('.h2row.inv');if(old)old.remove();if(!c)return;
+  if(S.view=='home'){const a=$('.h2c');if(a)a.insertAdjacentHTML('beforebegin',c);else st.insertAdjacentHTML('afterbegin',c)}
+  else if(S.view=='games'&&!FZ){const a=$('.ghero');if(a)a.insertAdjacentHTML('afterend',c)}}
+async function loadInv(force){if(!ENDPOINT||!S.name||(!force&&Date.now()-INVT<60000))return;INVT=Date.now();
+  try{if(!force&&localStorage.getItem('v320ni')==dk())return}catch(e){}
+  try{const r=await timeout(fetch(ENDPOINT+'?action=inv&name='+encodeURIComponent(S.name)+'&_='+Date.now()),15000),j=await r.json();
+    if(!j||!Array.isArray(j.inv)){try{localStorage.setItem('v320ni',dk())}catch(e){}return}
+    const had=invList().length;INV=j.inv;try{localStorage.setItem('v320i',JSON.stringify(INV))}catch(e){}invShow();if(invList().length>had&&S.snd)try{sndOk()}catch(e){}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')loadInv()});
+function fzSend(o,txt,to){if(!ENDPOINT)return fzShare(o,txt);let d=$('#shs');if(d)d.remove();d=document.createElement('div');d.id='shs';d.className='shs';d.setAttribute('role','dialog');d.setAttribute('aria-label','إرسال التحدّي');
+  let names=[];try{const c=JSON.parse(localStorage.getItem('v320b')||'null');names=((c&&c.j&&c.j.top)||[]).filter(p=>!p.me).map(p=>p.name)}catch(e){}
+  names=[...new Set(names)].slice(0,50);
+  d.innerHTML=`<div class="shc">${mascot('cheer','',70)}<h3>أرسل التحدّي</h3>
+  <form id="invf"><div class="fld"><label for="invto">📨 داخل التطبيق: اسم صديقك كما يظهر في المتصدرين</label><input type="text" id="invto" list="invnl" maxlength="40" autocomplete="off" value="${esc(to||'')}"><datalist id="invnl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+  <button class="btn p wide" type="submit">إرسال الدعوة</button></form>
+  <p class="note">تظهر الدعوة لصديقك في الصفحة الرئيسية للتطبيق، فلا يحتاج إلى فتح أي رابط.</p>
+  <button class="btn wide" data-sh="link" style="margin-top:6px">🔗 أو شارك رابطاً (واتساب…)</button>
+  <button class="btn ghost wide" data-sh="close" style="margin-top:6px">إغلاق</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener('click',ev=>{const b=ev.target.closest('[data-sh]');if(ev.target==d||(b&&b.dataset.sh=='close'))return d.remove();if(b&&b.dataset.sh=='link'){d.remove();fzShare(o,txt)}});
+  $('#invf').addEventListener('submit',async ev=>{ev.preventDefault();const i=$('#invto'),v=i.value.trim().replace(/\s+/g,' ');if(v.length<2){i.focus();return}
+    const bt=ev.target.querySelector('button');bt.disabled=true;bt.textContent='جارٍ الإرسال…';let ok=false;
+    try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify({type:'inv',uid,from:S.name,to:v,o,at:Date.now()})}),15000),j=await r.json();ok=!!(j&&j.ok)}catch(e){}
+    if(ok){d.remove();toast(`وصلت الدعوة إلى ${v} ✓ ستظهر عنده عند فتح التطبيق`);if(S.snd)try{sndOk()}catch(e){}}
+    else{bt.disabled=false;bt.textContent='إرسال الدعوة';toast(OWNER?'الدعوات تحتاج نشر آخر نسخة من كود Apps Script':'تعذّر الإرسال الآن، شارك الرابط بدلاً منه')}});
+  setTimeout(()=>{const i=$('#invto');if(i&&!i.value)i.focus()},50)}
+document.addEventListener('submit',e=>{if(!e.target||e.target.id!='fzpf')return;e.preventDefault();const v=e.target.querySelector('input').value,m=v.match(/#fz=([\w-]+)/);let o=null;try{o=m&&b64d(m[1])}catch(x){}
+  if(o&&FZG[o.g]&&FZL[o.lv]&&o.s){FZIN=o;go('games')}else toast('هذا ليس رابط تحدٍّ صحيحاً')});
 try{mergeCfg(JSON.parse(localStorage.getItem('v320c')||'null'))}catch(e){}
 const secOn=k=>CFG.sec[k]!==0;
 const AS=()=>CFG.autoSec*1000;
@@ -2624,7 +2659,7 @@ function go(v){if({test:1,learn:1,grammar:1,phrases:1,stories:1,board:1,games:1}
 function regView(){
   stopTimers();header();
   st.innerHTML=`<div class="panel" style="max-width:520px;margin:0 auto">
-   <h2 style="text-align:center">أهلاً بك 👋</h2><p class="lead" style="text-align:center">اختر شخصيتك واكتب اسمك لتبدأ.</p>
+   <h2 style="text-align:center">أهلاً بك 👋</h2><p class="lead" style="text-align:center">اختر شخصيتك واكتب اسمك لتبدأ.</p>${FZIN?`<div class="warn" style="margin-bottom:12px">⚔️ <b>${esc(FZIN.n||'صديقك')} يتحدّاك!</b> إذا كان التطبيق مثبّتاً عندك على الشاشة الرئيسية فافتحه من هناك. أو اكتب اسمك هنا كما سجّلته سابقاً لنسترجع حسابك ونقاطك.</div>`:''}
    <form id="rf"><div class="gpick" role="radiogroup" aria-label="اختر: ولد أو بنت">
      <button type="button" class="gopt${S.gender=='m'?' on':''}" data-gen="m" role="radio" aria-checked="${S.gender=='m'}">${mascot('happy','',96,'m')}<b>ولد</b></button>
      <button type="button" class="gopt${S.gender=='f'?' on':''}" data-gen="f" role="radio" aria-checked="${S.gender=='f'}">${mascot('happy','',96,'f')}<b>بنت</b></button></div>
@@ -2649,7 +2684,7 @@ function foundView(name,L){header();const d=t=>{try{return new Date(t).toLocaleD
   st.innerHTML=`<div class="panel" style="max-width:520px;margin:0 auto;text-align:center"><div class="empty-av">${mascot('think','',100)}</div><h2>وجدنا تقدّماً محفوظاً باسم «${esc(name)}»</h2><p class="lead">هل هذا حسابك؟ يمكنك استرجاع كلماتك ونتائجك.</p>
   <div class="ulist">${L.map(x=>`<div class="urow"><button class="upick" data-fr="${esc(x.code)}">${mascot('happy','',50,x.g=='f'?'f':'m')}<span><b>${esc(x.name||name)}</b><small>${+x.n||0} كلمة محفوظة · ${+x.t||0} اختبار${x.at?' · آخر نشاط '+d(x.at):''}</small></span><b class="ucur">استرجاع ←</b></button></div>`).join('')}</div>
   <button class="btn ghost wide" data-a="frnew" style="margin-top:12px">لا، ابدأ كمستخدم جديد</button></div>`;
-  st.querySelectorAll('[data-fr]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await restore(b.dataset.fr);ME={name:S.name};toast('تم استرجاع تقدّمك ✓');go('home')}catch(e){b.disabled=false;toast('تعذّر الاسترجاع، حاول مرة أخرى')}}));
+  st.querySelectorAll('[data-fr]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{await restore(b.dataset.fr);ME={name:S.name};toast('تم استرجاع تقدّمك ✓');go(FZIN?'games':'home')}catch(e){b.disabled=false;toast('تعذّر الاسترجاع، حاول مرة أخرى')}}));
   st.querySelector('[data-a=frnew]').addEventListener('click',async e=>{e.stopPropagation();await register(name);afterReg()},true)}
 /* home */
 function home(){
@@ -2662,7 +2697,7 @@ function home(){
   <div class="hctl">${secOn('share')?'<button class="hchip" data-a="share">📤 شارك</button>':''}<button class="hchip" data-a="sndtog" aria-pressed="${!!S.snd}" aria-label="${S.snd?'الأصوات تعمل، اضغط للإيقاف':'الأصوات متوقفة، اضغط للتشغيل'}">${S.snd?'🔊':'🔇'}</button><button class="hchip" data-a="avatar" aria-label="شخصيتي">👕 شخصيتي</button></div></div>
   <div class="havi">${mascot('happy','book',104)}</div></div>`,ob:()=>obCard(),today:()=>homeTop(),kpis:()=>`<div class="kpis"><div class="kpi"><b>${k}</b><span>كلمة محفوظة من ${TOTAL}</span></div><div class="kpi"><b>${n}</b><span>اختبار</span></div><div class="kpi"><b>${avg}%</b><span>متوسط درجاتك</span></div><div class="kpi"><b>${m}</b><span>كلمة في أخطائي</span></div></div>`,
     acts:()=>`<div class="acts">${CFG.aOrder.map(k=>AB[k]||'').join('')}</div>`,last:()=>`${last?`<h2 class="sec" >آخر اختبار</h2>${histTable([last])}`:''}`};
-  st.innerHTML=installCard()+ann+msgCard()+CFG.hOrder.filter(k=>!CFG.hHide.includes(k)).map(k=>`<div class="hb hb-${k}">${B[k]()}</div>`).join('');
+  st.innerHTML=installCard()+ann+msgCard()+invCard()+CFG.hOrder.filter(k=>!CFG.hHide.includes(k)).map(k=>`<div class="hb hb-${k}">${B[k]()}</div>`).join('');
   const AM={panel:'test',learn:'learn',grammar:'grammar',phrases:'phrases',stories:'stories',board:'board',games:'games',mistlearn:'learn',irr:'verbs',verbs:'verbs'};document.querySelectorAll('.acts .act').forEach(b=>{const k=AM[b.dataset.a];if(k&&!secOn(k))b.remove()});
   loadAssigns().then(()=>{const b=$('#asbox');if(b&&S.view=='home')b.innerHTML=assignCards()});
   if(!MYMSG)loadMsg().then(()=>{if(MYMSG&&S.view=='home'&&!$('.umsgc')&&msgCard())st.insertAdjacentHTML('afterbegin',msgCard())});
@@ -3386,7 +3421,7 @@ function restoreView(msg){stopTimers();
   <form id="rsf"><div class="fld"><label for="rc">رمز الاستعادة</label><input type="text" id="rc" autocomplete="off" style="direction:ltr" placeholder="u…"></div><button class="btn p wide" type="submit">استعادة</button></form>
   <button class="btn ghost" style="margin-top:10px;width:100%" data-a="regback">رجوع</button></div>`;
   $('#rsf').addEventListener('submit',async e=>{e.preventDefault();const v=$('#rc').value.trim();if(!v)return;e.target.querySelector('button').disabled=true;
-    try{await restore(v);toast('تمت استعادة تقدّمك ✓');go('home')}catch(err){restoreView('لم نجد تقدّماً بهذا الرمز. تأكد منه وحاول مرة أخرى.')}})}
+    try{await restore(v);toast('تمت استعادة تقدّمك ✓');go(FZIN?'games':'home')}catch(err){restoreView('لم نجد تقدّماً بهذا الرمز. تأكد منه وحاول مرة أخرى.')}})}
 
 /* ---- home widgets ---- */
 function homeTop(){
@@ -3860,7 +3895,9 @@ function games(){fzStop();FZ=null;if(FZIN){const o=FZIN;FZIN=null;return fzIncom
   <div class="fzmodes"><button class="btn p wide" data-fz="solo">🎯 العب وحدك</button>
    <button class="btn wide" data-fz="pp">👥 تحدٍّ على نفس الجهاز</button>
    <button class="btn wide" data-fz="inv">📨 أرسل تحدّياً لصديق</button></div>
-  <p class="note" style="text-align:center">في التحدّي يلعب الطرفان نفس الأسئلة بالضبط، ويفوز صاحب النقاط الأعلى.</p>`}
+  <p class="note" style="text-align:center">في التحدّي يلعب الطرفان نفس الأسئلة بالضبط، ويفوز صاحب النقاط الأعلى.</p>
+  <details class="fzpaste"><summary>🔗 عندك رابط تحدٍّ فُتح في متصفح آخر؟ الصقه هنا</summary><form id="fzpf"><input type="url" placeholder="الصق الرابط هنا" aria-label="رابط التحدّي" autocomplete="off"><button class="btn p" type="submit">افتح</button></form></details>`;
+  invShow()}
 function fzIncoming(o){header();const r=o.rn!=null;
   if(r){const me=o.c,them=o.rc,win=me>them?1:me<them?-1:0;
     st.innerHTML=`<div class="panel fzres" style="text-align:center"><div class="mres">${mascot(win>0?'cheer':win<0?'sad':'happy',win>0?'trophy':'',100)}</div>
@@ -4022,8 +4059,8 @@ st.addEventListener('click',e=>{let b;
   else if(a=='clue'&&FZ&&FZ.cw)fzCWSel(+b.dataset.wi);
   else if(a=='again'){FZSET={g:b.dataset.g,lv:b.dataset.lv};fzStart(FZSET.g,FZSET.lv,fzSeed())}
   else if(a=='accept'&&fzPend){const o=fzPend;fzPend=null;fzStart(o.g,o.lv,o.s,{vs:{n:o.n,c:o.c,t:o.t},inc:o,pick:Array.isArray(o.p)?o.p:null})}
-  else if(a=='dare'&&FZLAST)fzShare({...(FZLAST.p?{p:FZLAST.p}:{}),g:FZLAST.g,lv:FZLAST.lv,s:FZLAST.s,n:S.name,c:+b.dataset.c,t:+b.dataset.t},`⚔️ أتحدّاك في «${FZG[FZLAST.g][1]}»! حصلت على ${b.dataset.c} نقطة، هل تستطيع التفوّق عليّ؟`);
-  else if(a=='reply'&&FZLAST&&FZLAST.vs)fzShare({...(FZLAST.p?{p:FZLAST.p}:{}),g:FZLAST.g,lv:FZLAST.lv,s:FZLAST.s,n:FZLAST.vs.n,c:FZLAST.vs.c,t:FZLAST.vs.t,rn:S.name,rc:+b.dataset.c,rt:+b.dataset.t},`نتيجتي في تحدّيك «${FZG[FZLAST.g][1]}»: ${b.dataset.c} نقطة 🎯`);
+  else if(a=='dare'&&FZLAST)fzSend({...(FZLAST.p?{p:FZLAST.p}:{}),g:FZLAST.g,lv:FZLAST.lv,s:FZLAST.s,n:S.name,c:+b.dataset.c,t:+b.dataset.t},`⚔️ أتحدّاك في «${FZG[FZLAST.g][1]}»! حصلت على ${b.dataset.c} نقطة، هل تستطيع التفوّق عليّ؟`);
+  else if(a=='reply'&&FZLAST&&FZLAST.vs)fzSend({...(FZLAST.p?{p:FZLAST.p}:{}),g:FZLAST.g,lv:FZLAST.lv,s:FZLAST.s,n:FZLAST.vs.n,c:FZLAST.vs.c,t:FZLAST.vs.t,rn:S.name,rc:+b.dataset.c,rt:+b.dataset.t},`نتيجتي في تحدّيك «${FZG[FZLAST.g][1]}»: ${b.dataset.c} نقطة 🎯`,FZLAST.vs.n);
   else if(a=='ppgo'&&FZPP)fzStart(FZPP.g,FZPP.lv,FZPP.seed,{pp:FZPP.pp,pick:FZPP.pp.pick});
   else if(a=='ppagain'&&FZPP)fzStart(FZPP.g,FZPP.lv,FZPP.seed,{pp:FZPP.pp});
 },true);
@@ -4100,7 +4137,7 @@ function homeV2(){const t=S.day[dk()]||0,g=goalV(),pc=Math.min(100,Math.round(t/
   const nxt=['r','l','g'].find(x=>!d[x]);let cta;
   if(ob)cta=['obgo','🚀',GX('ابدأ رحلتك الأولى','ابدئي رحلتك الأولى')];else if(secOn('daily')&&nxt)cta=['dlnext','▶️',d.r||d.l||d.g?'أكمل درس اليوم':'ابدأ درس اليوم'];else cta=['gogames','🎮','العب وتحدَّ أصدقاءك'];
   const lv=S.lastV&&VLBL[S.lastV]?S.lastV:null;
-  st.innerHTML=installCard()+(CFG.announce?`<div class="announce"><b>📢 إعلان</b><p>${esc(CFG.announce)}</p></div>`:'')+msgCard()+`
+  st.innerHTML=installCard()+(CFG.announce?`<div class="announce"><b>📢 إعلان</b><p>${esc(CFG.announce)}</p></div>`:'')+msgCard()+invCard()+`
   <div class="h2c"><div class="h2a" data-mea="avatar">${mascot(pc>=100?'cheer':'happy','',84)}</div><div style="flex:1;min-width:0"><b>${esc(LB('hello','أهلاً'))} ${esc(S.name)}</b>
    <small>${pc>=100?'أنجزت هدف اليوم 🎉':`باقي ${Math.max(0,g-t)} نشاط لهدف اليوم`} · 🔥 ${streakNow()} · ⭐ م${lvInfo().lv}</small><div class="bar sm"><i style="width:${pc}%"></i></div></div></div>
   <button class="btn p wide h2cta" data-a="${cta[0]}">${cta[1]} ${cta[2]}</button>
@@ -4116,6 +4153,7 @@ document.addEventListener('click',e=>{let b;
   if(!(b=e.target.closest('#stage [data-a]')))return;const a=b.dataset.a;
   if(a=='dlnext'){e.stopPropagation();const d=dlToday();dlGo(['r','l','g'].find(x=>!d[x])||'g')}
   else if(a=='gogames'){e.stopPropagation();go('games')}
+  else if(a=='invgo'){e.stopPropagation();const x=invList().find(y=>y.id==b.dataset.i);S.invSeen=[b.dataset.i,...(S.invSeen||[])].slice(0,80);save();if(x){FZIN=x.o;go('games')}else invShow()}
   else if(a=='golast'){e.stopPropagation();go(b.dataset.v2)}
   else if(a=='qgame'){e.stopPropagation();fzStart(b.dataset.g,'easy',fzSeed())}},true);
 
@@ -4502,7 +4540,7 @@ st.addEventListener('click',e=>{
 /* ---------- boot ---------- */
 if('serviceWorker' in navigator&&location.protocol=='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* update button */
-const APPVER='learn-english-v41';
+const APPVER='learn-english-v42';
 async function latestVer(){try{const r=await timeout(fetch('sw.js?_='+Date.now(),{cache:'no-store'}),8000),t=await r.text(),m=t.match(/CACHE='([^']+)'/);return m?m[1]:null}catch(e){return null}}
 async function checkUpd(){if(!location.protocol.startsWith('http'))return;const v=await latestVer(),b=$('#upd');if(!b||!v)return;const nw=v!==APPVER;b.classList.toggle('new',nw);b.querySelector('.udot').hidden=!nw;b.childNodes[1].textContent=' '+(nw?'تحديث جديد متوفر':LB('upd','تحديث التطبيق'))}
 async function doUpd(){const b=$('#upd');b.classList.add('spin');b.disabled=true;try{syncNow&&syncNow(1)}catch(e){}
@@ -4526,13 +4564,13 @@ connect().finally(async()=>{
   if(location.protocol=='https:'||window.__IGTEST)instGuide();
   if(!S.name&&AUTORS&&ENDPOINT){try{await restore(AUTORS);ME={name:S.name};toast('تم استرجاع تقدّمك تلقائياً ✓')}catch(e){}}
   const before=JSON.stringify(CFG);startView();
-  setTimeout(()=>loadContent(),1500);setTimeout(()=>syncPts(),3500);
+  setTimeout(()=>loadContent(),1500);setTimeout(()=>loadInv(1),2500);setTimeout(()=>syncPts(),3500);
   await cfgP;if(JSON.stringify(CFG)===before)return;header();
   if(CFG.maint&&!OWNER)return maintView();if(blockedMe())return blockedView();
   if(!S.name){if(!CFG.regOpen&&!$('#nm')?.value)closedView();return}
   if(['home','learnhub','me'].includes(S.view)||(S.view=='games'&&!FZ))go(S.view);
 });
-window.__T=()=>({W,R,XR,S,FZ,LS});
+window.__T=()=>({W,R,XR,S,FZ,LS,loadInv,go,APPURL,b64e});
 }
 </script>
 </body>

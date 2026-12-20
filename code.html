@@ -3,39 +3,39 @@
 button{font:inherit;font-weight:700;font-size:18px;border:0;border-radius:14px;padding:12px 20px;background:#F2B05E;color:#222}pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;font-size:12px;background:#fff;margin:12px;padding:12px;border-radius:12px}p{margin:12px 16px;line-height:1.7}</style></head><body>
 <div class="top"><b>كود Apps Script (399 سطر)</b><button id="c">📋 نسخ الكود</button></div>
 <p>1) اضغط «نسخ الكود». 2) في Apps Script اضغط داخل الكود، ثم حدّد الكل واحذفه، والصق. 3) تأكد أن آخر سطر هو <code>}</code> بعد <code>function out_</code>. 4) غيّر كلمة المرور في السطر الأول ثم احفظ وانشر New version.</p>
-<pre id="k">const ADMIN_KEY = &#x27;CHANGE-ME-123&#x27;;
+<pre id="k">const ADMIN_KEY = 'CHANGE-ME-123';
 // إذا كان عندك جدول نتائج قديم: ضع معرّفه هنا (الجزء بين /d/ و /edit في رابط الجدول)
-const SHEET_ID = &#x27;&#x27;;
+const SHEET_ID = '';
 
 // استرجاع البيانات القديمة: شغّل هذه الدالة مرة واحدة من المحرر (اختر linkOldData ثم Run)
 // تبحث عن كل جداول «نتائج تعلّم الإنجليزية» في Drive، تختار أكبرها، وتدمج فيه بيانات الجداول الأخرى بدون تكرار
 function linkOldData() {
-  const files = DriveApp.getFilesByName(&#x27;نتائج تعلّم الإنجليزية&#x27;), books = [];
+  const files = DriveApp.getFilesByName('نتائج تعلّم الإنجليزية'), books = [];
   while (files.hasNext()) {
     const f = files.next();
     if (f.isTrashed &amp;&amp; f.isTrashed()) continue;
     try {
-      const ss = SpreadsheetApp.openById(f.getId()), r = ss.getSheetByName(&#x27;النتائج&#x27;), p = ss.getSheetByName(&#x27;التقدم&#x27;);
+      const ss = SpreadsheetApp.openById(f.getId()), r = ss.getSheetByName('النتائج'), p = ss.getSheetByName('التقدم');
       books.push({ ss: ss, id: f.getId(), n: (r ? r.getLastRow() - 1 : 0) + (p ? p.getLastRow() - 1 : 0) });
     } catch (err) {}
   }
-  if (!books.length) { Logger.log(&#x27;لم أجد أي جدول باسم نتائج تعلّم الإنجليزية&#x27;); return; }
+  if (!books.length) { Logger.log('لم أجد أي جدول باسم نتائج تعلّم الإنجليزية'); return; }
   books.sort((a, b) =&gt; b.n - a.n);
   const main = books[0];
-  PropertiesService.getScriptProperties().setProperty(&#x27;SID&#x27;, main.id);
+  PropertiesService.getScriptProperties().setProperty('SID', main.id);
   let added = 0, prog = 0;
   const rm = results_();
   const seen = {};
-  rm.getDataRange().getValues().forEach(r =&gt; seen[r[2] + &#x27;|&#x27; + r[1] + &#x27;|&#x27; + r[12]] = 1);
-  const pm = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]), pv = pm.getDataRange().getValues(), pidx = {};
+  rm.getDataRange().getValues().forEach(r =&gt; seen[r[2] + '|' + r[1] + '|' + r[12]] = 1);
+  const pm = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']), pv = pm.getDataRange().getValues(), pidx = {};
   pv.forEach((r, i) =&gt; { if (i) pidx[String(r[0])] = i; });
   books.slice(1).forEach(b =&gt; {
-    const r = b.ss.getSheetByName(&#x27;النتائج&#x27;);
+    const r = b.ss.getSheetByName('النتائج');
     if (r) r.getDataRange().getValues().slice(1).forEach(row =&gt; {
-      const k = row[2] + &#x27;|&#x27; + row[1] + &#x27;|&#x27; + row[12];
+      const k = row[2] + '|' + row[1] + '|' + row[12];
       if (!seen[k]) { seen[k] = 1; rm.appendRow(row); added++; }
     });
-    const p = b.ss.getSheetByName(&#x27;التقدم&#x27;);
+    const p = b.ss.getSheetByName('التقدم');
     if (p) p.getDataRange().getValues().slice(1).forEach(row =&gt; {
       const id = String(row[0]); if (!id) return;
       if (pidx[id] == null) { pm.appendRow(row); pidx[id] = pm.getLastRow() - 1; prog++; }
@@ -46,23 +46,23 @@ function linkOldData() {
       }
     });
   });
-  CacheService.getScriptCache().removeAll([&#x27;board&#x27;, &#x27;cfg&#x27;]);
-  Logger.log(&#x27;تم الربط بالجدول: &#x27; + main.ss.getUrl());
-  Logger.log(&#x27;عدد الجداول التي وُجدت: &#x27; + books.length + &#x27; | نتائج مدموجة: &#x27; + added + &#x27; | تقدّم مدموج: &#x27; + prog);
+  CacheService.getScriptCache().removeAll(['board', 'cfg']);
+  Logger.log('تم الربط بالجدول: ' + main.ss.getUrl());
+  Logger.log('عدد الجداول التي وُجدت: ' + books.length + ' | نتائج مدموجة: ' + added + ' | تقدّم مدموج: ' + prog);
 }
 
 function content_() {
-  const v = tab_(&#x27;المحتوى&#x27;, [&#x27;المعرّف&#x27;, &#x27;النوع&#x27;, &#x27;البيانات&#x27;, &#x27;مخفي&#x27;, &#x27;التاريخ&#x27;]).getDataRange().getValues(), out = [];
-  for (let r = 1; r &lt; v.length; r++) { let d = {}; try { d = JSON.parse(String(v[r][2]).replace(/^&#x27;/, &#x27;&#x27;)); } catch (err) {} out.push({ id: Number(v[r][0]), t: String(v[r][1]), d: d, h: v[r][3] ? 1 : 0 }); }
+  const v = tab_('المحتوى', ['المعرّف', 'النوع', 'البيانات', 'مخفي', 'التاريخ']).getDataRange().getValues(), out = [];
+  for (let r = 1; r &lt; v.length; r++) { let d = {}; try { d = JSON.parse(String(v[r][2]).replace(/^'/, '')); } catch (err) {} out.push({ id: Number(v[r][0]), t: String(v[r][1]), d: d, h: v[r][3] ? 1 : 0 }); }
   return out.sort((a, b) =&gt; a.id - b.id);
 }
 
 // نسخة احتياطية في Drive (تحتفظ بآخر 8 نسخ)
 function backup_() {
-  const name = &#x27;نسخ احتياطية - تعلّم الإنجليزية&#x27;;
+  const name = 'نسخ احتياطية - تعلّم الإنجليزية';
   const it = DriveApp.getFoldersByName(name), folder = it.hasNext() ? it.next() : DriveApp.createFolder(name);
   const src = DriveApp.getFileById(book_().getId());
-  const copy = src.makeCopy(&#x27;نسخة &#x27; + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), &#x27;yyyy-MM-dd HH:mm&#x27;), folder);
+  const copy = src.makeCopy('نسخة ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'), folder);
   const files = [], fi = folder.getFiles(); while (fi.hasNext()) files.push(fi.next());
   files.sort((a, b) =&gt; b.getDateCreated() - a.getDateCreated()).slice(8).forEach(f =&gt; f.setTrashed(true));
   return copy.getUrl();
@@ -71,17 +71,17 @@ function backup_() {
 // أرشفة النتائج الأقدم من سنة إلى جدول منفصل (يُبقي الجدول الأساسي سريعاً)
 function archiveOld_() {
   const sh = results_(), v = sh.getDataRange().getValues(), cut = Date.now() - 365 * 864e5, old = [], keep = [v[0]];
-  for (let r = 1; r &lt; v.length; r++) (v[r][1] !== &#x27;pub&#x27; &amp;&amp; (Number(v[r][12]) || new Date(v[r][0]).getTime()) &lt; cut ? old : keep).push(v[r]);
+  for (let r = 1; r &lt; v.length; r++) (v[r][1] !== 'pub' &amp;&amp; (Number(v[r][12]) || new Date(v[r][0]).getTime()) &lt; cut ? old : keep).push(v[r]);
   if (!old.length) return 0;
-  const name = &#x27;أرشيف نتائج تعلّم الإنجليزية&#x27;, it = DriveApp.getFilesByName(name);
+  const name = 'أرشيف نتائج تعلّم الإنجليزية', it = DriveApp.getFilesByName(name);
   const ar = it.hasNext() ? SpreadsheetApp.open(it.next()) : SpreadsheetApp.create(name), as = ar.getSheets()[0];
   if (as.getLastRow() === 0) as.appendRow(v[0]);
   const w = Math.max.apply(null, old.map(r =&gt; r.length));
-  as.getRange(as.getLastRow() + 1, 1, old.length, w).setValues(old.map(r =&gt; r.concat(Array(w - r.length).fill(&#x27;&#x27;))));
+  as.getRange(as.getLastRow() + 1, 1, old.length, w).setValues(old.map(r =&gt; r.concat(Array(w - r.length).fill(''))));
   const kw = Math.max.apply(null, keep.map(r =&gt; r.length));
-  sh.clearContents(); sh.getRange(1, 1, keep.length, kw).setValues(keep.map(r =&gt; r.concat(Array(kw - r.length).fill(&#x27;&#x27;))));
+  sh.clearContents(); sh.getRange(1, 1, keep.length, kw).setValues(keep.map(r =&gt; r.concat(Array(kw - r.length).fill(''))));
   addBalances_(old);
-  CacheService.getScriptCache().remove(&#x27;board&#x27;);
+  CacheService.getScriptCache().remove('board');
   return old.length;
 }
 
@@ -93,102 +93,102 @@ function weeklyBackup() {
 
 // شغّلها مرة واحدة من المحرر لتفعيل النسخ الاحتياطي الأسبوعي
 function setupBackup() {
-  ScriptApp.getProjectTriggers().filter(t =&gt; t.getHandlerFunction() === &#x27;weeklyBackup&#x27;).forEach(t =&gt; ScriptApp.deleteTrigger(t));
-  ScriptApp.newTrigger(&#x27;weeklyBackup&#x27;).timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.FRIDAY).atHour(3).create();
-  Logger.log(&#x27;تم تفعيل النسخ الاحتياطي الأسبوعي (كل جمعة 3 فجراً). أول نسخة: &#x27; + backup_());
+  ScriptApp.getProjectTriggers().filter(t =&gt; t.getHandlerFunction() === 'weeklyBackup').forEach(t =&gt; ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('weeklyBackup').timeBased().everyWeeks(1).onWeekDay(ScriptApp.WeekDay.FRIDAY).atHour(3).create();
+  Logger.log('تم تفعيل النسخ الاحتياطي الأسبوعي (كل جمعة 3 فجراً). أول نسخة: ' + backup_());
 }
 
 function setup() {
-  Logger.log(&#x27;جدول النتائج: &#x27; + book_().getUrl());
+  Logger.log('جدول النتائج: ' + book_().getUrl());
 }
 
 // حماية كلمة المرور: بعد 10 محاولات خاطئة خلال 10 دقائق تُقفل أوامر المسؤول 10 دقائق
 function keyOk_(k) {
-  const cache = CacheService.getScriptCache(), bad = Number(cache.get(&#x27;badkey&#x27;) || 0);
+  const cache = CacheService.getScriptCache(), bad = Number(cache.get('badkey') || 0);
   if (bad &gt;= 10) return false;
-  if (String(k || &#x27;&#x27;) === ADMIN_KEY) return true;
-  cache.put(&#x27;badkey&#x27;, String(bad + 1), 600);
+  if (String(k || '') === ADMIN_KEY) return true;
+  cache.put('badkey', String(bad + 1), 600);
   Utilities.sleep(1200);
   return false;
 }
 
 function doPost(e) {
   let d0 = {};
-  try { d0 = JSON.parse((e.postData &amp;&amp; e.postData.contents) || &#x27;{}&#x27;); } catch (err) { return out_({ ok: false }); }
-  const t0 = String(d0.type || &#x27;&#x27;);
+  try { d0 = JSON.parse((e.postData &amp;&amp; e.postData.contents) || '{}'); } catch (err) { return out_({ ok: false }); }
+  const t0 = String(d0.type || '');
   // تسجيل النتائج لا يحتاج قفلاً (appendRow آمن مع التزامن) فيبقى سريعاً مع كثرة المستخدمين
-  const needLock = [&#x27;sync&#x27;, &#x27;config&#x27;, &#x27;deluser&#x27;, &#x27;msg&#x27;, &#x27;unmsg&#x27;, &#x27;assign&#x27;, &#x27;unassign&#x27;].indexOf(t0) &gt;= 0;
+  const needLock = ['sync', 'config', 'deluser', 'msg', 'unmsg', 'assign', 'unassign'].indexOf(t0) &gt;= 0;
   const lock = LockService.getScriptLock();
-  if (needLock &amp;&amp; !lock.tryLock(20000)) return out_({ ok: false, error: &#x27;busy&#x27; });
+  if (needLock &amp;&amp; !lock.tryLock(20000)) return out_({ ok: false, error: 'busy' });
   try {
     const d = d0;
     const t = t0;
-    if (t === &#x27;sync&#x27;) {
-      const sh = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]);
-      const uid = c_(d.uid), data = String(d.data || &#x27;&#x27;).slice(0, 49000);
+    if (t === 'sync') {
+      const sh = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']);
+      const uid = c_(d.uid), data = String(d.data || '').slice(0, 49000);
       const ids = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues().map(r =&gt; String(r[0]));
       const i = ids.indexOf(uid);
       const row = [uid, c_(d.name), data, new Date()];
       if (i &gt; 0) sh.getRange(i + 1, 1, 1, 4).setValues([row]); else sh.appendRow(row);
       return out_({ ok: true });
     }
-    if (t === &#x27;config&#x27;) {
-      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
+    if (t === 'config') {
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
       const cj = JSON.stringify(d.cfg || {});
-      if (cj.length &gt; 8500) return out_({ ok: false, error: &#x27;big&#x27; });
-      PropertiesService.getScriptProperties().setProperty(&#x27;CFG&#x27;, cj);
-      CacheService.getScriptCache().remove(&#x27;cfg&#x27;);
+      if (cj.length &gt; 8500) return out_({ ok: false, error: 'big' });
+      PropertiesService.getScriptProperties().setProperty('CFG', cj);
+      CacheService.getScriptCache().remove('cfg');
       return out_({ ok: true });
     }
-    if (t === &#x27;deluser&#x27;) {
-      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
-      const id = String(d.uid || &#x27;&#x27;);
+    if (t === 'deluser') {
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
+      const id = String(d.uid || '');
       if (!id) return out_({ ok: false });
       const sh = results_(), v = sh.getDataRange().getValues();
       for (let r = v.length - 1; r &gt;= 1; r--) {
-        if (String(v[r][2]) === id &amp;&amp; (d.mode === &#x27;delete&#x27; || v[r][1] === &#x27;attempt&#x27;)) sh.deleteRow(r + 1);
+        if (String(v[r][2]) === id &amp;&amp; (d.mode === 'delete' || v[r][1] === 'attempt')) sh.deleteRow(r + 1);
       }
-      if (d.mode === &#x27;delete&#x27;) {
-        const ps = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]), pv = ps.getDataRange().getValues();
+      if (d.mode === 'delete') {
+        const ps = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']), pv = ps.getDataRange().getValues();
         for (let r = pv.length - 1; r &gt;= 1; r--) if (String(pv[r][0]) === id) ps.deleteRow(r + 1);
       }
       const bs = balances_(), bv = bs.getDataRange().getValues();
-      for (let r = bv.length - 1; r &gt;= 1; r--) if (String(bv[r][0]) === id) { if (d.mode === &#x27;delete&#x27;) bs.deleteRow(r + 1); else bs.getRange(r + 1, 3).setValue(0); }
-      CacheService.getScriptCache().remove(&#x27;board&#x27;);
+      for (let r = bv.length - 1; r &gt;= 1; r--) if (String(bv[r][0]) === id) { if (d.mode === 'delete') bs.deleteRow(r + 1); else bs.getRange(r + 1, 3).setValue(0); }
+      CacheService.getScriptCache().remove('board');
       return out_({ ok: true });
     }
-    if (t === &#x27;msg&#x27; || t === &#x27;unmsg&#x27;) {
-      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
-      const sh = tab_(&#x27;الرسائل&#x27;, [&#x27;المعرّف&#x27;, &#x27;الرسالة&#x27;, &#x27;التاريخ&#x27;, &#x27;ts&#x27;]), v = sh.getDataRange().getValues();
+    if (t === 'msg' || t === 'unmsg') {
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
+      const sh = tab_('الرسائل', ['المعرّف', 'الرسالة', 'التاريخ', 'ts']), v = sh.getDataRange().getValues();
       for (let r = v.length - 1; r &gt;= 1; r--) if (String(v[r][0]) === String(d.uid)) sh.deleteRow(r + 1);
-      if (t === &#x27;msg&#x27;) sh.appendRow([c_(d.uid), c_(String(d.text || &#x27;&#x27;).slice(0, 300)), new Date(), Number(d.at) || Date.now()]);
+      if (t === 'msg') sh.appendRow([c_(d.uid), c_(String(d.text || '').slice(0, 300)), new Date(), Number(d.at) || Date.now()]);
       return out_({ ok: true });
     }
-    if (t === &#x27;content&#x27;) {
-      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
-      const sh = tab_(&#x27;المحتوى&#x27;, [&#x27;المعرّف&#x27;, &#x27;النوع&#x27;, &#x27;البيانات&#x27;, &#x27;مخفي&#x27;, &#x27;التاريخ&#x27;]), v = sh.getDataRange().getValues();
+    if (t === 'content') {
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
+      const sh = tab_('المحتوى', ['المعرّف', 'النوع', 'البيانات', 'مخفي', 'التاريخ']), v = sh.getDataRange().getValues();
       const data = JSON.stringify(d.d || {}).slice(0, 20000);
-      if (d.op === &#x27;add&#x27;) {
-        if ([&#x27;word&#x27;, &#x27;sent&#x27;, &#x27;story&#x27;].indexOf(d.t) &lt; 0) return out_({ ok: false });
+      if (d.op === 'add') {
+        if (['word', 'sent', 'story'].indexOf(d.t) &lt; 0) return out_({ ok: false });
         let mx = 0; for (let r = 1; r &lt; v.length; r++) mx = Math.max(mx, Number(v[r][0]) || 0);
         sh.appendRow([mx + 1, d.t, data, 0, new Date()]);
       } else {
         for (let r = 1; r &lt; v.length; r++) if (Number(v[r][0]) === Number(d.id)) {
-          if (d.op === &#x27;edit&#x27;) sh.getRange(r + 1, 3).setValue(data);
-          if (d.op === &#x27;hide&#x27;) sh.getRange(r + 1, 4).setValue(d.h ? 1 : 0);
+          if (d.op === 'edit') sh.getRange(r + 1, 3).setValue(data);
+          if (d.op === 'hide') sh.getRange(r + 1, 4).setValue(d.h ? 1 : 0);
         }
       }
-      CacheService.getScriptCache().remove(&#x27;content&#x27;);
+      CacheService.getScriptCache().remove('content');
       return out_({ ok: true, items: content_() });
     }
-    if (t === &#x27;backup&#x27;) {
-      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
+    if (t === 'backup') {
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
       return out_({ ok: true, url: backup_() });
     }
-    if (t === &#x27;assign&#x27; || t === &#x27;unassign&#x27;) {
-      if (!keyOk_(d.key)) return out_({ ok: false, error: &#x27;key&#x27; });
-      const sh = tab_(&#x27;الواجبات&#x27;, [&#x27;المعرّف&#x27;, &#x27;العنوان&#x27;, &#x27;المحتوى&#x27;, &#x27;العدد&#x27;, &#x27;الصعوبة&#x27;, &#x27;آخر موعد&#x27;, &#x27;نشط&#x27;, &#x27;أُنشئ&#x27;]);
-      if (t === &#x27;assign&#x27;) {
+    if (t === 'assign' || t === 'unassign') {
+      if (!keyOk_(d.key)) return out_({ ok: false, error: 'key' });
+      const sh = tab_('الواجبات', ['المعرّف', 'العنوان', 'المحتوى', 'العدد', 'الصعوبة', 'آخر موعد', 'نشط', 'أُنشئ']);
+      if (t === 'assign') {
         sh.appendRow([c_(d.id), c_(d.title), c_(d.src), Number(d.n) || 10, c_(d.lv), c_(d.due), true, new Date()]);
       } else {
         const v = sh.getDataRange().getValues();
@@ -196,120 +196,152 @@ function doPost(e) {
       }
       return out_({ ok: true });
     }
-    if ([&#x27;attempt&#x27;, &#x27;join&#x27;, &#x27;pub&#x27;, &#x27;game&#x27;].indexOf(t) &lt; 0 || !d.uid) return out_({ ok: false });
-    if (t === &#x27;game&#x27;) {
+    if (t === 'inv') {
+      // دعوة تحدٍّ داخل التطبيق: تظهر للمستلم عند فتح التطبيق
+      const to = String(d.to || '').slice(0, 60), from = String(d.from || '').slice(0, 60), o = JSON.stringify(d.o || {});
+      if (norm_(to).length &lt; 2 || !from || o.length &gt; 3000) return out_({ ok: false });
+      const ck = CacheService.getScriptCache(), dk = 'i:' + String(d.uid || '').slice(0, 40) + ':' + Number(d.at);
+      if (ck.get(dk)) return out_({ ok: true, dup: 1 });
+      ck.put(dk, '1', 21600);
+      tab_('الدعوات', ['المعرّف', 'من', 'إلى', 'التحدي', 'التاريخ', 'ts']).appendRow([Utilities.getUuid().slice(0, 12), c_(from), c_(to), c_(o), new Date(), Number(d.at) || Date.now()]);
+      ck.remove('inv');
+      return out_({ ok: true });
+    }
+    if (['attempt', 'join', 'pub', 'game'].indexOf(t) &lt; 0 || !d.uid) return out_({ ok: false });
+    if (t === 'game') {
       const gc = Number(d.c), gp = Number(d.pts);
       if (!(gc &gt;= 0 &amp;&amp; gc &lt;= 5000) || !(gp &gt;= 0 &amp;&amp; gp &lt;= 60)) return out_({ ok: false });
-      const ck = CacheService.getScriptCache(), dk = &#x27;g:&#x27; + String(d.uid).slice(0, 40) + &#x27;:&#x27; + Number(d.at);
+      const ck = CacheService.getScriptCache(), dk = 'g:' + String(d.uid).slice(0, 40) + ':' + Number(d.at);
       if (ck.get(dk)) return out_({ ok: true, dup: 1 });
-      ck.put(dk, &#x27;1&#x27;, 21600);
-      append_(dk, [new Date(), &#x27;game&#x27;, c_(d.uid), c_(String(d.name || &#x27;&#x27;).slice(0, 60)), &#x27;&#x27;, gp, &#x27;&#x27;, c_(d.g), c_(d.lv), Number(d.wk) || &#x27;&#x27;,
-        Number(d.secs) || &#x27;&#x27;, &#x27;&#x27;, Number(d.at) || Date.now(), JSON.stringify({ c: gc, tour: d.tour ? 1 : 0 }), &#x27;&#x27;, 1, c_(String(d.nick || &#x27;&#x27;).slice(0, 20))]);
-      CacheService.getScriptCache().remove(&#x27;board&#x27;);
+      ck.put(dk, '1', 21600);
+      append_(dk, [new Date(), 'game', c_(d.uid), c_(String(d.name || '').slice(0, 60)), '', gp, '', c_(d.g), c_(d.lv), Number(d.wk) || '',
+        Number(d.secs) || '', '', Number(d.at) || Date.now(), JSON.stringify({ c: gc, tour: d.tour ? 1 : 0 }), '', 1, c_(String(d.nick || '').slice(0, 20))]);
+      CacheService.getScriptCache().remove('board');
       return out_({ ok: true });
     }
     if (d.pct != null &amp;&amp; !(Number(d.pct) &gt;= 0 &amp;&amp; Number(d.pct) &lt;= 100)) return out_({ ok: false });
     if (d.total != null &amp;&amp; !(Number(d.total) &gt;= 0 &amp;&amp; Number(d.total) &lt;= 200)) return out_({ ok: false });
     if (d.correct != null &amp;&amp; !(Number(d.correct) &gt;= 0 &amp;&amp; Number(d.correct) &lt;= Number(d.total || 200))) return out_({ ok: false });
-    let ak = &#x27;&#x27;;
-    if (t === &#x27;attempt&#x27; &amp;&amp; d.at) {
-      const ck = CacheService.getScriptCache(), dk = ak = &#x27;a:&#x27; + String(d.uid).slice(0, 40) + &#x27;:&#x27; + Number(d.at);
+    let ak = '';
+    if (t === 'attempt' &amp;&amp; d.at) {
+      const ck = CacheService.getScriptCache(), dk = ak = 'a:' + String(d.uid).slice(0, 40) + ':' + Number(d.at);
       if (ck.get(dk)) return out_({ ok: true, dup: 1 });
-      ck.put(dk, &#x27;1&#x27;, 21600);
+      ck.put(dk, '1', 21600);
     }
     append_(ak, [
-      new Date(), c_(t), c_(d.uid), c_(String(d.name || &#x27;&#x27;).slice(0, 60)),
-      d.pct != null ? Number(d.pct) : &#x27;&#x27;, d.correct != null ? Number(d.correct) : &#x27;&#x27;, d.total != null ? Number(d.total) : &#x27;&#x27;,
-      c_(Array.isArray(d.modes) ? d.modes.join(&#x27;,&#x27;) : (d.mode || &#x27;&#x27;)), c_(d.level), c_(d.group),
-      d.secs != null ? Number(d.secs) : &#x27;&#x27;, c_(Array.isArray(d.wrong) ? d.wrong.join(&#x27; | &#x27;) : &#x27;&#x27;), Number(d.at) || Date.now(),
-      d.topics ? c_(JSON.stringify(d.topics)) : &#x27;&#x27;, c_(d.assign), d.pub ? 1 : &#x27;&#x27;, c_(String(d.nick || &#x27;&#x27;).slice(0, 20))
+      new Date(), c_(t), c_(d.uid), c_(String(d.name || '').slice(0, 60)),
+      d.pct != null ? Number(d.pct) : '', d.correct != null ? Number(d.correct) : '', d.total != null ? Number(d.total) : '',
+      c_(Array.isArray(d.modes) ? d.modes.join(',') : (d.mode || '')), c_(d.level), c_(d.group),
+      d.secs != null ? Number(d.secs) : '', c_(Array.isArray(d.wrong) ? d.wrong.join(' | ') : ''), Number(d.at) || Date.now(),
+      d.topics ? c_(JSON.stringify(d.topics)) : '', c_(d.assign), d.pub ? 1 : '', c_(String(d.nick || '').slice(0, 20))
     ]);
-    if (t === &#x27;attempt&#x27; || t === &#x27;pub&#x27;) CacheService.getScriptCache().remove(&#x27;board&#x27;);
+    if (t === 'attempt' || t === 'pub') CacheService.getScriptCache().remove('board');
     return out_({ ok: true });
   } finally { if (needLock) lock.releaseLock(); }
 }
 
 function doGet(e) {
   const p = e.parameter || {};
-  const a = p.action || &#x27;list&#x27;;
-  if (a === &#x27;config&#x27;) {
-    const cc = CacheService.getScriptCache().get(&#x27;cfg&#x27;);
+  const a = p.action || 'list';
+  if (a === 'config') {
+    const cc = CacheService.getScriptCache().get('cfg');
     if (cc) return ContentService.createTextOutput(cc).setMimeType(ContentService.MimeType.JSON);
     let cfg = {};
-    try { cfg = JSON.parse(PropertiesService.getScriptProperties().getProperty(&#x27;CFG&#x27;) || &#x27;{}&#x27;); } catch (err) {}
+    try { cfg = JSON.parse(PropertiesService.getScriptProperties().getProperty('CFG') || '{}'); } catch (err) {}
     const body = JSON.stringify({ ok: true, cfg: cfg });
-    try { CacheService.getScriptCache().put(&#x27;cfg&#x27;, body, 300); } catch (err) {}
+    try { CacheService.getScriptCache().put('cfg', body, 300); } catch (err) {}
     return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
   }
-  if (a === &#x27;msg&#x27;) {
-    const m = msgs_()[String(p.uid || &#x27;&#x27;)];
+  if (a === 'msg') {
+    const m = msgs_()[String(p.uid || '')];
     return out_({ ok: true, msg: m || null });
   }
-  if (a === &#x27;ver&#x27;) return out_({ ok: true, ver: 4, sheet: book_().getName() });
-  if (a === &#x27;find&#x27;) {
+  if (a === 'ver') return out_({ ok: true, ver: 5, sheet: book_().getName() });
+  if (a === 'inv') return out_({ ok: true, inv: invites_(String(p.name || '')) });
+  if (a === 'find') {
     const nm = norm_(p.name);
     if (nm.length &lt; 2) return out_({ ok: true, items: [] });
-    const v = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]).getDataRange().getValues(), items = [];
+    const v = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']).getDataRange().getValues(), items = [];
     for (let r = 1; r &lt; v.length; r++) {
       if (norm_(v[r][1]) !== nm || !v[r][0]) continue;
-      let d = {}; try { d = JSON.parse(String(v[r][2]).replace(/^&#x27;/, &#x27;&#x27;)); } catch (err) {}
+      let d = {}; try { d = JSON.parse(String(v[r][2]).replace(/^'/, '')); } catch (err) {}
       const n = Object.keys(d.k || {}).length, t = (d.h || []).length;
       if (!n &amp;&amp; !t) continue;
-      items.push({ code: String(v[r][0]), name: String(v[r][1]), n: n, t: t, g: d.gender || &#x27;&#x27;, at: v[r][3] instanceof Date ? v[r][3].getTime() : 0 });
+      items.push({ code: String(v[r][0]), name: String(v[r][1]), n: n, t: t, g: d.gender || '', at: v[r][3] instanceof Date ? v[r][3].getTime() : 0 });
     }
     items.sort((x, y) =&gt; y.at - x.at);
     return out_({ ok: true, items: items.slice(0, 5) });
   }
-  if (a === &#x27;content&#x27;) {
-    const cc = CacheService.getScriptCache().get(&#x27;content&#x27;);
+  if (a === 'content') {
+    const cc = CacheService.getScriptCache().get('content');
     if (cc) return ContentService.createTextOutput(cc).setMimeType(ContentService.MimeType.JSON);
     const body = JSON.stringify({ ok: true, items: content_() });
-    try { CacheService.getScriptCache().put(&#x27;content&#x27;, body, 300); } catch (err) {}
+    try { CacheService.getScriptCache().put('content', body, 300); } catch (err) {}
     return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
   }
-  if (a === &#x27;board&#x27;) return out_(board_(String(p.uid || &#x27;&#x27;), Number(p.wk) || 0));
-  if (a === &#x27;assign&#x27;) return out_({ ok: true, items: assigns_().filter(x =&gt; x.active) });
-  if (a === &#x27;restore&#x27;) {
-    const sh = tab_(&#x27;التقدم&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;البيانات&#x27;, &#x27;آخر تحديث&#x27;]);
+  if (a === 'board') return out_(board_(String(p.uid || ''), Number(p.wk) || 0));
+  if (a === 'assign') return out_({ ok: true, items: assigns_().filter(x =&gt; x.active) });
+  if (a === 'restore') {
+    const sh = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']);
     const v = sh.getDataRange().getValues();
-    for (let r = 1; r &lt; v.length; r++) if (String(v[r][0]) === String(p.uid || &#x27;&#x27;) &amp;&amp; p.uid) return out_({ ok: true, name: v[r][1], data: v[r][2] });
+    for (let r = 1; r &lt; v.length; r++) if (String(v[r][0]) === String(p.uid || '') &amp;&amp; p.uid) return out_({ ok: true, name: v[r][1], data: v[r][2] });
     return out_({ ok: false });
   }
-  if (!keyOk_(p.key)) return out_({ ok: false, error: &#x27;key&#x27; });
+  if (!keyOk_(p.key)) return out_({ ok: false, error: 'key' });
   return out_({ ok: true, rows: rows_(), assigns: assigns_(), msgs: msgs_(), url: book_().getUrl() });
 }
 
 function rows_() {
   const v = results_().getDataRange().getValues(); v.shift();
   return v.map(r =&gt; {
-    let topics = null; try { topics = r[13] ? JSON.parse(String(r[13]).replace(/^&#x27;/, &#x27;&#x27;)) : null; } catch (err) {}
+    let topics = null; try { topics = r[13] ? JSON.parse(String(r[13]).replace(/^'/, '')) : null; } catch (err) {}
     return {
       type: r[1], uid: r[2], name: r[3], pct: r[4], correct: r[5], total: r[6],
-      modes: String(r[7]).split(&#x27;,&#x27;).filter(String), level: r[8], group: r[9], secs: r[10],
-      wrong: String(r[11]).split(&#x27; | &#x27;).filter(String), at: Number(r[12]) || new Date(r[0]).getTime(),
-      topics: topics, assign: r[14] || &#x27;&#x27;, pub: r[15] ? 1 : 0, nick: r.length &gt; 16 ? String(r[16] || &#x27;&#x27;).replace(/^&#x27;/, &#x27;&#x27;) : &#x27;&#x27;
+      modes: String(r[7]).split(',').filter(String), level: r[8], group: r[9], secs: r[10],
+      wrong: String(r[11]).split(' | ').filter(String), at: Number(r[12]) || new Date(r[0]).getTime(),
+      topics: topics, assign: r[14] || '', pub: r[15] ? 1 : 0, nick: r.length &gt; 16 ? String(r[16] || '').replace(/^'/, '') : ''
     };
   });
 }
 
+function invites_(name) {
+  const nm = norm_(name);
+  if (nm.length &lt; 2) return [];
+  const cache = CacheService.getScriptCache();
+  let L = null;
+  try { L = JSON.parse(cache.get('inv') || 'null'); } catch (err) {}
+  if (!L) {
+    const v = tab_('الدعوات', ['المعرّف', 'من', 'إلى', 'التحدي', 'التاريخ', 'ts']).getDataRange().getValues(), old = Date.now() - 7 * 864e5;
+    L = [];
+    for (let r = v.length - 1; r &gt;= 1 &amp;&amp; L.length &lt; 300; r--) {
+      const at = Number(v[r][5]) || 0;
+      if (at &lt; old) continue;
+      let o = null; try { o = JSON.parse(String(v[r][3]).replace(/^'/, '')); } catch (err) {}
+      if (o) L.push({ id: String(v[r][0]), from: String(v[r][1]).replace(/^'/, ''), to: norm_(v[r][2]), o: o, at: at });
+    }
+    try { cache.put('inv', JSON.stringify(L), 60); } catch (err) {}
+  }
+  return L.filter(x =&gt; x.to === nm).slice(0, 10).map(x =&gt; ({ id: x.id, from: x.from, o: x.o, at: x.at }));
+}
+
 function msgs_() {
-  const v = tab_(&#x27;الرسائل&#x27;, [&#x27;المعرّف&#x27;, &#x27;الرسالة&#x27;, &#x27;التاريخ&#x27;, &#x27;ts&#x27;]).getDataRange().getValues(), o = {};
-  for (let r = 1; r &lt; v.length; r++) o[String(v[r][0])] = { text: String(v[r][1]).replace(/^&#x27;/, &#x27;&#x27;), at: Number(v[r][3]) || 0 };
+  const v = tab_('الرسائل', ['المعرّف', 'الرسالة', 'التاريخ', 'ts']).getDataRange().getValues(), o = {};
+  for (let r = 1; r &lt; v.length; r++) o[String(v[r][0])] = { text: String(v[r][1]).replace(/^'/, ''), at: Number(v[r][3]) || 0 };
   return o;
 }
 
 function assigns_() {
-  const sh = tab_(&#x27;الواجبات&#x27;, [&#x27;المعرّف&#x27;, &#x27;العنوان&#x27;, &#x27;المحتوى&#x27;, &#x27;العدد&#x27;, &#x27;الصعوبة&#x27;, &#x27;آخر موعد&#x27;, &#x27;نشط&#x27;, &#x27;أُنشئ&#x27;]);
+  const sh = tab_('الواجبات', ['المعرّف', 'العنوان', 'المحتوى', 'العدد', 'الصعوبة', 'آخر موعد', 'نشط', 'أُنشئ']);
   const v = sh.getDataRange().getValues(); v.shift();
-  return v.map(r =&gt; ({ id: String(r[0]), title: r[1], src: r[2], n: r[3], lv: r[4], due: r[5] instanceof Date ? Utilities.formatDate(r[5], Session.getScriptTimeZone(), &#x27;yyyy-MM-dd&#x27;) : String(r[5] || &#x27;&#x27;), active: r[6] === true || r[6] === &#x27;TRUE&#x27; }))
+  return v.map(r =&gt; ({ id: String(r[0]), title: r[1], src: r[2], n: r[3], lv: r[4], due: r[5] instanceof Date ? Utilities.formatDate(r[5], Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(r[5] || ''), active: r[6] === true || r[6] === 'TRUE' }))
     .filter(x =&gt; x.id).reverse();
 }
 
 function board_(uid, wk) {
   const cache = CacheService.getScriptCache();
   let B = null;
-  try { B = JSON.parse(cache.get(&#x27;board&#x27;) || &#x27;null&#x27;); } catch (err) {}
-  if (!B) { B = boardAll_(); try { cache.put(&#x27;board&#x27;, JSON.stringify(B), 60); } catch (err) {} }
+  try { B = JSON.parse(cache.get('board') || 'null'); } catch (err) {}
+  if (!B) { B = boardAll_(); try { cache.put('board', JSON.stringify(B), 60); } catch (err) {} }
   const all = B.all, top = all.slice(0, 50).map(x =&gt; ({ name: x.n, pts: x.p, t: x.t, g: x.g, me: x.u === uid }));
   let rank = -1; for (let i = 0; i &lt; all.length; i++) if (all[i].u === uid) { rank = i; break; }
   const T = (B.tour[String(wk)] || []);
@@ -328,9 +360,9 @@ function boardAll_() {
   }
   rows_().forEach(r =&gt; {
     if (!r.uid) return;
-    if (r.type === &#x27;pub&#x27;) { if (r.nick) nk[r.uid] = r.nick === &#x27;-&#x27; ? &#x27;&#x27; : r.nick; return; }
-    if (r.type === &#x27;attempt&#x27;) { tp[r.uid] = (tp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; }
-    if (r.type === &#x27;game&#x27;) {
+    if (r.type === 'pub') { if (r.nick) nk[r.uid] = r.nick === '-' ? '' : r.nick; return; }
+    if (r.type === 'attempt') { tp[r.uid] = (tp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name; }
+    if (r.type === 'game') {
       gp[r.uid] = (gp[r.uid] || 0) + (Number(r.correct) || 0); names[r.uid] = r.name;
       const tt = r.topics || {};
       if (tt.tour &amp;&amp; r.group) { const w = String(r.group), T = tour[w] || (tour[w] = {}); if (!T[r.uid] || tt.c &gt; T[r.uid].c) T[r.uid] = { u: r.uid, n: r.name, c: Number(tt.c) || 0 }; }
@@ -346,14 +378,14 @@ function boardAll_() {
 }
 
 // نقاط النتائج التي نُقلت إلى الأرشيف، حتى لا تنقص من لوحة المتصدرين
-function balances_() { return tab_(&#x27;أرصدة المتصدرين&#x27;, [&#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;نقاط الاختبارات&#x27;, &#x27;نقاط الألعاب&#x27;]); }
+function balances_() { return tab_('أرصدة المتصدرين', ['المعرّف', 'الاسم', 'نقاط الاختبارات', 'نقاط الألعاب']); }
 
 function addBalances_(rows) {
   const sh = balances_(), v = sh.getDataRange().getValues(), idx = {};
   for (let i = 1; i &lt; v.length; i++) idx[String(v[i][0])] = i;
   rows.forEach(r =&gt; {
-    const u = String(r[2] || &#x27;&#x27;), g = r[1] === &#x27;game&#x27;;
-    if (!u || (!g &amp;&amp; r[1] !== &#x27;attempt&#x27;)) return;
+    const u = String(r[2] || ''), g = r[1] === 'game';
+    if (!u || (!g &amp;&amp; r[1] !== 'attempt')) return;
     if (idx[u] == null) { idx[u] = v.length; v.push([r[2], r[3], 0, 0]); }
     const b = v[idx[u]]; b[1] = r[3]; b[g ? 3 : 2] = (Number(b[g ? 3 : 2]) || 0) + (Number(r[5]) || 0);
   });
@@ -365,26 +397,26 @@ function append_(dk, row) {
   try { results_().appendRow(row); } catch (err) { if (dk) CacheService.getScriptCache().remove(dk); throw err; }
 }
 
-function norm_(v) { return String(v == null ? &#x27;&#x27; : v).replace(/^&#x27;/, &#x27;&#x27;).trim().replace(/\s+/g, &#x27; &#x27;).replace(/[أإآ]/g, &#x27;ا&#x27;).replace(/ة$/g, &#x27;ه&#x27;).replace(/ى/g, &#x27;ي&#x27;).toLowerCase(); }
+function norm_(v) { return String(v == null ? '' : v).replace(/^'/, '').trim().replace(/\s+/g, ' ').replace(/[أإآ]/g, 'ا').replace(/ة$/g, 'ه').replace(/ى/g, 'ي').toLowerCase(); }
 
-function c_(v) { v = String(v == null ? &#x27;&#x27; : v).slice(0, 2000); return /^[=+\-@]/.test(v) ? &quot;&#x27;&quot; + v : v; }
+function c_(v) { v = String(v == null ? '' : v).slice(0, 2000); return /^[=+\-@]/.test(v) ? "'" + v : v; }
 
 function book_() {
   const p = PropertiesService.getScriptProperties();
-  if (SHEET_ID) { try { const s0 = SpreadsheetApp.openById(SHEET_ID); p.setProperty(&#x27;SID&#x27;, SHEET_ID); return s0; } catch (err) {} }
-  const id = p.getProperty(&#x27;SID&#x27;);
+  if (SHEET_ID) { try { const s0 = SpreadsheetApp.openById(SHEET_ID); p.setProperty('SID', SHEET_ID); return s0; } catch (err) {} }
+  const id = p.getProperty('SID');
   if (id) { try { return SpreadsheetApp.openById(id); } catch (err) {} }
   // مشروع جديد؟ ابحث تلقائياً عن جدول النتائج القديم في Drive بدل إنشاء جدول فارغ
   try {
-    const it = DriveApp.getFilesByName(&#x27;نتائج تعلّم الإنجليزية&#x27;); let best = null, bn = -1;
+    const it = DriveApp.getFilesByName('نتائج تعلّم الإنجليزية'); let best = null, bn = -1;
     while (it.hasNext()) {
       const f = it.next(); if (f.isTrashed &amp;&amp; f.isTrashed()) continue;
-      try { const s1 = SpreadsheetApp.openById(f.getId()), r1 = s1.getSheetByName(&#x27;النتائج&#x27;), n = r1 ? r1.getLastRow() : 0; if (n &gt; bn) { bn = n; best = s1; } } catch (err) {}
+      try { const s1 = SpreadsheetApp.openById(f.getId()), r1 = s1.getSheetByName('النتائج'), n = r1 ? r1.getLastRow() : 0; if (n &gt; bn) { bn = n; best = s1; } } catch (err) {}
     }
-    if (best) { p.setProperty(&#x27;SID&#x27;, best.getId()); return best; }
+    if (best) { p.setProperty('SID', best.getId()); return best; }
   } catch (err) {}
-  const ss = SpreadsheetApp.create(&#x27;نتائج تعلّم الإنجليزية&#x27;);
-  p.setProperty(&#x27;SID&#x27;, ss.getId());
+  const ss = SpreadsheetApp.create('نتائج تعلّم الإنجليزية');
+  p.setProperty('SID', ss.getId());
   return ss;
 }
 
@@ -396,7 +428,7 @@ function tab_(name, head) {
 }
 
 function results_() {
-  return tab_(&#x27;النتائج&#x27;, [&#x27;الوقت&#x27;, &#x27;النوع&#x27;, &#x27;المعرّف&#x27;, &#x27;الاسم&#x27;, &#x27;النسبة %&#x27;, &#x27;الصحيح&#x27;, &#x27;عدد الكلمات&#x27;, &#x27;أنواع الاختبار&#x27;, &#x27;المستوى&#x27;, &#x27;الكلمات&#x27;, &#x27;الثواني&#x27;, &#x27;الأخطاء&#x27;, &#x27;ts&#x27;, &#x27;تفاصيل&#x27;, &#x27;الواجب&#x27;, &#x27;يظهر في المتصدرين&#x27;]);
+  return tab_('النتائج', ['الوقت', 'النوع', 'المعرّف', 'الاسم', 'النسبة %', 'الصحيح', 'عدد الكلمات', 'أنواع الاختبار', 'المستوى', 'الكلمات', 'الثواني', 'الأخطاء', 'ts', 'تفاصيل', 'الواجب', 'يظهر في المتصدرين']);
 }
 
 function out_(o) {

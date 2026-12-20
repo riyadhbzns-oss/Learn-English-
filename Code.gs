@@ -191,6 +191,17 @@ function doPost(e) {
       }
       return out_({ ok: true });
     }
+    if (t === 'inv') {
+      // دعوة تحدٍّ داخل التطبيق: تظهر للمستلم عند فتح التطبيق
+      const to = String(d.to || '').slice(0, 60), from = String(d.from || '').slice(0, 60), o = JSON.stringify(d.o || {});
+      if (norm_(to).length < 2 || !from || o.length > 3000) return out_({ ok: false });
+      const ck = CacheService.getScriptCache(), dk = 'i:' + String(d.uid || '').slice(0, 40) + ':' + Number(d.at);
+      if (ck.get(dk)) return out_({ ok: true, dup: 1 });
+      ck.put(dk, '1', 21600);
+      tab_('الدعوات', ['المعرّف', 'من', 'إلى', 'التحدي', 'التاريخ', 'ts']).appendRow([Utilities.getUuid().slice(0, 12), c_(from), c_(to), c_(o), new Date(), Number(d.at) || Date.now()]);
+      ck.remove('inv');
+      return out_({ ok: true });
+    }
     if (['attempt', 'join', 'pub', 'game'].indexOf(t) < 0 || !d.uid) return out_({ ok: false });
     if (t === 'game') {
       const gc = Number(d.c), gp = Number(d.pts);
@@ -240,7 +251,8 @@ function doGet(e) {
     const m = msgs_()[String(p.uid || '')];
     return out_({ ok: true, msg: m || null });
   }
-  if (a === 'ver') return out_({ ok: true, ver: 4, sheet: book_().getName() });
+  if (a === 'ver') return out_({ ok: true, ver: 5, sheet: book_().getName() });
+  if (a === 'inv') return out_({ ok: true, inv: invites_(String(p.name || '')) });
   if (a === 'find') {
     const nm = norm_(p.name);
     if (nm.length < 2) return out_({ ok: true, items: [] });
@@ -285,6 +297,26 @@ function rows_() {
       topics: topics, assign: r[14] || '', pub: r[15] ? 1 : 0, nick: r.length > 16 ? String(r[16] || '').replace(/^'/, '') : ''
     };
   });
+}
+
+function invites_(name) {
+  const nm = norm_(name);
+  if (nm.length < 2) return [];
+  const cache = CacheService.getScriptCache();
+  let L = null;
+  try { L = JSON.parse(cache.get('inv') || 'null'); } catch (err) {}
+  if (!L) {
+    const v = tab_('الدعوات', ['المعرّف', 'من', 'إلى', 'التحدي', 'التاريخ', 'ts']).getDataRange().getValues(), old = Date.now() - 7 * 864e5;
+    L = [];
+    for (let r = v.length - 1; r >= 1 && L.length < 300; r--) {
+      const at = Number(v[r][5]) || 0;
+      if (at < old) continue;
+      let o = null; try { o = JSON.parse(String(v[r][3]).replace(/^'/, '')); } catch (err) {}
+      if (o) L.push({ id: String(v[r][0]), from: String(v[r][1]).replace(/^'/, ''), to: norm_(v[r][2]), o: o, at: at });
+    }
+    try { cache.put('inv', JSON.stringify(L), 60); } catch (err) {}
+  }
+  return L.filter(x => x.to === nm).slice(0, 10).map(x => ({ id: x.id, from: x.from, o: x.o, at: x.at }));
 }
 
 function msgs_() {

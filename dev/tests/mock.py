@@ -1,5 +1,5 @@
 import json,time
-DB={'rows':[],'prog':{},'as':[],'cfg':{},'msgs':{}}
+DB={'rows':[],'prog':{},'as':[],'cfg':{},'msgs':{},'inv':[]}
 def handler(route,req):
     h={'Access-Control-Allow-Origin':'*','Content-Type':'application/json'}
     if req.method=='POST':
@@ -15,6 +15,7 @@ def handler(route,req):
             if d.get('key')=='secret':
                 DB['msgs'].pop(d['uid'],None)
                 if t=='msg':DB['msgs'][d['uid']]={'text':d['text'],'at':d['at']}
+        elif t=='inv':DB['inv'].append({'id':'i%d'%len(DB['inv']),'from':d['from'],'to':' '.join(d['to'].split()),'o':d['o'],'at':d['at']})
         elif t=='config':
             if d.get('key')=='secret':DB['cfg']=d['cfg']
         elif t=='deluser':
@@ -39,6 +40,7 @@ def handler(route,req):
     a=q.get('action','list')
     if a=='content':body={'ok':True,'items':DB.get('ct',[])}
     elif a=='msg':body={'ok':True,'msg':DB['msgs'].get(q.get('uid'))}
+    elif a=='inv':body={'ok':True,'inv':[x for x in DB['inv'] if x['to']==' '.join(q.get('name','').split())][::-1]}
     elif a=='config':body={'ok':True,'cfg':DB['cfg']}
     elif a=='board':
         tp={};gp={};nm={};tour={}

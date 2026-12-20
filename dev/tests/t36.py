@@ -49,13 +49,13 @@ with sync_playwright() as p:
         pg.screenshot(path=_os.path.join(OUT,f'g_res_{g}.png'));pg.click('[data-fz=hub]')
     # challenge link
     pg.click('[data-fz=pick][data-g=spell]');pg.click('[data-fz=lv][data-lv=easy]');pg.click('[data-fz=inv]');play(pg)
-    pg.evaluate("delete navigator.share");pg.click('[data-fz=dare]');pg.wait_for_timeout(300);link=pg.input_value('#shs input');print('dare link:',link[:60])
+    pg.evaluate("delete navigator.share");pg.click('[data-fz=dare]');pg.wait_for_timeout(300);pg.click('[data-sh=link]');pg.wait_for_timeout(300);link=pg.input_value('#shs input');print('dare link:',link[:60])
     seed=pg.evaluate("1");frag=link.split('#',1)[1]
     q=page();q.goto(TEST+'#'+frag);q.wait_for_timeout(500);print('friend unregistered sees reg:',bool(q.query_selector('#nm')))
     q.click('[data-gen=m]');q.fill('#nm','خالد');q.click('#rf button[type=submit]');q.wait_for_timeout(600);print('incoming:',q.inner_text('h2'))
     q.click('[data-fz=accept]');q.wait_for_timeout(200);w1=q.evaluate("__T().FZ.items.map(x=>x.w).join(',')");play(q)
     print('vs result:',q.inner_text('.fzvs').replace('\n',' '));q.screenshot(path=_os.path.join(OUT,f'g_vs.png'))
-    q.evaluate("delete navigator.share");q.click('[data-fz=reply]');q.wait_for_timeout(300);rlink=q.input_value('#shs input')
+    q.evaluate("delete navigator.share");q.click('[data-fz=reply]');q.wait_for_timeout(300);print('reply prefilled:',q.input_value('#invto'));q.click('[data-sh=link]');q.wait_for_timeout(300);rlink=q.input_value('#shs input')
     pg.click('[data-sh=close]');pg.goto(TEST+'#'+rlink.split('#',1)[1]);pg.wait_for_timeout(700);print('reply view:',pg.inner_text('.fzres .lead'))
     # same questions check: decode
     import base64,json

@@ -33,7 +33,7 @@ with sync_playwright() as p:
     # dare link carries same sentences
     pg.click('[data-v=games]');pg.click('[data-fz=pick][data-g=ord]');pg.click('[data-fz=lv][data-lv=mid]');pg.click('[data-fz=inv]');pg.wait_for_timeout(100)
     mine=pg.evaluate("__T().FZ.items.map(x=>x[0])");play_ord(pg)
-    pg.evaluate("delete navigator.share");pg.click('[data-fz=dare]');pg.wait_for_timeout(300);link=pg.input_value('#shs input');frag=link.split('#',1)[1]
+    pg.evaluate("delete navigator.share");pg.click('[data-fz=dare]');pg.wait_for_timeout(300);pg.click('[data-sh=link]');pg.wait_for_timeout(300);link=pg.input_value('#shs input');frag=link.split('#',1)[1]
     o=json.loads(base64.urlsafe_b64decode(frag[3:]+'=='));print('link has p:',o.get('p'))
     q=page();q.goto(TEST+'#'+frag);q.wait_for_timeout(400);q.click('[data-gen=f]');q.fill('#nm','خالد');q.click('#rf button[type=submit]');q.wait_for_timeout(600)
     q.click('[data-fz=accept]');q.wait_for_timeout(200);theirs=q.evaluate("__T().FZ.items.map(x=>x[0])");print('friend same sentences:',theirs==mine)
