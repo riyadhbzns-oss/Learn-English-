@@ -579,14 +579,16 @@ try{AKEY=localStorage.getItem('v320k')||''}catch(e){}
 OWNER=!!AKEY;
 const OBX='v320o',OBT={attempt:1,join:1,pub:1,sync:1,game:1};
 const obGet=()=>{try{const a=JSON.parse(localStorage.getItem(OBX)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}},obSet=a=>{try{localStorage.setItem(OBX,JSON.stringify(a.slice(-60)))}catch(e){}};
+/* Apps Script reports crashes/overload as an HTML page with HTTP 200, and a locked sheet as {ok:false,error:'busy'}: neither means "saved" */
+async function delivered(r){if(!r.ok)return false;try{const j=JSON.parse(await r.text());return !!j&&!(j.ok===false&&j.error=='busy')}catch(e){return false}}
 function enqueue(o){let q=obGet();if(o.type=='sync')q=q.filter(x=>!(x.type=='sync'&&x.uid==o.uid));q.push(o);obSet(q)}
 let FLUSHING=false;async function flushOutbox(){if(FLUSHING||!ENDPOINT||!navigator.onLine&&navigator.onLine!==undefined)return;const q=obGet();if(!q.length)return;FLUSHING=true;
-  const left=[];for(const o of q){let ok=false;try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o)}),20000);ok=r.ok}catch(e){}if(!ok)left.push(o)}
+  const left=[];for(const o of q){let ok=false;try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o)}),20000);ok=await delivered(r)}catch(e){}if(!ok)left.push(o)}
   const now=obGet().filter(x=>!q.includes(x)&&!q.some(y=>JSON.stringify(y)==JSON.stringify(x)));obSet(left.concat(now));FLUSHING=false}
 addEventListener('online',()=>flushOutbox());setInterval(()=>flushOutbox(),60000);setTimeout(()=>flushOutbox(),4000);
 async function post(o,ka){
   if(!ENDPOINT)return false;
-  let ok=false;for(let t=0;t<2&&!ok;t++){try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o),keepalive:!!ka}),t?20000:15000);ok=r.ok}catch(e){}if(ka)break}
+  let ok=false;for(let t=0;t<2&&!ok;t++){try{const r=await timeout(fetch(ENDPOINT,{method:'POST',body:JSON.stringify(o),keepalive:!!ka}),t?20000:15000);ok=await delivered(r)}catch(e){}if(ka)break}
   if(!ok&&OBT[o.type])enqueue(o);else if(ok&&obGet().length)flushOutbox();
   return ok
 }
@@ -1541,13 +1543,28 @@ function startAssign(id){const a=(ASSIGNS||[]).find(x=>String(x.id)==id);if(!a)r
   else{S.view='test';header();startTest({g:src,f:'all',modes:MIDS.slice(),n,level:LV[a.lv]?a.lv:'mid',tag})}window.scrollTo({top:0})}
 
 /* ---- sync & restore ---- */
-function packS(){const o={jm:S.jm||{},jmBoss:S.jmBoss||0,gender:S.gender||'',k:S.k,x:S.x,seen:Object.keys(S.seen),srs:S.srs,gp:S.gp,pp:S.pp,sp:S.sp,day:S.day,goal:S.goal,sbest:S.sbest,place:S.place||null,adone:S.adone,cert:S.cert,pub:S.pub||0,h:S.h.slice(0,40)};
-  let s=JSON.stringify(o);if(s.length>45000){o.h=S.h.slice(0,8);s=JSON.stringify(o)}return s}
+function packS(){const o={jm:S.jm||{},jmBoss:S.jmBoss||0,gender:S.gender||'',k:S.k,x:S.x,seen:Object.keys(S.seen),srs:S.srs,gp:S.gp,pp:S.pp,sp:S.sp,day:S.day,goal:S.goal,sbest:S.sbest,place:S.place||null,adone:S.adone,cert:S.cert,pub:S.pub||0,pt:packPts(),h:S.h.slice(0,40)};
+  let s=JSON.stringify(o);if(s.length>45000){o.h=S.h.slice(0,8);s=JSON.stringify(o)}
+  if(s.length>48000){o.h=[];o.srs={};s=JSON.stringify(o)}return s} // the server cuts at 49000, and cut JSON can't be restored
+/* points, game records and badges. Merging never lowers anything */
+function packPts(){return {xp:S.xp||0,gpts:S.gpts||0,gmn:S.gmn||0,wins:S.wins||0,recN:S.recN||0,gm:S.gm||{},tour:S.tour||{},bdg:S.bdg||{},dl:Object.keys(S.dl||{}).filter(k=>S.dl[k].done),nick:S.nick||'',av:S.av||null}}
+function mergePts(p){if(!p||typeof p!='object')return;['xp','gpts','gmn','wins','recN'].forEach(k=>{if(+p[k]>(S[k]||0))S[k]=+p[k]});
+  ['gm','tour'].forEach(k=>{const o=S[k]=S[k]||{};Object.entries(p[k]||{}).forEach(([i,v])=>{if(+v>(o[i]||0))o[i]=+v})});
+  S.bdg={...(p.bdg||{}),...(S.bdg||{})};S.dl=S.dl||{};(Array.isArray(p.dl)?p.dl:[]).forEach(k=>S.dl[k]={r:1,l:1,g:1,done:1});
+  if(p.nick&&!S.nick)S.nick=p.nick;if(p.av&&!S.av)S.av=p.av}
+/* progress saved before points were included: every activity gave 1 XP, so the activity log is the least the user had */
+function xpFloor(){const n=Object.values(S.day||{}).reduce((a,v)=>a+(+v||0),0);if(n>(S.xp||0))S.xp=n}
+/* once a day: bring back points the sheet has and this device lost, and upload the ones the sheet is missing */
+async function syncPts(){if(!ENDPOINT||!S.name||S.ptd===dk())return;const id=uid;try{const r=await timeout(fetch(ENDPOINT+'?action=restore&uid='+encodeURIComponent(id)),15000),j=await r.json();if(id!==uid||!j)return;
+  let d=null;try{d=j.ok&&j.data?JSON.parse(j.data):null}catch(e){}
+  if(d)mergePts(d.pt);S.ptd=dk();save();if(SYP)return;
+  if(!d)return syncNow();const pt=packPts();if(JSON.stringify(d.pt)===JSON.stringify(pt))return;
+  const data=JSON.stringify({...d,pt});if(data.length<48000)post({type:'sync',uid,name:S.name,data,at:Date.now()});else syncNow()}catch(e){}}
 let SYP=0;const syncNow=ka=>{SYP=0;clearTimeout(SYT);if(!ENDPOINT||!S.name)return;post({type:'sync',uid,name:S.name,data:packS(),at:Date.now()},ka)};
 function syncSoon(){if(!ENDPOINT||!S.name)return;clearTimeout(SYT);SYP=1;SYT=setTimeout(()=>syncNow(),2500)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&SYP)syncNow(1)});addEventListener('pagehide',()=>{if(SYP)syncNow(1)});
 function applyPack(d){S.ob={done:1,old:1};if(d.jm)S.jm=d.jm;if(d.jmBoss)S.jmBoss=d.jmBoss;if(d.gender)S.gender=d.gender;['k','x','srs','gp','pp','sp','day','adone','cert'].forEach(k=>{if(d[k]&&typeof d[k]=='object')S[k]=d[k]});
-  S.seen={};(d.seen||[]).forEach(n=>S.seen[n]=1);if(d.goal)S.goal=d.goal;if(d.sbest)S.sbest=d.sbest;if(d.place)S.place=d.place;S.pub=d.pub||0;if(Array.isArray(d.h))S.h=d.h}
+  S.seen={};(d.seen||[]).forEach(n=>S.seen[n]=1);if(d.goal)S.goal=d.goal;if(d.sbest)S.sbest=d.sbest;if(d.place)S.place=d.place;S.pub=d.pub||0;if(Array.isArray(d.h))S.h=d.h;if(d.pt)mergePts(d.pt);else xpFloor()}
 async function restore(code){const r=await timeout(fetch(ENDPOINT+'?action=restore&uid='+encodeURIComponent(code)),15000),j=await r.json();
   if(!j||!j.ok||!j.data)throw new Error('notfound');applyPack(JSON.parse(j.data));S.uid=code;uid=code;setCk(code);S.name=String(j.name||S.name||'');save()}
 function restoreView(msg){stopTimers();
@@ -1919,7 +1936,7 @@ function fzPostGame(g,lv,total,secs,ctx){total=Math.min(5000,total);const pts=to
 const LVT=[0,50,150,300,500,800,1200,1800,2600,3600],LVN=['مبتدئ','متعلّم','مستكشف','مجتهد','متقدّم','خبير','نجم','بطل','أسطورة','أسطورة ذهبية'];
 const lvOf=xp=>{let i=0;while(i+1<LVT.length&&xp>=LVT[i+1])i++;return i};
 function lvInfo(){const xp=S.xp||0,i=lvOf(xp),a=LVT[i],b=LVT[i+1];return {i,lv:i+1,name:LVN[i],xp,pct:b?Math.round((xp-a)/(b-a)*100):100,next:b?b-xp:0}}
-function addXP(n){if(!(n>0))return;const before=lvOf(S.xp||0);S.xp=(S.xp||0)+Math.round(n);const after=lvOf(S.xp);
+function addXP(n){if(!(n>0))return;const before=lvOf(S.xp||0);S.xp=(S.xp||0)+Math.round(n);syncSoon();const after=lvOf(S.xp);
   if(after>before)setTimeout(()=>{sndWin();confetti();pop(`${mascot('cheer','trophy',46)}<span>⬆️ مستوى جديد: ${after+1} «${LVN[after]}»! ${AVI.some(x=>x.lv==after+1)?'· فتحت ملابس جديدة 👕':''}</span>`,'combo')},400)}
 const BDG=[['first','🎯','أول اختبار',()=>S.h.length>=1],['t10','📝','10 اختبارات',()=>S.h.length>=10],['t50','🗂️','50 اختباراً',()=>S.h.length>=50],
  ['perfect','💯','علامة كاملة',()=>S.h.some(h=>+h.pct==100)],['s7','🔥','7 أيام متتالية',()=>(S.sbest||0)>=7],['s30','🌋','30 يوماً متتالياً',()=>(S.sbest||0)>=30],
@@ -2683,6 +2700,7 @@ $('#upd').addEventListener('click',doUpd);setTimeout(checkUpd,3000);setInterval(
 try{const u=new URL(location.href);if(u.searchParams.has('v')){u.searchParams.delete('v');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
 if('speechSynthesis' in window){loadDV();try{speechSynthesis.onvoiceschanged=loadDV}catch(e){}}
 header();
+if(S.name&&!S.xpf){if(S.ob&&S.ob.old)xpFloor();S.xpf=1;save()}
 connect().finally(async()=>{
   header();
   // open instantly with the saved settings; fetch fresh settings from the sheet in the background
@@ -2694,7 +2712,7 @@ connect().finally(async()=>{
   if(location.protocol=='https:'||window.__IGTEST)instGuide();
   if(!S.name&&AUTORS&&ENDPOINT){try{await restore(AUTORS);ME={name:S.name};toast('تم استرجاع تقدّمك تلقائياً ✓')}catch(e){}}
   const before=JSON.stringify(CFG);startView();
-  setTimeout(()=>loadContent(),1500);
+  setTimeout(()=>loadContent(),1500);setTimeout(()=>syncPts(),3500);
   await cfgP;if(JSON.stringify(CFG)===before)return;header();
   if(CFG.maint&&!OWNER)return maintView();if(blockedMe())return blockedView();
   if(!S.name){if(!CFG.regOpen&&!$('#nm')?.value)closedView();return}
