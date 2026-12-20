@@ -1595,8 +1595,9 @@ async function syncPts(){if(!ENDPOINT||!S.name||S.ptd===dk())return;const id=uid
   if(d)mergePts(d.pt);S.ptd=dk();save();if(SYP)return;
   if(!d)return syncNow();const pt=packPts();if(JSON.stringify(d.pt)===JSON.stringify(pt))return;
   const data=JSON.stringify({...d,pt});if(data.length<48000)post({type:'sync',uid,name:S.name,data,at:Date.now()});else syncNow()}catch(e){}}
-let SYP=0;const syncNow=ka=>{SYP=0;clearTimeout(SYT);if(!ENDPOINT||!S.name)return;post({type:'sync',uid,name:S.name,data:packS(),at:Date.now()},ka)};
-function syncSoon(){if(!ENDPOINT||!S.name)return;clearTimeout(SYT);SYP=1;SYT=setTimeout(()=>syncNow(),2500)}
+/* progress backup: batched every 20 s of activity (and when the app is hidden), skipped when nothing changed */
+let SYP=0,SYL='';const syncNow=ka=>{SYP=0;clearTimeout(SYT);SYT=0;if(!ENDPOINT||!S.name)return;const data=packS(),k=uid+'|'+S.name+'|'+data;if(k===SYL)return;SYL=k;post({type:'sync',uid,name:S.name,data,at:Date.now()},ka).then(ok=>{if(!ok&&SYL===k)SYL=''})};
+function syncSoon(){if(!ENDPOINT||!S.name)return;SYP=1;if(SYT)return;SYT=setTimeout(()=>{SYT=0;if(SYP)syncNow()},20000)}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='hidden'&&SYP)syncNow(1)});addEventListener('pagehide',()=>{if(SYP)syncNow(1)});
 function applyPack(d){S.ob={done:1,old:1};if(d.jm)S.jm=d.jm;if(d.jmBoss)S.jmBoss=d.jmBoss;if(d.gender)S.gender=d.gender;['k','x','srs','gp','pp','sp','day','adone','cert'].forEach(k=>{if(d[k]&&typeof d[k]=='object')S[k]=d[k]});
   S.seen={};(d.seen||[]).forEach(n=>S.seen[n]=1);if(d.goal)S.goal=d.goal;if(d.sbest)S.sbest=d.sbest;if(d.place)S.place=d.place;S.pub=d.pub||0;if(Array.isArray(d.h))S.h=d.h;if(d.pt)mergePts(d.pt);else xpFloor()}

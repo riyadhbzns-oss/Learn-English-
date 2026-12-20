@@ -17,7 +17,7 @@ function linkOldData() {
   if (!books.length) { Logger.log('لم أجد أي جدول باسم نتائج تعلّم الإنجليزية'); return; }
   books.sort((a, b) => b.n - a.n);
   const main = books[0];
-  PropertiesService.getScriptProperties().setProperty('SID', main.id);
+  PropertiesService.getScriptProperties().setProperty('SID', main.id); BOOK_ = null;
   let added = 0, prog = 0;
   const rm = results_();
   const seen = {};
@@ -121,10 +121,9 @@ function doPost(e) {
     if (t === 'sync') {
       const sh = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']);
       const uid = c_(d.uid), data = String(d.data || '').slice(0, 49000);
-      const ids = sh.getRange(1, 1, Math.max(sh.getLastRow(), 1), 1).getValues().map(r => String(r[0]));
-      const i = ids.indexOf(uid);
+      const i = findRow_(sh, uid);
       const row = [uid, c_(d.name), data, new Date()];
-      if (i > 0) sh.getRange(i + 1, 1, 1, 4).setValues([row]); else sh.appendRow(row);
+      if (i > 1) sh.getRange(i, 1, 1, 4).setValues([row]); else sh.appendRow(row);
       return out_({ ok: true });
     }
     if (t === 'config') {
@@ -211,7 +210,6 @@ function doPost(e) {
       ck.put(dk, '1', 21600);
       append_(dk, [new Date(), 'game', c_(d.uid), c_(String(d.name || '').slice(0, 60)), '', gp, '', c_(d.g), c_(d.lv), Number(d.wk) || '',
         Number(d.secs) || '', '', Number(d.at) || Date.now(), JSON.stringify({ c: gc, tour: d.tour ? 1 : 0 }), '', 1, c_(String(d.nick || '').slice(0, 20))]);
-      CacheService.getScriptCache().remove('board');
       return out_({ ok: true });
     }
     if (d.pct != null && !(Number(d.pct) >= 0 && Number(d.pct) <= 100)) return out_({ ok: false });
@@ -230,7 +228,7 @@ function doPost(e) {
       d.secs != null ? Number(d.secs) : '', c_(Array.isArray(d.wrong) ? d.wrong.join(' | ') : ''), Number(d.at) || Date.now(),
       d.topics ? c_(JSON.stringify(d.topics)) : '', c_(d.assign), d.pub ? 1 : '', c_(String(d.nick || '').slice(0, 20))
     ]);
-    if (t === 'attempt' || t === 'pub') CacheService.getScriptCache().remove('board');
+    if (t === 'pub') CacheService.getScriptCache().remove('board');
     return out_({ ok: true });
   } finally { if (needLock) lock.releaseLock(); }
 }
@@ -278,8 +276,8 @@ function doGet(e) {
   if (a === 'assign') return out_({ ok: true, items: assigns_().filter(x => x.active) });
   if (a === 'restore') {
     const sh = tab_('التقدم', ['المعرّف', 'الاسم', 'البيانات', 'آخر تحديث']);
-    const v = sh.getDataRange().getValues();
-    for (let r = 1; r < v.length; r++) if (String(v[r][0]) === String(p.uid || '') && p.uid) return out_({ ok: true, name: v[r][1], data: v[r][2] });
+    const i = findRow_(sh, String(p.uid || ''));
+    if (i > 1) { const v = sh.getRange(i, 1, 1, 3).getValues()[0]; return out_({ ok: true, name: v[1], data: v[2] }); }
     return out_({ ok: false });
   }
   if (!keyOk_(p.key)) return out_({ ok: false, error: 'key' });
@@ -336,7 +334,7 @@ function board_(uid, wk) {
   const cache = CacheService.getScriptCache();
   let B = null;
   try { B = JSON.parse(cache.get('board') || 'null'); } catch (err) {}
-  if (!B) { B = boardAll_(); try { cache.put('board', JSON.stringify(B), 60); } catch (err) {} }
+  if (!B) { B = boardAll_(); try { cache.put('board', JSON.stringify(B), 90); } catch (err) {} }
   const all = B.all, top = all.slice(0, 50).map(x => ({ name: x.n, pts: x.p, t: x.t, g: x.g, me: x.u === uid }));
   let rank = -1; for (let i = 0; i < all.length; i++) if (all[i].u === uid) { rank = i; break; }
   const T = (B.tour[String(wk)] || []);
@@ -396,9 +394,29 @@ function norm_(v) { return String(v == null ? '' : v).replace(/^'/, '').trim().r
 
 function c_(v) { v = String(v == null ? '' : v).slice(0, 2000); return /^[=+\-@]/.test(v) ? "'" + v : v; }
 
+// يُفتح الجدول مرة واحدة في كل طلب (فتحه وكتابة الإعداد في كل مرة كان يبطّئ الخادم)
+let BOOK_ = null;
 function book_() {
+  if (BOOK_) return BOOK_;
+  BOOK_ = book0_();
+  return BOOK_;
+}
+// يبحث عن صف المستخدم مباشرة بدل قراءة الجدول كله
+function findRow_(sh, id) {
+  id = String(id || '');
+  if (!id) return -1;
+  const n = Math.max(sh.getLastRow(), 1);
+  try {
+    const c = sh.getRange(1, 1, n, 1).createTextFinder(id).matchCase(true).matchEntireCell(true).findNext();
+    return c ? c.getRow() : -1;
+  } catch (err) {}
+  const ids = sh.getRange(1, 1, n, 1).getValues();
+  for (let i = 1; i < ids.length; i++) if (String(ids[i][0]) === id) return i + 1;
+  return -1;
+}
+function book0_() {
   const p = PropertiesService.getScriptProperties();
-  if (SHEET_ID) { try { const s0 = SpreadsheetApp.openById(SHEET_ID); p.setProperty('SID', SHEET_ID); return s0; } catch (err) {} }
+  if (SHEET_ID) { try { const s0 = SpreadsheetApp.openById(SHEET_ID); if (p.getProperty('SID') !== SHEET_ID) p.setProperty('SID', SHEET_ID); return s0; } catch (err) {} }
   const id = p.getProperty('SID');
   if (id) { try { return SpreadsheetApp.openById(id); } catch (err) {} }
   // مشروع جديد؟ ابحث تلقائياً عن جدول النتائج القديم في Drive بدل إنشاء جدول فارغ
