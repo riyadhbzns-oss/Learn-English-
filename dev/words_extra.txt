@@ -38,3 +38,14 @@ Canoe|زورق تجديف|We crossed the calm lake in a small canoe.
 Homesick|مشتاق إلى الوطن|He felt homesick during his first week abroad.
 Gazelle|غزال|A gazelle ran quickly across the sandy plain.
 Coconut|جوز الهند|We drank fresh coconut water in Salalah.
+Glacier|نهر جليدي|A huge glacier slowly moves down the mountain.
+Lettuce|خسّ|Mom washed the lettuce for the salad.
+Dune|كثيب رملي|We climbed a tall dune in the Wahiba Sands.
+Whistle|صافرة|The coach blew the whistle to start the game.
+Hammock|أرجوحة شبكية|Dad relaxed in a hammock under the palm trees.
+Sharpener|مبراة|I need a sharpener because my pencil is broken.
+Orbit|مدار|The moon moves in an orbit around the Earth.
+Locker|خزانة صغيرة بقفل|She keeps her books in a locker at school.
+Doorbell|جرس الباب|The doorbell rang when our guests arrived.
+Hiking|المشي في الطبيعة|We went hiking in the mountains of Jebel Shams.
+Lifeguard|منقذ سباحة|The lifeguard watched the children at the beach.
