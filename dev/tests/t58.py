@@ -22,4 +22,5 @@ with sync_playwright() as p:
         pg.wait_for_selector('[data-a=lyes]',timeout=3000);pg.click('[data-a=lyes]');pg.wait_for_timeout(400)
         good=bool(pg.query_selector('[data-a=lagain]')) and not errs
         print(('ok  ' if good else 'FAIL'),f,'results screen after last word',errs);ok=ok and good
+print([] if ok else ['t58: results screen missing after last word'])  # run_tests.sh expects [] on the last line
 if not ok:raise SystemExit(1)
