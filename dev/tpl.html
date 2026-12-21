@@ -977,6 +977,7 @@ function startLearn(){
 }
 function startWord(){
   stopTimers();Object.assign(LS,{s:0,si:0,rk:0,sp:null,od:null,wait:false,obOk:true});
+  if(LS.i>=LS.words.length)return learnDone(); // last word done: when spelling is the first step it used to start spelling a word that does not exist
   if(LS.steps.includes('sent'))ensure(LS.words.slice(LS.i,LS.i+3));
   if(LS.steps[0]=='spell')lspellStart();
   drawLearn();
@@ -2758,7 +2759,7 @@ connect().finally(async()=>{
   if(!S.name){if(!CFG.regOpen&&!$('#nm')?.value)closedView();return}
   if(['home','learnhub','me'].includes(S.view)||(S.view=='games'&&!FZ))go(S.view);
 });
-window.__T=()=>({W,R,XR,S,FZ,LS,loadInv,go,APPURL,b64e});
+window.__T=()=>({W,R,XR,S,FZ,LS,loadInv,go,APPURL,b64e,drawLearn});
 }
 </script>
 </body>
