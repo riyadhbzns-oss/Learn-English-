@@ -60,3 +60,14 @@ Sunscreen|واقي الشمس|Put on sunscreen before you go to the beach.
 Electrician|كهربائي|The electrician fixed the lights in our kitchen.
 Wadi|وادٍ|Families like to have a picnic in Wadi Shab on the weekend.
 Seashell|صدفة بحرية|My sister found a pretty seashell on the sand.
+Harvest|حصاد / موسم الحصاد|The farmers celebrated the date harvest in the village.
+Cushion|وسادة صغيرة / مِخدّة للجلوس|She put a soft cushion on the chair.
+Laboratory|مختبر|We did a science experiment in the school laboratory.
+Mangrove|شجر القرم (المانجروف)|Many birds live among the mangrove trees near the coast.
+Cardamom|هيل|My grandmother adds cardamom to the Omani coffee.
+Fisherman|صيّاد سمك|The fisherman sailed out early in the morning.
+Forecast|توقّعات (الطقس)|The weather forecast says it will rain tomorrow.
+Anxious|قلق / متوتّر|He felt anxious before his first exam.
+Javelin|رمح (رياضة رمي الرمح)|She threw the javelin farther than anyone else.
+Crescent|هلال|We looked at the thin crescent in the evening sky.
+Vacuum|ينظّف بالمكنسة الكهربائية|I vacuum my room every Friday.
